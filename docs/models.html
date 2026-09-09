@@ -348,7 +348,12 @@ window.Quarto = {
   <li><a href="#mathematical-rating-update-equations" id="toc-mathematical-rating-update-equations" class="nav-link" data-scroll-target="#mathematical-rating-update-equations">Mathematical Rating Update Equations</a></li>
   <li><a href="#standard-reference-parameters" id="toc-standard-reference-parameters" class="nav-link" data-scroll-target="#standard-reference-parameters">Standard Reference Parameters:</a></li>
   </ul></li>
-  <li><a href="#model-m_32-bivariate-poisson-glm-framework-b-i-q-t-c" id="toc-model-m_32-bivariate-poisson-glm-framework-b-i-q-t-c" class="nav-link" data-scroll-target="#model-m_32-bivariate-poisson-glm-framework-b-i-q-t-c">2. Model <span class="math inline">\(M_{32}\)</span> Bivariate Poisson GLM Framework (<code>B-I-Q-T-C</code>)</a>
+  <li><a href="#multi-scale-elo-architecture-taxonomy" id="toc-multi-scale-elo-architecture-taxonomy" class="nav-link" data-scroll-target="#multi-scale-elo-architecture-taxonomy">2. Multi-Scale Elo Architecture Taxonomy</a>
+  <ul class="collapse">
+  <li><a href="#summary-matrix-of-model-families" id="toc-summary-matrix-of-model-families" class="nav-link" data-scroll-target="#summary-matrix-of-model-families">Summary Matrix of Model Families</a></li>
+  <li><a href="#detailed-architecture-specifications" id="toc-detailed-architecture-specifications" class="nav-link" data-scroll-target="#detailed-architecture-specifications">Detailed Architecture Specifications:</a></li>
+  </ul></li>
+  <li><a href="#model-m_32-bivariate-poisson-glm-framework-b-i-q-t-c" id="toc-model-m_32-bivariate-poisson-glm-framework-b-i-q-t-c" class="nav-link" data-scroll-target="#model-m_32-bivariate-poisson-glm-framework-b-i-q-t-c">3. Model <span class="math inline">\(M_{32}\)</span> Bivariate Poisson GLM Framework (<code>B-I-Q-T-C</code>)</a>
   <ul class="collapse">
   <li><a href="#log-linear-poisson-intensities-lambda_h-lambda_a" id="toc-log-linear-poisson-intensities-lambda_h-lambda_a" class="nav-link" data-scroll-target="#log-linear-poisson-intensities-lambda_h-lambda_a">Log-Linear Poisson Intensities (<span class="math inline">\(\lambda_H, \lambda_A\)</span>):</a></li>
   <li><a href="#feature-vectors-boldsymbolx_h-and-boldsymbolx_a" id="toc-feature-vectors-boldsymbolx_h-and-boldsymbolx_a" class="nav-link" data-scroll-target="#feature-vectors-boldsymbolx_h-and-boldsymbolx_a">Feature Vectors (<span class="math inline">\(\boldsymbol{x}_H\)</span> and <span class="math inline">\(\boldsymbol{x}_A\)</span>):</a></li>
@@ -544,8 +549,125 @@ a_{\text{margin}} + b_{\text{margin}} \cdot \Delta g &amp; \text{if } \Delta g \
 <hr>
 </section>
 </section>
+<section id="multi-scale-elo-architecture-taxonomy" class="level2">
+<h2 class="anchored" data-anchor-id="multi-scale-elo-architecture-taxonomy">2. Multi-Scale Elo Architecture Taxonomy</h2>
+<p>The framework implements 5 comprehensive model families spanning 1 to 4 state vectors:</p>
+<section id="summary-matrix-of-model-families" class="level3">
+<h3 class="anchored" data-anchor-id="summary-matrix-of-model-families">Summary Matrix of Model Families</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 18%">
+<col style="width: 18%">
+<col style="width: 22%">
+<col style="width: 18%">
+<col style="width: 22%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Family</th>
+<th style="text-align: left;">Model Variants</th>
+<th style="text-align: center;">State Vectors</th>
+<th style="text-align: left;">Core Dynamics</th>
+<th style="text-align: center;">Standard Flagship</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>Benchmarks</strong></td>
+<td style="text-align: left;"><code>fifasum</code>, <code>eloratings</code></td>
+<td style="text-align: center;"><span class="math inline">\(R_{\text{FIFA}}, R_{\text{Elo}}\)</span></td>
+<td style="text-align: left;">Official FIFA SUM &amp; World Football Elo</td>
+<td style="text-align: center;"><code>eloratings</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>1-Elo Family</strong></td>
+<td style="text-align: left;"><code>1eloS</code>, <code>1eloG</code>, <code>1eloX</code>, <code>1eloC</code>, <code>1eloCh</code></td>
+<td style="text-align: center;"><span class="math inline">\(R^e\)</span></td>
+<td style="text-align: left;">Overall strength, competition tiers, margin scaling, home decay</td>
+<td style="text-align: center;"><strong><code>1eloCh</code></strong></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>2-Elo Fast+Slow</strong></td>
+<td style="text-align: left;"><code>2eloFS</code>, <code>2eloFSK</code>, <code>2eloFSG</code>, <code>2eloFSC</code></td>
+<td style="text-align: center;"><span class="math inline">\(R_{\text{fast}}, R_{\text{slow}}\)</span></td>
+<td style="text-align: left;">Fast form + slow structural quality memory dynamics</td>
+<td style="text-align: center;"><code>2eloFSC</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>2-Elo Offense+Defense</strong></td>
+<td style="text-align: left;"><code>2eloOD</code>, <code>2eloODK</code>, <code>2eloODG</code>, <code>2eloODC</code>, <code>2eloODCh</code></td>
+<td style="text-align: center;"><span class="math inline">\(R^o, R^d\)</span></td>
+<td style="text-align: left;">Decoupled offensive &amp; defensive Poisson goal capacities</td>
+<td style="text-align: center;"><strong><code>2eloODCh</code></strong></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>3-Elo Family</strong></td>
+<td style="text-align: left;"><code>3eloH</code>, <code>3eloC</code>, <code>3eloCh</code> (<code>3elo-standard</code>)</td>
+<td style="text-align: center;"><span class="math inline">\(R^e, R^o, R^d\)</span></td>
+<td style="text-align: left;">Tri-vector joint overall strength + decoupled tactical style</td>
+<td style="text-align: center;"><strong><code>3eloCh</code></strong></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>4-Elo Family</strong></td>
+<td style="text-align: left;"><code>4elo</code> (<code>4elo-ms</code>), <code>4eloG</code> (<code>4eloOD+2G</code>)</td>
+<td style="text-align: center;"><span class="math inline">\(R_{\text{fast}}, R_{\text{slow}}, R^o, R^d\)</span></td>
+<td style="text-align: left;">Quad-vector multi-scale memory + style capacity matrix</td>
+<td style="text-align: center;"><code>4eloG</code></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="detailed-architecture-specifications" class="level3">
+<h3 class="anchored" data-anchor-id="detailed-architecture-specifications">Detailed Architecture Specifications:</h3>
+<section id="elo-family-overall-match-outcome-strength" class="level4">
+<h4 class="anchored" data-anchor-id="elo-family-overall-match-outcome-strength">1. 1-Elo Family (Overall Match Outcome Strength)</h4>
+<ul>
+<li><strong><code>1elo-simple</code> (<code>1eloS</code>, <code>1eloF</code>)</strong>: 4 parameters (<span class="math inline">\(K_{\text{base}}, M_{\text{comp}}, H, D\)</span>). Single-scale logistic Elo.</li>
+<li><strong><code>1eloG</code></strong>: 5 parameters (<span class="math inline">\(K_{\text{base}}, M_{\text{comp}}, G_2, H, D\)</span>). Discrete 2-goal margin multiplier.</li>
+<li><strong><code>1eloX</code></strong>: 7 parameters (<span class="math inline">\(K_{\text{base}}, M_{\text{comp}}, a_{\text{margin}}, b_{\text{margin}}, H, D\)</span>). Continuous margin scaling.</li>
+<li><strong><code>1elo-complete</code> (<code>1eloC</code>)</strong>: 10 parameters (<span class="math inline">\(K_{\text{WC}}, K_{\text{major}}, K_{\text{qual}}, K_{\text{minor}}, K_{\text{friendly}}, G_2, a, b, H, D\)</span>). Full competition tier step sizes.</li>
+<li><strong><code>1eloCh</code> (<code>1elo-ch</code>)</strong>: 11 parameters. Full tier step sizes + linear time decay of home advantage <span class="math inline">\(H(t)\)</span> — <strong>[Standard Reference]</strong>.</li>
+</ul>
+</section>
+<section id="elo-fastslow-family-dual-timescale-outcome-dynamics" class="level4">
+<h4 class="anchored" data-anchor-id="elo-fastslow-family-dual-timescale-outcome-dynamics">2. 2-Elo Fast+Slow Family (Dual-Timescale Outcome Dynamics)</h4>
+<ul>
+<li><strong><code>2eloFS</code> (<code>2elo-fast-slow</code>)</strong>: 8 parameters. Decouples fast form volatility (<span class="math inline">\(K_{\text{fast}}\)</span>) from long-term structural momentum (<span class="math inline">\(K_{\text{slow}}\)</span>).</li>
+<li><strong><code>2eloFSK</code></strong>: Tier-weighted dual-timescale step sizes.</li>
+<li><strong><code>2eloFSG</code></strong>: Goal difference margin weighted dual-timescale model.</li>
+<li><strong><code>2eloFSC</code></strong>: Complete tier-weighted and margin-scaled dual-timescale model.</li>
+</ul>
+</section>
+<section id="elo-offensedefense-family-decoupled-goal-capacities" class="level4">
+<h4 class="anchored" data-anchor-id="elo-offensedefense-family-decoupled-goal-capacities">3. 2-Elo Offense+Defense Family (Decoupled Goal Capacities)</h4>
+<ul>
+<li><strong><code>2eloOD</code> (<code>2elo-od</code>)</strong>: 5 parameters (<span class="math inline">\(K_{\text{base}}, M_{\text{comp}}, H_{\text{od}}, D_{\text{od}}, \mu\)</span>). Decoupled offensive (<span class="math inline">\(R^o\)</span>) and defensive (<span class="math inline">\(R^d\)</span>) Poisson goal capacity vectors.</li>
+<li><strong><code>2eloODK</code></strong>: Tier-weighted attack and defense step sizes.</li>
+<li><strong><code>2eloODG</code></strong>: Margin-scaled attack and defense step sizes.</li>
+<li><strong><code>2eloODC</code></strong>: Complete tier-weighted and margin-scaled attack and defense model.</li>
+<li><strong><code>2eloODCh</code> (<code>2elo-odch</code>)</strong>: Complete tier-weighted attack and defense model with linear home decay <span class="math inline">\(H_{\text{OD}}(t)\)</span> — <strong>[Standard Reference]</strong>.</li>
+</ul>
+</section>
+<section id="elo-family-tri-vector-outcome-tactical-style" class="level4">
+<h4 class="anchored" data-anchor-id="elo-family-tri-vector-outcome-tactical-style">4. 3-Elo Family (Tri-Vector Outcome + Tactical Style)</h4>
+<ul>
+<li><strong><code>3elo-hybrid</code> (<code>3eloH</code>)</strong>: 8 parameters. Overall strength (<span class="math inline">\(R^e\)</span>) coupled with decoupled attack (<span class="math inline">\(R^o\)</span>) and defense (<span class="math inline">\(R^d\)</span>).</li>
+<li><strong><code>3elo-complete</code> (<code>3eloC</code>)</strong>: 12 parameters. Complete overall tier step sizes coupled with complete style vectors.</li>
+<li><strong><code>3eloCh</code> (<code>3elo-standard</code>)</strong>: Standard production architecture combining <strong><code>1eloCh</code></strong> and <strong><code>2eloODCh</code></strong> — <strong>[Standard Reference]</strong>.</li>
+</ul>
+</section>
+<section id="elo-family-quad-vector-multi-scale-style-matrix" class="level4">
+<h4 class="anchored" data-anchor-id="elo-family-quad-vector-multi-scale-style-matrix">5. 4-Elo Family (Quad-Vector Multi-Scale + Style Matrix)</h4>
+<ul>
+<li><strong><code>4elo-multiscale</code> (<code>4elo</code>)</strong>: 12 parameters. Combines dual-timescale outcome tracking (<span class="math inline">\(R_{\text{fast}}, R_{\text{slow}}\)</span>) with decoupled style (<span class="math inline">\(R^o, R^d\)</span>).</li>
+<li><strong><code>4eloG</code> (<code>4eloOD+2G</code>, <code>4elo_2odc_2fsc</code>)</strong>: Full 4-vector complete architecture with tier and margin scaling.</li>
+</ul>
+<hr>
+</section>
+</section>
+</section>
 <section id="model-m_32-bivariate-poisson-glm-framework-b-i-q-t-c" class="level2">
-<h2 class="anchored" data-anchor-id="model-m_32-bivariate-poisson-glm-framework-b-i-q-t-c">2. Model <span class="math inline">\(M_{32}\)</span> Bivariate Poisson GLM Framework (<code>B-I-Q-T-C</code>)</h2>
+<h2 class="anchored" data-anchor-id="model-m_32-bivariate-poisson-glm-framework-b-i-q-t-c">3. Model <span class="math inline">\(M_{32}\)</span> Bivariate Poisson GLM Framework (<code>B-I-Q-T-C</code>)</h2>
 <p>Model <strong><span class="math inline">\(M_{32}\)</span></strong> is a <strong>21-parameter Bivariate Poisson Generalized Linear Model (GLM)</strong> with quadratic rating response, non-linear temporal trends, competition weighting, and separate Home/Away feature vectors.</p>
 <section id="log-linear-poisson-intensities-lambda_h-lambda_a" class="level3">
 <h3 class="anchored" data-anchor-id="log-linear-poisson-intensities-lambda_h-lambda_a">Log-Linear Poisson Intensities (<span class="math inline">\(\lambda_H, \lambda_A\)</span>):</h3>

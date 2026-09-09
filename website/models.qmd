@@ -84,7 +84,55 @@ $$R^d_{H, k+1} = R^d_{H, k} + K^{\text{od}}_{\text{eff}} \cdot (\lambda_A - g_A)
 
 ---
 
-## 2. Model $M_{32}$ Bivariate Poisson GLM Framework (`B-I-Q-T-C`)
+## 2. Multi-Scale Elo Architecture Taxonomy
+
+The framework implements 5 comprehensive model families spanning 1 to 4 state vectors:
+
+### Summary Matrix of Model Families
+
+| Family | Model Variants | State Vectors | Core Dynamics | Standard Flagship |
+| :--- | :--- | :---: | :--- | :---: |
+| **Benchmarks** | `fifasum`, `eloratings` | $R_{\text{FIFA}}, R_{\text{Elo}}$ | Official FIFA SUM & World Football Elo | `eloratings` |
+| **1-Elo Family** | `1eloS`, `1eloG`, `1eloX`, `1eloC`, `1eloCh` | $R^e$ | Overall strength, competition tiers, margin scaling, home decay | **`1eloCh`** |
+| **2-Elo Fast+Slow** | `2eloFS`, `2eloFSK`, `2eloFSG`, `2eloFSC` | $R_{\text{fast}}, R_{\text{slow}}$ | Fast form + slow structural quality memory dynamics | `2eloFSC` |
+| **2-Elo Offense+Defense** | `2eloOD`, `2eloODK`, `2eloODG`, `2eloODC`, `2eloODCh` | $R^o, R^d$ | Decoupled offensive & defensive Poisson goal capacities | **`2eloODCh`** |
+| **3-Elo Family** | `3eloH`, `3eloC`, `3eloCh` (`3elo-standard`) | $R^e, R^o, R^d$ | Tri-vector joint overall strength + decoupled tactical style | **`3eloCh`** |
+| **4-Elo Family** | `4elo` (`4elo-ms`), `4eloG` (`4eloOD+2G`) | $R_{\text{fast}}, R_{\text{slow}}, R^o, R^d$ | Quad-vector multi-scale memory + style capacity matrix | `4eloG` |
+
+### Detailed Architecture Specifications:
+
+#### 1. 1-Elo Family (Overall Match Outcome Strength)
+- **`1elo-simple` (`1eloS`, `1eloF`)**: 4 parameters ($K_{\text{base}}, M_{\text{comp}}, H, D$). Single-scale logistic Elo.
+- **`1eloG`**: 5 parameters ($K_{\text{base}}, M_{\text{comp}}, G_2, H, D$). Discrete 2-goal margin multiplier.
+- **`1eloX`**: 7 parameters ($K_{\text{base}}, M_{\text{comp}}, a_{\text{margin}}, b_{\text{margin}}, H, D$). Continuous margin scaling.
+- **`1elo-complete` (`1eloC`)**: 10 parameters ($K_{\text{WC}}, K_{\text{major}}, K_{\text{qual}}, K_{\text{minor}}, K_{\text{friendly}}, G_2, a, b, H, D$). Full competition tier step sizes.
+- **`1eloCh` (`1elo-ch`)**: 11 parameters. Full tier step sizes + linear time decay of home advantage $H(t)$ — **[Standard Reference]**.
+
+#### 2. 2-Elo Fast+Slow Family (Dual-Timescale Outcome Dynamics)
+- **`2eloFS` (`2elo-fast-slow`)**: 8 parameters. Decouples fast form volatility ($K_{\text{fast}}$) from long-term structural momentum ($K_{\text{slow}}$).
+- **`2eloFSK`**: Tier-weighted dual-timescale step sizes.
+- **`2eloFSG`**: Goal difference margin weighted dual-timescale model.
+- **`2eloFSC`**: Complete tier-weighted and margin-scaled dual-timescale model.
+
+#### 3. 2-Elo Offense+Defense Family (Decoupled Goal Capacities)
+- **`2eloOD` (`2elo-od`)**: 5 parameters ($K_{\text{base}}, M_{\text{comp}}, H_{\text{od}}, D_{\text{od}}, \mu$). Decoupled offensive ($R^o$) and defensive ($R^d$) Poisson goal capacity vectors.
+- **`2eloODK`**: Tier-weighted attack and defense step sizes.
+- **`2eloODG`**: Margin-scaled attack and defense step sizes.
+- **`2eloODC`**: Complete tier-weighted and margin-scaled attack and defense model.
+- **`2eloODCh` (`2elo-odch`)**: Complete tier-weighted attack and defense model with linear home decay $H_{\text{OD}}(t)$ — **[Standard Reference]**.
+
+#### 4. 3-Elo Family (Tri-Vector Outcome + Tactical Style)
+- **`3elo-hybrid` (`3eloH`)**: 8 parameters. Overall strength ($R^e$) coupled with decoupled attack ($R^o$) and defense ($R^d$).
+- **`3elo-complete` (`3eloC`)**: 12 parameters. Complete overall tier step sizes coupled with complete style vectors.
+- **`3eloCh` (`3elo-standard`)**: Standard production architecture combining **`1eloCh`** and **`2eloODCh`** — **[Standard Reference]**.
+
+#### 5. 4-Elo Family (Quad-Vector Multi-Scale + Style Matrix)
+- **`4elo-multiscale` (`4elo`)**: 12 parameters. Combines dual-timescale outcome tracking ($R_{\text{fast}}, R_{\text{slow}}$) with decoupled style ($R^o, R^d$).
+- **`4eloG` (`4eloOD+2G`, `4elo_2odc_2fsc`)**: Full 4-vector complete architecture with tier and margin scaling.
+
+---
+
+## 3. Model $M_{32}$ Bivariate Poisson GLM Framework (`B-I-Q-T-C`)
 
 Model **$M_{32}$** is a **21-parameter Bivariate Poisson Generalized Linear Model (GLM)** with quadratic rating response, non-linear temporal trends, competition weighting, and separate Home/Away feature vectors.
 

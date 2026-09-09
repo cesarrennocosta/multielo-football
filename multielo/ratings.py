@@ -2,7 +2,7 @@ import numpy as np
 import pandas as pd
 from bisect import bisect_right
 
-def compute_ratings(df, system='3elo-complete', params=None):
+def compute_ratings(df, system='3eloCh', params=None):
     """
     Compute chronological Elo rating histories across international football match records.
     
@@ -11,15 +11,21 @@ def compute_ratings(df, system='3elo-complete', params=None):
     df : pd.DataFrame
         DataFrame of international match records (must contain date, home_team, away_team, home_score, away_score).
     system : str
-        Rating system architecture. Options:
-        - 'fifa-sum' : Official FIFA/Coca-Cola World Ranking (SUM formula).
-        - 'eloratings' : World Football Elo Ratings (elorating.net benchmark).
-        - '1elo-simple' : 4-parameter single-scale Elo.
-        - '1elo-complete' : 10-parameter complete tier-weighted single-scale Elo.
-        - '2eloOD' / '2elo-od' : Decoupled Offensive & Defensive (2eloOD) ratings.
-        - '2elo-fast-slow' : Dual-timescale Fast+Slow outcome ratings.
-        - '3elo-simple' / '3elo-hybrid' : Overall outcome + Decoupled style ratings.
-        - '3elo-complete' : Complete multi-vector outcome + Decoupled style ratings.
+        Rating system architecture.
+        
+        Standard Reference Models:
+        - 'fifasum' / 'fifa-sum' : Official FIFA/Coca-Cola World Ranking (SUM formula).
+        - 'eloratings' / 'elorating.net' / 'elo' : World Football Elo Ratings (elorating.net benchmark).
+        - '1eloCh' / '1elo-ch' : Standard 1-Elo Complete with linear home decay (RPS-Slow optimum).
+        - '2eloODCh' / '2elo-odch' : Standard 2-Elo Offense+Defense with linear home decay (Fast+ESD optimum).
+        - '3eloCh' / '3elo-standard' / '3elo' : Standard production 3-Vector model (1eloCh overall + 2eloODCh style).
+        
+        Other Architecture Families:
+        - 1-Elo Family : '1elo-simple' ('1eloS'), '1eloG', '1eloX', '1elo-complete' ('1eloC'), '1eloCh'
+        - 2-Elo Fast+Slow Family : '2eloFS' ('2elo-fast-slow'), '2eloFSK', '2eloFSG', '2eloFSC'
+        - 2-Elo Offense+Defense Family : '2eloOD' ('2elo-od'), '2eloODK', '2eloODG', '2eloODC', '2eloODCh'
+        - 3-Elo Family : '3elo-hybrid' ('3eloH'), '3elo-complete' ('3eloC'), '3eloCh' ('3elo-standard')
+        - 4-Elo Family : '4elo-multiscale' ('4elo'), '4eloG' ('4eloOD+2G', '4elo_2odc_2fsc')
     params : dict, optional
         Custom parameter dictionary. If None, default optimal parameters are used.
         
@@ -33,13 +39,13 @@ def compute_ratings(df, system='3elo-complete', params=None):
     
     teams = set(df_out['home_team']).union(set(df_out['away_team']))
     
-    if system_key == 'fifa-sum':
+    if system_key in ['fifa-sum', 'fifasum', 'fifa']:
         res = _compute_fifa_sum(df_out, teams)
         res = _compute_6mo_lag(res, rating_col_h='fifa_home', rating_col_a='fifa_away', out_diff_col='fifa_diff_6mo')
         res['elo_diff'] = res['fifa_diff']
         res['elo_diff_6mo'] = res['fifa_diff_6mo']
         return res
-    elif system_key in ['eloratings', 'eloratings.net', 'elonet']:
+    elif system_key in ['eloratings', 'elorating', 'elorating.net', 'eloratings.net', 'elonet', 'elo']:
         res = _compute_eloratings(df_out, teams)
         return _compute_6mo_lag(res, rating_col_h='elo_home', rating_col_a='elo_away', out_diff_col='elo_diff_6mo')
     elif system_key in ['1elo-simple', '1elo-s', '1elof', '1elos']:
@@ -178,7 +184,7 @@ def compute_ratings(df, system='3elo-complete', params=None):
     elif system_key in ['3elo-simple', '3elo-hybrid', '3elo-h', '3eloh']:
         res = _compute_3elo_hybrid(df_out, teams, params)
         return _compute_6mo_lag(res, rating_col_h='elo_home', rating_col_a='elo_away', out_diff_col='elo_diff_6mo')
-    elif system_key in ['3elo', '3elo-standard', '3elo_standard', '3elostandard', '3elo-website', '3elowebsite']:
+    elif system_key in ['3eloch', '3elo-ch', '3elo-c-h', '3elo', '3elo-standard', '3elo_standard', '3elostandard', '3elo-website', '3elowebsite']:
         res = _compute_3elo_standard(df_out, teams, params)
         res = _compute_6mo_lag(res, rating_col_h='elo_home', rating_col_a='elo_away', out_diff_col='elo_diff_6mo')
         res = _compute_6mo_lag(res, rating_col_h='off_home', rating_col_a='off_away', out_diff_col='off_diff_6mo')
