@@ -87,9 +87,17 @@ def predict(team_a_ratings, team_b_ratings, model_specs='M32', is_neutral=False,
     tw_val = float(tourn_weight) / 50.0
     
     # Construct feature vector
-    row_feat = [1.0, diff_norm]
-    if specs['response'] == 'Quadratic':
+    row_feat = [1.0]
+    if specs['response'] == 'Linear':
+        row_feat.append(diff_norm)
+    elif specs['response'] == 'Quadratic':
+        row_feat.append(diff_norm)
         row_feat.append(diff_norm ** 2)
+    elif specs['response'] == 'Quartic':
+        we_val = 1.0 / (1.0 + 10.0 ** (-diff_norm))
+        w = we_val - 0.5
+        row_feat.extend([w, w**2, w**3, w**4])
+        
     if specs['coupling'] == 'Independent':
         row_feat.append(neutral)
     if specs['decay']:

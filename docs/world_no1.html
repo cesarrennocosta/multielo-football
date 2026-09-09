@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>World #1 Tactical Style Space – MultiElo Football</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./https://raw.githubusercontent.com/cesarrennocosta/multielo-football/main/docs/favicon.ico" rel="icon">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-b85bc7c33db8c58e0ec93c3465666fed.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-56dc32c426be555a1d77c9ae6e4c859f.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-cb6193d658a1a89e0eb8bf6daebb3c87.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-56dc32c426be555a1d77c9ae6e4c859f.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">MultiElo Football</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="./index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./rankings.html"> 
+<span class="menu-text">Global Rankings</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./ratings.html"> 
+<span class="menu-text">Team Trajectories</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link active" href="./world_no1.html" aria-current="page"> 
+<span class="menu-text">World #1 Style</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./style_space.html"> 
+<span class="menu-text">Style Space</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./demo_simulation.html"> 
+<span class="menu-text">Python Library</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./models.html"> 
+<span class="menu-text">Methods</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/cesarrennocosta/multielo-football"> <i class="bi bi-github" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
+        
+    </div>
+<!-- main -->
+<main class="content column-page" id="quarto-document-content">
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">World #1 Tactical Style Space</h1>
+<p class="subtitle lead">Evaluating Historical #1 Ranked Teams &amp; World Cup Champions (1950–2026)</p>
+</div>
+
+
+
+<div class="quarto-title-meta column-page">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>This visualization plots the relative offensive (<span class="math inline">\(R^o / R^o_{10th}\)</span>) and defensive (<span class="math inline">\(R^d / R^d_{10th}\)</span>) coordinates of nations holding the <strong>World #1 Elo Ranking</strong> for at least 6 months (sampled at most 2 points per year for maximum responsiveness).</p>
+<p>Unchecking a team fades its points into a <strong>soft clear transparent gray background cloud</strong> so active teams stand out vividly. Exact <strong>World Cup Victories</strong> are marked with Golden Stars (⭐) and text labels.</p>
+
+<div class="team-selector-box" style="background: #f8fafc; padding: 16px; border-radius: 10px; margin-bottom: 18px; border: 1px solid #cbd5e1;">
+  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+    <div style="font-weight: 700; color: #0f172a; font-size: 1.05rem;">
+      ⚽ Filter World #1 Nations (Off = Soft Clear Gray Cloud):
+    </div>
+    <label style="color: #b45309; font-weight: 700; cursor: pointer; background: #fef3c7; padding: 6px 14px; border-radius: 20px; border: 1px solid #fde68a;">
+      <input type="checkbox" id="chk-wc-stars" checked="" onchange="updateNo1Chart()"> ⭐ Highlight World Cup Champions
+    </label>
+  </div>
+  <div class="team-checkbox-grid" style="display: flex; flex-wrap: wrap; gap: 8px;">
+    
+        <label style="color: #475569; font-weight: 600; cursor: pointer; background: #f8fafc; padding: 5px 10px; border-radius: 6px; border: 1px solid #cbd5e1; font-size: 0.9rem;">
+          <input type="checkbox" id="chk-no1-0" checked="" onchange="updateNo1Chart()"> Afghanistan
+        </label>
+        <label style="color: #475569; font-weight: 600; cursor: pointer; background: #f8fafc; padding: 5px 10px; border-radius: 6px; border: 1px solid #cbd5e1; font-size: 0.9rem;">
+          <input type="checkbox" id="chk-no1-1" checked="" onchange="updateNo1Chart()"> Algeria
+        </label>
+        <label style="color: #0891b2; font-weight: 600; cursor: pointer; background: #f8fafc; padding: 5px 10px; border-radius: 6px; border: 1px solid #cbd5e1; font-size: 0.9rem;">
+          <input type="checkbox" id="chk-no1-2" checked="" onchange="updateNo1Chart()"> Argentina
+        </label>
+        <label style="color: #475569; font-weight: 600; cursor: pointer; background: #f8fafc; padding: 5px 10px; border-radius: 6px; border: 1px solid #cbd5e1; font-size: 0.9rem;">
+          <input type="checkbox" id="chk-no1-3" checked="" onchange="updateNo1Chart()"> Australia
+        </label>
+        <label style="color: #d97706; font-weight: 600; cursor: pointer; background: #f8fafc; padding: 5px 10px; border-radius: 6px; border: 1px solid #cbd5e1; font-size: 0.9rem;">
+          <input type="checkbox" id="chk-no1-4" checked="" onchange="updateNo1Chart()"> Brazil
+        </label>
+        <label style="color: #475569; font-weight: 600; cursor: pointer; background: #f8fafc; padding: 5px 10px; border-radius: 6px; border: 1px solid #cbd5e1; font-size: 0.9rem;">
+          <input type="checkbox" id="chk-no1-5" checked="" onchange="updateNo1Chart()"> Bulgaria
+        </label>
+        <label style="color: #475569; font-weight: 600; cursor: pointer; background: #f8fafc; padding: 5px 10px; border-radius: 6px; border: 1px solid #cbd5e1; font-size: 0.9rem;">
+          <input type="checkbox" id="chk-no1-6" checked="" onchange="updateNo1Chart()"> Cambodia
+        </label>
+        <label style="color: #475569; font-weight: 600; cursor: pointer; background: #f8fafc; padding: 5px 10px; border-radius: 6px; border: 1px solid #cbd5e1; font-size: 0.9rem;">
+          <input type="checkbox" id="chk-no1-7" checked="" onchange="updateNo1Chart()"> Cameroon
+        </label>
+        <label style="color: #475569; font-weight: 600; cursor: pointer; background: #f8fafc; padding: 5px 10px; border-radius: 6px; border: 1px solid #cbd5e1; font-size: 0.9rem;">
+          <input type="checkbox" id="chk-no1-8" checked="" onchange="updateNo1Chart()"> China
+        </label>
+        <label style="color: #475569; font-weight: 600; cursor: pointer; background: #f8fafc; padding: 5px 10px; border-radius: 6px; border: 1px solid #cbd5e1; font-size: 0.9rem;">
+          <input type="checkbox" id="chk-no1-9" checked="" onchange="updateNo1Chart()"> Costa Rica
+        </label>
+        <label style="color: #475569; font-weight: 600; cursor: pointer; background: #f8fafc; padding: 5px 10px; border-radius: 6px; border: 1px solid #cbd5e1; font-size: 0.9rem;">
+          <input type="checkbox" id="chk-no1-10" checked="" onchange="updateNo1Chart()"> Curaçao
+        </label>
+        <label style="color: #475569; font-weight: 600; cursor: pointer; background: #f8fafc; padding: 5px 10px; border-radius: 6px; border: 1px solid #cbd5e1; font-size: 0.9rem;">
+          <input type="checkbox" id="chk-no1-11" checked="" onchange="updateNo1Chart()"> DR Congo
+        </label>
+        <label style="color: #475569; font-weight: 600; cursor: pointer; background: #f8fafc; padding: 5px 10px; border-radius: 6px; border: 1px solid #cbd5e1; font-size: 0.9rem;">
+          <input type="checkbox" id="chk-no1-12" checked="" onchange="updateNo1Chart()"> Egypt
+        </label>
+        <label style="color: #475569; font-weight: 600; cursor: pointer; background: #f8fafc; padding: 5px 10px; border-radius: 6px; border: 1px solid #cbd5e1; font-size: 0.9rem;">
+          <input type="checkbox" id="chk-no1-13" checked="" onchange="updateNo1Chart()"> Ghana
+        </label>
+        <label style="color: #475569; font-weight: 600; cursor: pointer; background: #f8fafc; padding: 5px 10px; border-radius: 6px; border: 1px solid #cbd5e1; font-size: 0.9rem;">
+          <input type="checkbox" id="chk-no1-14" checked="" onchange="updateNo1Chart()"> Guadeloupe
+        </label>
+        <label style="color: #475569; font-weight: 600; cursor: pointer; background: #f8fafc; padding: 5px 10px; border-radius: 6px; border: 1px solid #cbd5e1; font-size: 0.9rem;">
+          <input type="checkbox" id="chk-no1-15" checked="" onchange="updateNo1Chart()"> Guinea
+        </label>
+        <label style="color: #475569; font-weight: 600; cursor: pointer; background: #f8fafc; padding: 5px 10px; border-radius: 6px; border: 1px solid #cbd5e1; font-size: 0.9rem;">
+          <input type="checkbox" id="chk-no1-16" checked="" onchange="updateNo1Chart()"> Haiti
+        </label>
+        <label style="color: #475569; font-weight: 600; cursor: pointer; background: #f8fafc; padding: 5px 10px; border-radius: 6px; border: 1px solid #cbd5e1; font-size: 0.9rem;">
+          <input type="checkbox" id="chk-no1-17" checked="" onchange="updateNo1Chart()"> Hungary
+        </label>
+        <label style="color: #475569; font-weight: 600; cursor: pointer; background: #f8fafc; padding: 5px 10px; border-radius: 6px; border: 1px solid #cbd5e1; font-size: 0.9rem;">
+          <input type="checkbox" id="chk-no1-18" checked="" onchange="updateNo1Chart()"> Japan
+        </label>
+        <label style="color: #475569; font-weight: 600; cursor: pointer; background: #f8fafc; padding: 5px 10px; border-radius: 6px; border: 1px solid #cbd5e1; font-size: 0.9rem;">
+          <input type="checkbox" id="chk-no1-19" checked="" onchange="updateNo1Chart()"> Jersey
+        </label>
+        <label style="color: #475569; font-weight: 600; cursor: pointer; background: #f8fafc; padding: 5px 10px; border-radius: 6px; border: 1px solid #cbd5e1; font-size: 0.9rem;">
+          <input type="checkbox" id="chk-no1-20" checked="" onchange="updateNo1Chart()"> Jordan
+        </label>
+        <label style="color: #475569; font-weight: 600; cursor: pointer; background: #f8fafc; padding: 5px 10px; border-radius: 6px; border: 1px solid #cbd5e1; font-size: 0.9rem;">
+          <input type="checkbox" id="chk-no1-21" checked="" onchange="updateNo1Chart()"> Kenya
+        </label>
+        <label style="color: #475569; font-weight: 600; cursor: pointer; background: #f8fafc; padding: 5px 10px; border-radius: 6px; border: 1px solid #cbd5e1; font-size: 0.9rem;">
+          <input type="checkbox" id="chk-no1-22" checked="" onchange="updateNo1Chart()"> Kuwait
+        </label>
+        <label style="color: #475569; font-weight: 600; cursor: pointer; background: #f8fafc; padding: 5px 10px; border-radius: 6px; border: 1px solid #cbd5e1; font-size: 0.9rem;">
+          <input type="checkbox" id="chk-no1-23" checked="" onchange="updateNo1Chart()"> Malawi
+        </label>
+        <label style="color: #475569; font-weight: 600; cursor: pointer; background: #f8fafc; padding: 5px 10px; border-radius: 6px; border: 1px solid #cbd5e1; font-size: 0.9rem;">
+          <input type="checkbox" id="chk-no1-24" checked="" onchange="updateNo1Chart()"> Mali
+        </label>
+        <label style="color: #475569; font-weight: 600; cursor: pointer; background: #f8fafc; padding: 5px 10px; border-radius: 6px; border: 1px solid #cbd5e1; font-size: 0.9rem;">
+          <input type="checkbox" id="chk-no1-25" checked="" onchange="updateNo1Chart()"> Mexico
+        </label>
+        <label style="color: #475569; font-weight: 600; cursor: pointer; background: #f8fafc; padding: 5px 10px; border-radius: 6px; border: 1px solid #cbd5e1; font-size: 0.9rem;">
+          <input type="checkbox" id="chk-no1-26" checked="" onchange="updateNo1Chart()"> Morocco
+        </label>
+        <label style="color: #475569; font-weight: 600; cursor: pointer; background: #f8fafc; padding: 5px 10px; border-radius: 6px; border: 1px solid #cbd5e1; font-size: 0.9rem;">
+          <input type="checkbox" id="chk-no1-27" checked="" onchange="updateNo1Chart()"> Myanmar
+        </label>
+        <label style="color: #475569; font-weight: 600; cursor: pointer; background: #f8fafc; padding: 5px 10px; border-radius: 6px; border: 1px solid #cbd5e1; font-size: 0.9rem;">
+          <input type="checkbox" id="chk-no1-28" checked="" onchange="updateNo1Chart()"> North Korea
+        </label>
+        <label style="color: #475569; font-weight: 600; cursor: pointer; background: #f8fafc; padding: 5px 10px; border-radius: 6px; border: 1px solid #cbd5e1; font-size: 0.9rem;">
+          <input type="checkbox" id="chk-no1-29" checked="" onchange="updateNo1Chart()"> Norway
+        </label>
+        <label style="color: #475569; font-weight: 600; cursor: pointer; background: #f8fafc; padding: 5px 10px; border-radius: 6px; border: 1px solid #cbd5e1; font-size: 0.9rem;">
+          <input type="checkbox" id="chk-no1-30" checked="" onchange="updateNo1Chart()"> Palestine
+        </label>
+        <label style="color: #475569; font-weight: 600; cursor: pointer; background: #f8fafc; padding: 5px 10px; border-radius: 6px; border: 1px solid #cbd5e1; font-size: 0.9rem;">
+          <input type="checkbox" id="chk-no1-31" checked="" onchange="updateNo1Chart()"> Russia
+        </label>
+        <label style="color: #475569; font-weight: 600; cursor: pointer; background: #f8fafc; padding: 5px 10px; border-radius: 6px; border: 1px solid #cbd5e1; font-size: 0.9rem;">
+          <input type="checkbox" id="chk-no1-32" checked="" onchange="updateNo1Chart()"> Réunion
+        </label>
+        <label style="color: #475569; font-weight: 600; cursor: pointer; background: #f8fafc; padding: 5px 10px; border-radius: 6px; border: 1px solid #cbd5e1; font-size: 0.9rem;">
+          <input type="checkbox" id="chk-no1-33" checked="" onchange="updateNo1Chart()"> South Korea
+        </label>
+        <label style="color: #dc2626; font-weight: 600; cursor: pointer; background: #f8fafc; padding: 5px 10px; border-radius: 6px; border: 1px solid #cbd5e1; font-size: 0.9rem;">
+          <input type="checkbox" id="chk-no1-34" checked="" onchange="updateNo1Chart()"> Spain
+        </label>
+        <label style="color: #475569; font-weight: 600; cursor: pointer; background: #f8fafc; padding: 5px 10px; border-radius: 6px; border: 1px solid #cbd5e1; font-size: 0.9rem;">
+          <input type="checkbox" id="chk-no1-35" checked="" onchange="updateNo1Chart()"> Taiwan
+        </label>
+        <label style="color: #475569; font-weight: 600; cursor: pointer; background: #f8fafc; padding: 5px 10px; border-radius: 6px; border: 1px solid #cbd5e1; font-size: 0.9rem;">
+          <input type="checkbox" id="chk-no1-36" checked="" onchange="updateNo1Chart()"> Thailand
+        </label>
+        <label style="color: #475569; font-weight: 600; cursor: pointer; background: #f8fafc; padding: 5px 10px; border-radius: 6px; border: 1px solid #cbd5e1; font-size: 0.9rem;">
+          <input type="checkbox" id="chk-no1-37" checked="" onchange="updateNo1Chart()"> Trinidad and Tobago
+        </label>
+        <label style="color: #475569; font-weight: 600; cursor: pointer; background: #f8fafc; padding: 5px 10px; border-radius: 6px; border: 1px solid #cbd5e1; font-size: 0.9rem;">
+          <input type="checkbox" id="chk-no1-38" checked="" onchange="updateNo1Chart()"> Turkmenistan
+        </label>
+        <label style="color: #0284c7; font-weight: 600; cursor: pointer; background: #f8fafc; padding: 5px 10px; border-radius: 6px; border: 1px solid #cbd5e1; font-size: 0.9rem;">
+          <input type="checkbox" id="chk-no1-39" checked="" onchange="updateNo1Chart()"> Uruguay
+        </label>
+        <label style="color: #475569; font-weight: 600; cursor: pointer; background: #f8fafc; padding: 5px 10px; border-radius: 6px; border: 1px solid #cbd5e1; font-size: 0.9rem;">
+          <input type="checkbox" id="chk-no1-40" checked="" onchange="updateNo1Chart()"> Uzbekistan
+        </label>
+        <label style="color: #475569; font-weight: 600; cursor: pointer; background: #f8fafc; padding: 5px 10px; border-radius: 6px; border: 1px solid #cbd5e1; font-size: 0.9rem;">
+          <input type="checkbox" id="chk-no1-41" checked="" onchange="updateNo1Chart()"> Zambia
+        </label>
+  </div>
+</div>
+
+<script type="text/javascript">
+var defaultTeamColors = ["#64748b", "#64748b", "#0891b2", "#64748b", "#d97706", "#64748b", "#64748b", "#64748b", "#64748b", "#64748b", "#64748b", "#64748b", "#64748b", "#64748b", "#64748b", "#64748b", "#64748b", "#64748b", "#64748b", "#64748b", "#64748b", "#64748b", "#64748b", "#64748b", "#64748b", "#64748b", "#64748b", "#64748b", "#64748b", "#64748b", "#64748b", "#64748b", "#64748b", "#64748b", "#dc2626", "#64748b", "#64748b", "#64748b", "#64748b", "#0284c7", "#64748b", "#64748b"];
+
+function updateNo1Chart() {
+    var gd = document.getElementById('world-no1-chart');
+    if (!gd) return;
+    
+    var numTeams = 42;
+    var colorUpdates = [];
+    var opacityUpdates = [];
+    var sizeUpdates = [];
+    
+    for (var i = 0; i < numTeams; i++) {
+        var chk = document.getElementById('chk-no1-' + i);
+        if (chk && chk.checked) {
+            colorUpdates.push(defaultTeamColors[i]);
+            opacityUpdates.push(0.9);
+            sizeUpdates.push(10);
+        } else {
+            colorUpdates.push('rgba(226, 232, 240, 0.22)');
+            opacityUpdates.push(0.12);
+            sizeUpdates.push(6);
+        }
+    }
+    
+    for (var i = 0; i < numTeams; i++) {
+        Plotly.restyle(gd, {
+            'marker.color': colorUpdates[i],
+            'marker.opacity': opacityUpdates[i],
+            'marker.size': sizeUpdates[i]
+        }, [i]);
+    }
+    
+    var chkStars = document.getElementById('chk-wc-stars');
+    var showStars = chkStars ? chkStars.checked : true;
+    
+    if (showStars) {
+        Plotly.restyle(gd, {
+            'marker.color': '#f59e0b',
+            'marker.line.color': '#78350f',
+            'textfont.color': '#b45309',
+            'marker.size': 17,
+            'opacity': 1.0
+        }, [42]);
+    } else {
+        Plotly.restyle(gd, {
+            'marker.color': 'rgba(226, 232, 240, 0.25)',
+            'marker.line.color': 'rgba(148, 163, 184, 0.3)',
+            'textfont.color': 'rgba(148, 163, 184, 0.3)',
+            'marker.size': 12,
+            'opacity': 0.35
+        }, [42]);
+    }
+}
+</script>
+
+<div>                        <script type="text/javascript">window.PlotlyConfig = {MathJaxConfig: 'local'};</script>
+        <script charset="utf-8" src="https://cdn.plot.ly/plotly-3.3.0.min.js" integrity="sha256-bO3dS6yCpk9aK4gUpNELtCiDeSYvGYnK7jFI58NQnHI=" crossorigin="anonymous"></script>                <div id="world-no1-chart" class="plotly-graph-div" style="height:720px; width:100%;"></div>            <script type="text/javascript">                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("world-no1-chart")) {                    Plotly.newPlot(                        "world-no1-chart",                        [{"customdata":[["2015-12-31",1266.6,0.685],["2016-01-03",1276.7,0.69]],"hovertemplate":"\u003cb\u003eAfghanistan\u003c\u002fb\u003e\u003cbr\u003eDate: %{customdata[0]}\u003cbr\u003eDefensive Score: %{x:.3f}\u003cbr\u003eOffensive Score: %{y:.3f}\u003cbr\u003eElo Rating: %{customdata[1]}\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":"#64748b","line":{"color":"#1e293b","width":1},"opacity":0.9,"size":10},"mode":"markers","name":"Afghanistan","x":{"dtype":"f8","bdata":"exXgiWSJ3D8T4GZbNRbdPw=="},"y":{"dtype":"f8","bdata":"ZYyMglIU3z+nNfeeYlTgPw=="},"type":"scatter"},{"customdata":[["1984-12-30",1820.8,0.984],["1985-01-01",1856.9,1.004]],"hovertemplate":"\u003cb\u003eAlgeria\u003c\u002fb\u003e\u003cbr\u003eDate: %{customdata[0]}\u003cbr\u003eDefensive Score: %{x:.3f}\u003cbr\u003eOffensive Score: %{y:.3f}\u003cbr\u003eElo Rating: %{customdata[1]}\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":"#64748b","line":{"color":"#1e293b","width":1},"opacity":0.9,"size":10},"mode":"markers","name":"Algeria","x":{"dtype":"f8","bdata":"vcgZA4Qz4z8hKvN0aHLjPw=="},"y":{"dtype":"f8","bdata":"UhX8PqZJ5T86nvi6kBHmPw=="},"type":"scatter"},{"customdata":[["1956-02-01",2127.4,1.15],["1991-07-19",2111.0,1.141],["2003-02-04",2193.9,1.186]],"hovertemplate":"\u003cb\u003eArgentina\u003c\u002fb\u003e\u003cbr\u003eDate: %{customdata[0]}\u003cbr\u003eDefensive Score: %{x:.3f}\u003cbr\u003eOffensive Score: %{y:.3f}\u003cbr\u003eElo Rating: %{customdata[1]}\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":"#0891b2","line":{"color":"#1e293b","width":1},"opacity":0.9,"size":10},"mode":"markers","name":"Argentina","x":{"dtype":"f8","bdata":"mtKxP4yw5z\u002f9WJvlNpnnP09WN5aBrek\u002f"},"y":{"dtype":"f8","bdata":"h3Ap2lPm5T+xnmyeDRjnP6Iz2Ve9Qec\u002f"},"type":"scatter"},{"customdata":[["1973-03-13",1776.6,0.96],["1976-10-22",1720.5,0.93],["2002-07-12",2037.6,1.101]],"hovertemplate":"\u003cb\u003eAustralia\u003c\u002fb\u003e\u003cbr\u003eDate: %{customdata[0]}\u003cbr\u003eDefensive Score: %{x:.3f}\u003cbr\u003eOffensive Score: %{y:.3f}\u003cbr\u003eElo Rating: %{customdata[1]}\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":"#64748b","line":{"color":"#1e293b","width":1},"opacity":0.9,"size":10},"mode":"markers","name":"Australia","x":{"dtype":"f8","bdata":"nwfd\u002fnTr4z+XEJux49XkP3lB+ef+oec\u002f"},"y":{"dtype":"f8","bdata":"8So8iixv5D9\u002fJIoVqJnhP+klUUXZgOo\u002f"},"type":"scatter"},{"customdata":[["1952-04-13",1910.9,1.033],["1962-05-09",2124.6,1.148],["1968-06-23",1968.6,1.064],["1977-06-26",2139.5,1.156]],"hovertemplate":"\u003cb\u003eBrazil\u003c\u002fb\u003e\u003cbr\u003eDate: %{customdata[0]}\u003cbr\u003eDefensive Score: %{x:.3f}\u003cbr\u003eOffensive Score: %{y:.3f}\u003cbr\u003eElo Rating: %{customdata[1]}\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":"#d97706","line":{"color":"#1e293b","width":1},"opacity":0.9,"size":10},"mode":"markers","name":"Brazil","x":{"dtype":"f8","bdata":"sMdUZbmm5T+JhwAOMsLlP2Mys0K2tuQ\u002fiwgxr0LE6T8="},"y":{"dtype":"f8","bdata":"\u002f2\u002fKzD3O5D\u002fbq9a1bl\u002fmP5\u002f9Tmzkr+c\u002fLzFVcOO55j8="},"type":"scatter"},{"customdata":[["1974-02-08",1874.1,1.013],["1976-01-28",1824.9,0.986]],"hovertemplate":"\u003cb\u003eBulgaria\u003c\u002fb\u003e\u003cbr\u003eDate: %{customdata[0]}\u003cbr\u003eDefensive Score: %{x:.3f}\u003cbr\u003eOffensive Score: %{y:.3f}\u003cbr\u003eElo Rating: %{customdata[1]}\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":"#64748b","line":{"color":"#1e293b","width":1},"opacity":0.9,"size":10},"mode":"markers","name":"Bulgaria","x":{"dtype":"f8","bdata":"RJBRvhzN4z\u002faKuebCwzlPw=="},"y":{"dtype":"f8","bdata":"aaTRAo3a5D+1fb4ORm7lPw=="},"type":"scatter"},{"customdata":[["2016-10-18",978.7,0.529]],"hovertemplate":"\u003cb\u003eCambodia\u003c\u002fb\u003e\u003cbr\u003eDate: %{customdata[0]}\u003cbr\u003eDefensive Score: %{x:.3f}\u003cbr\u003eOffensive Score: %{y:.3f}\u003cbr\u003eElo Rating: %{customdata[1]}\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":"#64748b","line":{"color":"#1e293b","width":1},"opacity":0.9,"size":10},"mode":"markers","name":"Cambodia","x":{"dtype":"f8","bdata":"GJN1ileL2T8="},"y":{"dtype":"f8","bdata":"fPS1p6ra2T8="},"type":"scatter"},{"customdata":[["1960-04-15",1617.0,0.874]],"hovertemplate":"\u003cb\u003eCameroon\u003c\u002fb\u003e\u003cbr\u003eDate: %{customdata[0]}\u003cbr\u003eDefensive Score: %{x:.3f}\u003cbr\u003eOffensive Score: %{y:.3f}\u003cbr\u003eElo Rating: %{customdata[1]}\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":"#64748b","line":{"color":"#1e293b","width":1},"opacity":0.9,"size":10},"mode":"markers","name":"Cameroon","x":{"dtype":"f8","bdata":"LZOZ8ZaD4D8="},"y":{"dtype":"f8","bdata":"uJMT4R6W5T8="},"type":"scatter"},{"customdata":[["1986-09-01",1738.3,0.94]],"hovertemplate":"\u003cb\u003eChina\u003c\u002fb\u003e\u003cbr\u003eDate: %{customdata[0]}\u003cbr\u003eDefensive Score: %{x:.3f}\u003cbr\u003eOffensive Score: %{y:.3f}\u003cbr\u003eElo Rating: %{customdata[1]}\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":"#64748b","line":{"color":"#1e293b","width":1},"opacity":0.9,"size":10},"mode":"markers","name":"China","x":{"dtype":"f8","bdata":"pSpiD6ce5T8="},"y":{"dtype":"f8","bdata":"Q8EgkXRL4j8="},"type":"scatter"},{"customdata":[["1955-07-31",1708.1,0.923],["1965-02-21",1730.2,0.935]],"hovertemplate":"\u003cb\u003eCosta Rica\u003c\u002fb\u003e\u003cbr\u003eDate: %{customdata[0]}\u003cbr\u003eDefensive Score: %{x:.3f}\u003cbr\u003eOffensive Score: %{y:.3f}\u003cbr\u003eElo Rating: %{customdata[1]}\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":"#64748b","line":{"color":"#1e293b","width":1},"opacity":0.9,"size":10},"mode":"markers","name":"Costa Rica","x":{"dtype":"f8","bdata":"oGkt1DAQ4z\u002f89pMQbKbiPw=="},"y":{"dtype":"f8","bdata":"EAnxHjoS5T\u002fj24xwVl\u002fiPw=="},"type":"scatter"},{"customdata":[["1962-07-09",1549.0,0.837]],"hovertemplate":"\u003cb\u003eCura\u00e7ao\u003c\u002fb\u003e\u003cbr\u003eDate: %{customdata[0]}\u003cbr\u003eDefensive Score: %{x:.3f}\u003cbr\u003eOffensive Score: %{y:.3f}\u003cbr\u003eElo Rating: %{customdata[1]}\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":"#64748b","line":{"color":"#1e293b","width":1},"opacity":0.9,"size":10},"mode":"markers","name":"Cura\u00e7ao","x":{"dtype":"f8","bdata":"Wl3X8eEr3j8="},"y":{"dtype":"f8","bdata":"P3s4IkM+4D8="},"type":"scatter"},{"customdata":[["1990-08-06",1632.2,0.882]],"hovertemplate":"\u003cb\u003eDR Congo\u003c\u002fb\u003e\u003cbr\u003eDate: %{customdata[0]}\u003cbr\u003eDefensive Score: %{x:.3f}\u003cbr\u003eOffensive Score: %{y:.3f}\u003cbr\u003eElo Rating: %{customdata[1]}\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":"#64748b","line":{"color":"#1e293b","width":1},"opacity":0.9,"size":10},"mode":"markers","name":"DR Congo","x":{"dtype":"f8","bdata":"JXmw1lsK5D8="},"y":{"dtype":"f8","bdata":"vub0MzdQ4T8="},"type":"scatter"},{"customdata":[["1994-08-21",1781.2,0.963],["2012-04-15",1906.5,1.031]],"hovertemplate":"\u003cb\u003eEgypt\u003c\u002fb\u003e\u003cbr\u003eDate: %{customdata[0]}\u003cbr\u003eDefensive Score: %{x:.3f}\u003cbr\u003eOffensive Score: %{y:.3f}\u003cbr\u003eElo Rating: %{customdata[1]}\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":"#64748b","line":{"color":"#1e293b","width":1},"opacity":0.9,"size":10},"mode":"markers","name":"Egypt","x":{"dtype":"f8","bdata":"lI4FBOBf5j9bEkb5eW7lPw=="},"y":{"dtype":"f8","bdata":"jfZwOuC14z+tKMZxoTblPw=="},"type":"scatter"},{"customdata":[["1968-01-16",1901.6,1.028],["1983-09-30",1807.5,0.977]],"hovertemplate":"\u003cb\u003eGhana\u003c\u002fb\u003e\u003cbr\u003eDate: %{customdata[0]}\u003cbr\u003eDefensive Score: %{x:.3f}\u003cbr\u003eOffensive Score: %{y:.3f}\u003cbr\u003eElo Rating: %{customdata[1]}\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":"#64748b","line":{"color":"#1e293b","width":1},"opacity":0.9,"size":10},"mode":"markers","name":"Ghana","x":{"dtype":"f8","bdata":"ClDrepkN5D9ip1xzXDzkPw=="},"y":{"dtype":"f8","bdata":"5s8+Jz6m5D9oLSHGtgzjPw=="},"type":"scatter"},{"customdata":[["2006-09-22",1558.2,0.842]],"hovertemplate":"\u003cb\u003eGuadeloupe\u003c\u002fb\u003e\u003cbr\u003eDate: %{customdata[0]}\u003cbr\u003eDefensive Score: %{x:.3f}\u003cbr\u003eOffensive Score: %{y:.3f}\u003cbr\u003eElo Rating: %{customdata[1]}\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":"#64748b","line":{"color":"#1e293b","width":1},"opacity":0.9,"size":10},"mode":"markers","name":"Guadeloupe","x":{"dtype":"f8","bdata":"FxO4C0dj4j8="},"y":{"dtype":"f8","bdata":"g4aj\u002f3XJ4D8="},"type":"scatter"},{"customdata":[["1976-01-17",1754.2,0.948]],"hovertemplate":"\u003cb\u003eGuinea\u003c\u002fb\u003e\u003cbr\u003eDate: %{customdata[0]}\u003cbr\u003eDefensive Score: %{x:.3f}\u003cbr\u003eOffensive Score: %{y:.3f}\u003cbr\u003eElo Rating: %{customdata[1]}\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":"#64748b","line":{"color":"#1e293b","width":1},"opacity":0.9,"size":10},"mode":"markers","name":"Guinea","x":{"dtype":"f8","bdata":"ZV3ocTR14z8="},"y":{"dtype":"f8","bdata":"Tv0dX7hP4z8="},"type":"scatter"},{"customdata":[["1951-12-27",1445.5,0.781],["1952-07-20",1470.3,0.795]],"hovertemplate":"\u003cb\u003eHaiti\u003c\u002fb\u003e\u003cbr\u003eDate: %{customdata[0]}\u003cbr\u003eDefensive Score: %{x:.3f}\u003cbr\u003eOffensive Score: %{y:.3f}\u003cbr\u003eElo Rating: %{customdata[1]}\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":"#64748b","line":{"color":"#1e293b","width":1},"opacity":0.9,"size":10},"mode":"markers","name":"Haiti","x":{"dtype":"f8","bdata":"w2aa\u002ffmH4D8KKzOv2NDgPw=="},"y":{"dtype":"f8","bdata":"SKtNutW14D8LGWQl3RHhPw=="},"type":"scatter"},{"customdata":[["1955-05-11",2241.1,1.211]],"hovertemplate":"\u003cb\u003eHungary\u003c\u002fb\u003e\u003cbr\u003eDate: %{customdata[0]}\u003cbr\u003eDefensive Score: %{x:.3f}\u003cbr\u003eOffensive Score: %{y:.3f}\u003cbr\u003eElo Rating: %{customdata[1]}\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":"#64748b","line":{"color":"#1e293b","width":1},"opacity":0.9,"size":10},"mode":"markers","name":"Hungary","x":{"dtype":"f8","bdata":"riVbdNMO5j8="},"y":{"dtype":"f8","bdata":"st1384W35z8="},"type":"scatter"},{"customdata":[["1951-03-08",1744.7,0.943],["1966-12-18",1686.9,0.912],["1997-05-13",1780.6,0.963],["2008-02-20",1954.8,1.057]],"hovertemplate":"\u003cb\u003eJapan\u003c\u002fb\u003e\u003cbr\u003eDate: %{customdata[0]}\u003cbr\u003eDefensive Score: %{x:.3f}\u003cbr\u003eOffensive Score: %{y:.3f}\u003cbr\u003eElo Rating: %{customdata[1]}\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":"#64748b","line":{"color":"#1e293b","width":1},"opacity":0.9,"size":10},"mode":"markers","name":"Japan","x":{"dtype":"f8","bdata":"XrwlTehr4j9OBX71rc3hP\u002fE7BIfEVeQ\u002fANlo9p8R5j8="},"y":{"dtype":"f8","bdata":"6b8MEZTu5z\u002flqccZTJjkP8jE1R6eZuM\u002foj5r58Vw5j8="},"type":"scatter"},{"customdata":[["1997-07-03",1779.4,0.962],["2009-06-30",1801.0,0.974],["2009-07-02",1823.3,0.986]],"hovertemplate":"\u003cb\u003eJersey\u003c\u002fb\u003e\u003cbr\u003eDate: %{customdata[0]}\u003cbr\u003eDefensive Score: %{x:.3f}\u003cbr\u003eOffensive Score: %{y:.3f}\u003cbr\u003eElo Rating: %{customdata[1]}\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":"#64748b","line":{"color":"#1e293b","width":1},"opacity":0.9,"size":10},"mode":"markers","name":"Jersey","x":{"dtype":"f8","bdata":"M7ZBtkPf4z8upNjTIZHlP7fNemeMs+U\u002f"},"y":{"dtype":"f8","bdata":"iZNK5HTW4z\u002fJP7KXPXzjP\u002fZsHpeReuQ\u002f"},"type":"scatter"},{"customdata":[["2024-08-29",1830.4,0.989]],"hovertemplate":"\u003cb\u003eJordan\u003c\u002fb\u003e\u003cbr\u003eDate: %{customdata[0]}\u003cbr\u003eDefensive Score: %{x:.3f}\u003cbr\u003eOffensive Score: %{y:.3f}\u003cbr\u003eElo Rating: %{customdata[1]}\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":"#64748b","line":{"color":"#1e293b","width":1},"opacity":0.9,"size":10},"mode":"markers","name":"Jordan","x":{"dtype":"f8","bdata":"1IgLSB+j5D8="},"y":{"dtype":"f8","bdata":"NQB4Tokp5D8="},"type":"scatter"},{"customdata":[["1984-07-08",1627.5,0.88]],"hovertemplate":"\u003cb\u003eKenya\u003c\u002fb\u003e\u003cbr\u003eDate: %{customdata[0]}\u003cbr\u003eDefensive Score: %{x:.3f}\u003cbr\u003eOffensive Score: %{y:.3f}\u003cbr\u003eElo Rating: %{customdata[1]}\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":"#64748b","line":{"color":"#1e293b","width":1},"opacity":0.9,"size":10},"mode":"markers","name":"Kenya","x":{"dtype":"f8","bdata":"ebV2kMxk4j8="},"y":{"dtype":"f8","bdata":"ipqfWyKT4T8="},"type":"scatter"},{"customdata":[["1986-10-03",1799.7,0.973]],"hovertemplate":"\u003cb\u003eKuwait\u003c\u002fb\u003e\u003cbr\u003eDate: %{customdata[0]}\u003cbr\u003eDefensive Score: %{x:.3f}\u003cbr\u003eOffensive Score: %{y:.3f}\u003cbr\u003eElo Rating: %{customdata[1]}\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":"#64748b","line":{"color":"#1e293b","width":1},"opacity":0.9,"size":10},"mode":"markers","name":"Kuwait","x":{"dtype":"f8","bdata":"SCvuFQcZ5j8="},"y":{"dtype":"f8","bdata":"0jG4zW4y4z8="},"type":"scatter"},{"customdata":[["1986-07-08",1664.3,0.9]],"hovertemplate":"\u003cb\u003eMalawi\u003c\u002fb\u003e\u003cbr\u003eDate: %{customdata[0]}\u003cbr\u003eDefensive Score: %{x:.3f}\u003cbr\u003eOffensive Score: %{y:.3f}\u003cbr\u003eElo Rating: %{customdata[1]}\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":"#64748b","line":{"color":"#1e293b","width":1},"opacity":0.9,"size":10},"mode":"markers","name":"Malawi","x":{"dtype":"f8","bdata":"z0NAbT\u002fP4z8="},"y":{"dtype":"f8","bdata":"wIdwOFuY4j8="},"type":"scatter"},{"customdata":[["1993-12-01",1664.3,0.9]],"hovertemplate":"\u003cb\u003eMali\u003c\u002fb\u003e\u003cbr\u003eDate: %{customdata[0]}\u003cbr\u003eDefensive Score: %{x:.3f}\u003cbr\u003eOffensive Score: %{y:.3f}\u003cbr\u003eElo Rating: %{customdata[1]}\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":"#64748b","line":{"color":"#1e293b","width":1},"opacity":0.9,"size":10},"mode":"markers","name":"Mali","x":{"dtype":"f8","bdata":"MldyLPUF4z8="},"y":{"dtype":"f8","bdata":"t7E8gJO34T8="},"type":"scatter"},{"customdata":[["1965-03-04",1838.4,0.994],["1967-03-12",1703.4,0.921],["1972-09-06",1839.3,0.994]],"hovertemplate":"\u003cb\u003eMexico\u003c\u002fb\u003e\u003cbr\u003eDate: %{customdata[0]}\u003cbr\u003eDefensive Score: %{x:.3f}\u003cbr\u003eOffensive Score: %{y:.3f}\u003cbr\u003eElo Rating: %{customdata[1]}\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":"#64748b","line":{"color":"#1e293b","width":1},"opacity":0.9,"size":10},"mode":"markers","name":"Mexico","x":{"dtype":"f8","bdata":"tV8d32905T+HpdS0Xn3kP\u002fcIgOTfpuU\u002f"},"y":{"dtype":"f8","bdata":"6UldBRSK4z9b50z8lhriP8\u002f0\u002f\u002fSZnOI\u002f"},"type":"scatter"},{"customdata":[["2025-12-18",2065.7,1.117]],"hovertemplate":"\u003cb\u003eMorocco\u003c\u002fb\u003e\u003cbr\u003eDate: %{customdata[0]}\u003cbr\u003eDefensive Score: %{x:.3f}\u003cbr\u003eOffensive Score: %{y:.3f}\u003cbr\u003eElo Rating: %{customdata[1]}\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":"#64748b","line":{"color":"#1e293b","width":1},"opacity":0.9,"size":10},"mode":"markers","name":"Morocco","x":{"dtype":"f8","bdata":"zg7y3CnI6T8="},"y":{"dtype":"f8","bdata":"MhL7Ingt5T8="},"type":"scatter"},{"customdata":[["2009-04-28",1311.2,0.709],["2014-10-18",1219.4,0.659]],"hovertemplate":"\u003cb\u003eMyanmar\u003c\u002fb\u003e\u003cbr\u003eDate: %{customdata[0]}\u003cbr\u003eDefensive Score: %{x:.3f}\u003cbr\u003eOffensive Score: %{y:.3f}\u003cbr\u003eElo Rating: %{customdata[1]}\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":"#64748b","line":{"color":"#1e293b","width":1},"opacity":0.9,"size":10},"mode":"markers","name":"Myanmar","x":{"dtype":"f8","bdata":"+aWH9W0p3D+nSHR7Ee\u002faPw=="},"y":{"dtype":"f8","bdata":"u+4ybkLu3T\u002ft6z6bDkLaPw=="},"type":"scatter"},{"customdata":[["1973-05-06",1908.4,1.032],["2011-04-09",1679.5,0.908],["2012-03-16",1715.5,0.927]],"hovertemplate":"\u003cb\u003eNorth Korea\u003c\u002fb\u003e\u003cbr\u003eDate: %{customdata[0]}\u003cbr\u003eDefensive Score: %{x:.3f}\u003cbr\u003eOffensive Score: %{y:.3f}\u003cbr\u003eElo Rating: %{customdata[1]}\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":"#64748b","line":{"color":"#1e293b","width":1},"opacity":0.9,"size":10},"mode":"markers","name":"North Korea","x":{"dtype":"f8","bdata":"dappZ1pa5D9RMXvSrL3kP50XCNE\u002fP+Y\u002f"},"y":{"dtype":"f8","bdata":"HiJMOWTf5T\u002fJfeH15WbhP28BQ2EANeE\u002f"},"type":"scatter"},{"customdata":[["1951-08-16",1432.8,0.774]],"hovertemplate":"\u003cb\u003eNorway\u003c\u002fb\u003e\u003cbr\u003eDate: %{customdata[0]}\u003cbr\u003eDefensive Score: %{x:.3f}\u003cbr\u003eOffensive Score: %{y:.3f}\u003cbr\u003eElo Rating: %{customdata[1]}\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":"#64748b","line":{"color":"#1e293b","width":1},"opacity":0.9,"size":10},"mode":"markers","name":"Norway","x":{"dtype":"f8","bdata":"y4WE50Ke4D8="},"y":{"dtype":"f8","bdata":"j4j99OVW4j8="},"type":"scatter"},{"customdata":[["2013-03-04",1492.9,0.807]],"hovertemplate":"\u003cb\u003ePalestine\u003c\u002fb\u003e\u003cbr\u003eDate: %{customdata[0]}\u003cbr\u003eDefensive Score: %{x:.3f}\u003cbr\u003eOffensive Score: %{y:.3f}\u003cbr\u003eElo Rating: %{customdata[1]}\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":"#64748b","line":{"color":"#1e293b","width":1},"opacity":0.9,"size":10},"mode":"markers","name":"Palestine","x":{"dtype":"f8","bdata":"X4lLBxnf4D8="},"y":{"dtype":"f8","bdata":"LbsCB\u002fab4D8="},"type":"scatter"},{"customdata":[["1966-07-23",2145.5,1.16]],"hovertemplate":"\u003cb\u003eRussia\u003c\u002fb\u003e\u003cbr\u003eDate: %{customdata[0]}\u003cbr\u003eDefensive Score: %{x:.3f}\u003cbr\u003eOffensive Score: %{y:.3f}\u003cbr\u003eElo Rating: %{customdata[1]}\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":"#64748b","line":{"color":"#1e293b","width":1},"opacity":0.9,"size":10},"mode":"markers","name":"Russia","x":{"dtype":"f8","bdata":"eFh1GXTg5z8="},"y":{"dtype":"f8","bdata":"BFw4+sZW5z8="},"type":"scatter"},{"customdata":[["2023-08-31",1631.3,0.882]],"hovertemplate":"\u003cb\u003eR\u00e9union\u003c\u002fb\u003e\u003cbr\u003eDate: %{customdata[0]}\u003cbr\u003eDefensive Score: %{x:.3f}\u003cbr\u003eOffensive Score: %{y:.3f}\u003cbr\u003eElo Rating: %{customdata[1]}\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":"#64748b","line":{"color":"#1e293b","width":1},"opacity":0.9,"size":10},"mode":"markers","name":"R\u00e9union","x":{"dtype":"f8","bdata":"sAB\u002fvP3T4z8="},"y":{"dtype":"f8","bdata":"R20iXzpn4T8="},"type":"scatter"},{"customdata":[["1953-04-08",1570.9,0.849],["1958-05-31",1742.3,0.942],["1959-09-08",1776.1,0.96],["1978-12-18",2025.6,1.095],["1978-12-27",2026.9,1.096],["1990-07-31",1754.3,0.948],["1990-10-03",1878.1,1.015],["2022-07-24",2043.1,1.104]],"hovertemplate":"\u003cb\u003eSouth Korea\u003c\u002fb\u003e\u003cbr\u003eDate: %{customdata[0]}\u003cbr\u003eDefensive Score: %{x:.3f}\u003cbr\u003eOffensive Score: %{y:.3f}\u003cbr\u003eElo Rating: %{customdata[1]}\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":"#64748b","line":{"color":"#1e293b","width":1},"opacity":0.9,"size":10},"mode":"markers","name":"South Korea","x":{"dtype":"f8","bdata":"wozI\u002f0YB4D+HU8bh\u002fNzhP0KcQ1a7HeI\u002f\u002fiKMG\u002ftb5j+LeVDpDEPmP3xns8FLzuQ\u002fP98z2B6z5j9s3Dtj0J\u002fmPw=="},"y":{"dtype":"f8","bdata":"+intPuYr4z978IxIB+XkP0NecxboZ+Q\u002fDb9k95bK5D+0NKMiQq3jPxtKJ\u002fDTJOM\u002fB3XZAXXy5T9Lfg0J6vTmPw=="},"type":"scatter"},{"customdata":[["1960-07-17",1976.2,1.068]],"hovertemplate":"\u003cb\u003eSpain\u003c\u002fb\u003e\u003cbr\u003eDate: %{customdata[0]}\u003cbr\u003eDefensive Score: %{x:.3f}\u003cbr\u003eOffensive Score: %{y:.3f}\u003cbr\u003eElo Rating: %{customdata[1]}\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":"#dc2626","line":{"color":"#1e293b","width":1},"opacity":0.9,"size":10},"mode":"markers","name":"Spain","x":{"dtype":"f8","bdata":"IEneBQ2H5D8="},"y":{"dtype":"f8","bdata":"4N14lH8C6D8="},"type":"scatter"},{"customdata":[["1962-07-25",1769.9,0.957]],"hovertemplate":"\u003cb\u003eTaiwan\u003c\u002fb\u003e\u003cbr\u003eDate: %{customdata[0]}\u003cbr\u003eDefensive Score: %{x:.3f}\u003cbr\u003eOffensive Score: %{y:.3f}\u003cbr\u003eElo Rating: %{customdata[1]}\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":"#64748b","line":{"color":"#1e293b","width":1},"opacity":0.9,"size":10},"mode":"markers","name":"Taiwan","x":{"dtype":"f8","bdata":"f18K0Fxi5D8="},"y":{"dtype":"f8","bdata":"50omADBw4j8="},"type":"scatter"},{"customdata":[["2016-12-14",1608.9,0.87]],"hovertemplate":"\u003cb\u003eThailand\u003c\u002fb\u003e\u003cbr\u003eDate: %{customdata[0]}\u003cbr\u003eDefensive Score: %{x:.3f}\u003cbr\u003eOffensive Score: %{y:.3f}\u003cbr\u003eElo Rating: %{customdata[1]}\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":"#64748b","line":{"color":"#1e293b","width":1},"opacity":0.9,"size":10},"mode":"markers","name":"Thailand","x":{"dtype":"f8","bdata":"1GFE9y\u002f34T8="},"y":{"dtype":"f8","bdata":"sF25LUzC4j8="},"type":"scatter"},{"customdata":[["1957-01-26",1577.9,0.853]],"hovertemplate":"\u003cb\u003eTrinidad and Tobago\u003c\u002fb\u003e\u003cbr\u003eDate: %{customdata[0]}\u003cbr\u003eDefensive Score: %{x:.3f}\u003cbr\u003eOffensive Score: %{y:.3f}\u003cbr\u003eElo Rating: %{customdata[1]}\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":"#64748b","line":{"color":"#1e293b","width":1},"opacity":0.9,"size":10},"mode":"markers","name":"Trinidad and Tobago","x":{"dtype":"f8","bdata":"liFxri3l4D8="},"y":{"dtype":"f8","bdata":"eHkGXp0a4j8="},"type":"scatter"},{"customdata":[["2009-04-16",1372.3,0.742]],"hovertemplate":"\u003cb\u003eTurkmenistan\u003c\u002fb\u003e\u003cbr\u003eDate: %{customdata[0]}\u003cbr\u003eDefensive Score: %{x:.3f}\u003cbr\u003eOffensive Score: %{y:.3f}\u003cbr\u003eElo Rating: %{customdata[1]}\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":"#64748b","line":{"color":"#1e293b","width":1},"opacity":0.9,"size":10},"mode":"markers","name":"Turkmenistan","x":{"dtype":"f8","bdata":"UuWRI4433z8="},"y":{"dtype":"f8","bdata":"IuDCa6Yv4D8="},"type":"scatter"},{"customdata":[["1961-07-30",1879.6,1.016]],"hovertemplate":"\u003cb\u003eUruguay\u003c\u002fb\u003e\u003cbr\u003eDate: %{customdata[0]}\u003cbr\u003eDefensive Score: %{x:.3f}\u003cbr\u003eOffensive Score: %{y:.3f}\u003cbr\u003eElo Rating: %{customdata[1]}\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":"#0284c7","line":{"color":"#1e293b","width":1},"opacity":0.9,"size":10},"mode":"markers","name":"Uruguay","x":{"dtype":"f8","bdata":"JvP\u002fm4dC5D8="},"y":{"dtype":"f8","bdata":"01aRRo0j5D8="},"type":"scatter"},{"customdata":[["2007-03-09",1640.0,0.886]],"hovertemplate":"\u003cb\u003eUzbekistan\u003c\u002fb\u003e\u003cbr\u003eDate: %{customdata[0]}\u003cbr\u003eDefensive Score: %{x:.3f}\u003cbr\u003eOffensive Score: %{y:.3f}\u003cbr\u003eElo Rating: %{customdata[1]}\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":"#64748b","line":{"color":"#1e293b","width":1},"opacity":0.9,"size":10},"mode":"markers","name":"Uzbekistan","x":{"dtype":"f8","bdata":"bb66we974z8="},"y":{"dtype":"f8","bdata":"CCGCWy114j8="},"type":"scatter"},{"customdata":[["1971-03-20",1590.0,0.859],["1971-10-20",1595.2,0.862]],"hovertemplate":"\u003cb\u003eZambia\u003c\u002fb\u003e\u003cbr\u003eDate: %{customdata[0]}\u003cbr\u003eDefensive Score: %{x:.3f}\u003cbr\u003eOffensive Score: %{y:.3f}\u003cbr\u003eElo Rating: %{customdata[1]}\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":"#64748b","line":{"color":"#1e293b","width":1},"opacity":0.9,"size":10},"mode":"markers","name":"Zambia","x":{"dtype":"f8","bdata":"Fgp\u002fFQYF3D+DZhziOEHgPw=="},"y":{"dtype":"f8","bdata":"8jD6CyoL5T+hpkKBhBjiPw=="},"type":"scatter"},{"hoverinfo":"text","hovertext":["\u2b50 \u003cb\u003eUruguay '50\u003c\u002fb\u003e\u003cbr\u003eDate: 1950-07-02\u003cbr\u003eDefensive Score: 0.565\u003cbr\u003eOffensive Score: 0.664","\u2b50 \u003cb\u003eGermany '54\u003c\u002fb\u003e\u003cbr\u003eDate: 1954-06-20\u003cbr\u003eDefensive Score: 0.622\u003cbr\u003eOffensive Score: 0.745","\u2b50 \u003cb\u003eBrazil '58\u003c\u002fb\u003e\u003cbr\u003eDate: 1958-06-15\u003cbr\u003eDefensive Score: 0.755\u003cbr\u003eOffensive Score: 0.648","\u2b50 \u003cb\u003eBrazil '62\u003c\u002fb\u003e\u003cbr\u003eDate: 1962-06-06\u003cbr\u003eDefensive Score: 0.727\u003cbr\u003eOffensive Score: 0.670","\u2b50 \u003cb\u003eEngland '66\u003c\u002fb\u003e\u003cbr\u003eDate: 1966-07-16\u003cbr\u003eDefensive Score: 0.711\u003cbr\u003eOffensive Score: 0.630","\u2b50 \u003cb\u003eBrazil '70\u003c\u002fb\u003e\u003cbr\u003eDate: 1970-06-07\u003cbr\u003eDefensive Score: 0.677\u003cbr\u003eOffensive Score: 0.751","\u2b50 \u003cb\u003eGermany '74\u003c\u002fb\u003e\u003cbr\u003eDate: 1974-06-26\u003cbr\u003eDefensive Score: 0.777\u003cbr\u003eOffensive Score: 0.683","\u2b50 \u003cb\u003eArgentina '78\u003c\u002fb\u003e\u003cbr\u003eDate: 1978-06-14\u003cbr\u003eDefensive Score: 0.705\u003cbr\u003eOffensive Score: 0.673","\u2b50 \u003cb\u003eItaly '82\u003c\u002fb\u003e\u003cbr\u003eDate: 1982-06-29\u003cbr\u003eDefensive Score: 0.733\u003cbr\u003eOffensive Score: 0.601","\u2b50 \u003cb\u003eArgentina '86\u003c\u002fb\u003e\u003cbr\u003eDate: 1986-06-16\u003cbr\u003eDefensive Score: 0.731\u003cbr\u003eOffensive Score: 0.712","\u2b50 \u003cb\u003eGermany '90\u003c\u002fb\u003e\u003cbr\u003eDate: 1990-06-24\u003cbr\u003eDefensive Score: 0.729\u003cbr\u003eOffensive Score: 0.733","\u2b50 \u003cb\u003eBrazil '94\u003c\u002fb\u003e\u003cbr\u003eDate: 1994-07-04\u003cbr\u003eDefensive Score: 0.809\u003cbr\u003eOffensive Score: 0.758","\u2b50 \u003cb\u003eFrance '98\u003c\u002fb\u003e\u003cbr\u003eDate: 1998-06-28\u003cbr\u003eDefensive Score: 0.800\u003cbr\u003eOffensive Score: 0.767","\u2b50 \u003cb\u003eBrazil '02\u003c\u002fb\u003e\u003cbr\u003eDate: 2002-06-17\u003cbr\u003eDefensive Score: 0.730\u003cbr\u003eOffensive Score: 0.874","\u2b50 \u003cb\u003eItaly '06\u003c\u002fb\u003e\u003cbr\u003eDate: 2006-06-26\u003cbr\u003eDefensive Score: 0.800\u003cbr\u003eOffensive Score: 0.733","\u2b50 \u003cb\u003eSpain '10\u003c\u002fb\u003e\u003cbr\u003eDate: 2010-06-29\u003cbr\u003eDefensive Score: 0.799\u003cbr\u003eOffensive Score: 0.776","\u2b50 \u003cb\u003eGermany '14\u003c\u002fb\u003e\u003cbr\u003eDate: 2014-06-30\u003cbr\u003eDefensive Score: 0.768\u003cbr\u003eOffensive Score: 0.780","\u2b50 \u003cb\u003eFrance '18\u003c\u002fb\u003e\u003cbr\u003eDate: 2018-07-06\u003cbr\u003eDefensive Score: 0.753\u003cbr\u003eOffensive Score: 0.778","\u2b50 \u003cb\u003eArgentina '22\u003c\u002fb\u003e\u003cbr\u003eDate: 2022-12-09\u003cbr\u003eDefensive Score: 0.859\u003cbr\u003eOffensive Score: 0.791"],"marker":{"color":"#f59e0b","line":{"color":"#78350f","width":1.5},"size":17,"symbol":"star"},"mode":"markers+text","name":"World Cup Winners (\u2b50)","text":["Uruguay '50","Germany '54","Brazil '58","Brazil '62","England '66","Brazil '70","Germany '74","Argentina '78","Italy '82","Argentina '86","Germany '90","Brazil '94","France '98","Brazil '02","Italy '06","Spain '10","Germany '14","France '18","Argentina '22"],"textfont":{"color":"#b45309","family":"Inter, sans-serif","size":11},"textposition":"top right","x":[0.5654621277609161,0.621555592841631,0.755403706108404,0.7268448557871197,0.7109673644914836,0.6771794478534419,0.7772840065287466,0.7050940349893664,0.7327269134140142,0.7313585230314972,0.7294248463250081,0.8092445117455767,0.8001459406572777,0.7297561962337924,0.8000929963753963,0.7987309452572574,0.7683481242430487,0.7528667104137894,0.8594749460462782],"y":[0.6635313839715983,0.7447425902322359,0.6475981151482089,0.6700453347595464,0.6301053081359841,0.7510984716376244,0.6833867836609057,0.6728881938675156,0.6012736477571067,0.7118200289525092,0.7327613030736748,0.7578721535634897,0.7665354689106436,0.8743315071000712,0.7331840905165052,0.7764475276537396,0.779878728156513,0.7782515897873169,0.7905837710837532],"type":"scatter"}],                        {"template":{"data":{"barpolar":[{"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"type":"carpet"}],"choropleth":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"choropleth"}],"contourcarpet":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"contourcarpet"}],"contour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"contour"}],"heatmap":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"heatmap"}],"histogram2dcontour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2dcontour"}],"histogram2d":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2d"}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"mesh3d":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"mesh3d"}],"parcoords":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"parcoords"}],"pie":[{"automargin":true,"type":"pie"}],"scatter3d":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatter3d"}],"scattercarpet":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattercarpet"}],"scattergeo":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergeo"}],"scattergl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergl"}],"scattermapbox":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermapbox"}],"scattermap":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermap"}],"scatterpolargl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolargl"}],"scatterpolar":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolar"}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"scatterternary":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterternary"}],"surface":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"surface"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}]},"layout":{"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"autotypenumbers":"strict","coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]],"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]},"colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"geo":{"bgcolor":"white","lakecolor":"white","landcolor":"white","showlakes":true,"showland":true,"subunitcolor":"#C8D4E3"},"hoverlabel":{"align":"left"},"hovermode":"closest","mapbox":{"style":"light"},"paper_bgcolor":"white","plot_bgcolor":"white","polar":{"angularaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""},"bgcolor":"white","radialaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""}},"scene":{"xaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"yaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"zaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"ternary":{"aaxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"baxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"bgcolor":"white","caxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""}},"title":{"x":0.05},"xaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2},"yaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2}}},"shapes":[{"line":{"color":"#cbd5e1","dash":"dash"},"type":"line","x0":0,"x1":1,"xref":"x domain","y0":1.0,"y1":1.0,"yref":"y"},{"line":{"color":"#cbd5e1","dash":"dash"},"type":"line","x0":1.0,"x1":1.0,"xref":"x","y0":0,"y1":1,"yref":"y domain"}],"font":{"color":"#0f172a","family":"Inter, sans-serif"},"xaxis":{"title":{"text":"Defensive Score (R^d \u002f R^d_10th)"},"gridcolor":"#f1f5f9","zerolinecolor":"#cbd5e1"},"yaxis":{"title":{"text":"Offensive Score (R^o \u002f R^o_10th)"},"gridcolor":"#f1f5f9","zerolinecolor":"#cbd5e1"},"paper_bgcolor":"white","plot_bgcolor":"white","height":720,"showlegend":false},                        {"responsive": true}                    )                };            </script>        </div>
+
+
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

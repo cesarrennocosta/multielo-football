@@ -1,75 +1,86 @@
 ---
 title: "Methods & Model Architecture Framework"
-subtitle: "Mathematical Formulations, 3-Elo Complete Dynamics, Model M32, and Parameter Specifications"
+subtitle: "Mathematical Formulations, 1eloCh & 2eloODCh Dynamics, Model M32, and Parameter Specifications"
 format:
   html:
     page-layout: full
 ---
 
-This section details the mathematical formulations and parameter estimates for the **3-Elo Complete** rating architecture and the **$M_{32}$ Bivariate Poisson GLM** forecasting model.
+This section details the mathematical formulations and parameter estimates for the standard reference **1eloCh** (overall winning strength) and **2eloODCh** (tactical offense/defense goal capacities) rating architectures, alongside the **$M_{32}$ Bivariate Poisson GLM** forecasting model.
 
 ---
 
-## 1. The 3-Elo Complete Rating Architecture (`3eloC`)
+## 1. Production Rating Architectures (`1eloCh` & `2eloODCh`)
 
-The **3-Elo Complete** system decomposes national team strength into three dynamic state variables evaluated chronologically across all match dates:
-1. **Overall Rating ($R^e$)**: Aggregate winning capacity.
-2. **Offensive Rating ($R^o$)**: Goal-scoring potency.
-3. **Defensive Rating ($R^d$)**: Defensive resistance.
+The multi-vector rating platform combines two specialized, cross-validated architectures:
+1. **Overall Rating ($R^e$) — `1eloCh`**: Optimally tuned for long-term structural forecasting (`CV_RPS_slow`).
+2. **Offensive ($R^o$) & Defensive ($R^d$) Ratings — `2eloODCh`**: Optimally tuned for short-term outcome and exact goal capacity forecasting (`CV_Fast+ESD`).
 
 ### Mathematical Rating Update Equations
-Following match $k$ between Home Team $H$ and Away Team $A$ with match goal outcome $(g_H, g_A)$:
 
-#### 1. Overall Rating Update ($R^e$):
-Expected win probability $E_H$ is computed via logistic sigmoid:
-$$E_H = \frac{1}{1 + 10^{-\frac{(R^e_H + H_{\text{overall}} - R^e_A)}{D_{\text{overall}}}}}$$
+#### 1. Overall Rating Update ($R^e$ via `1eloCh`):
+For a match between Home Team $H$ and Away Team $A$ on year $t$:
+
+Dynamic linear time-decaying home advantage $H(t)$:
+$$H(t) = H_{\text{start}} + (H_{\text{end}} - H_{\text{start}}) \cdot \max\left(0, \min\left(1, \frac{\text{Year} - 1950}{76}\right)\right)$$
+
+Expected win probability $E_H$ via logistic sigmoid:
+$$E_H = \frac{1}{1 + 10^{-\frac{(R^e_H + H(t) \cdot (1 - I_{\text{neutral}}) - R^e_A)}{D_{\text{overall}}}}}$$
 
 Goal difference margin scaling multiplier $G(\Delta g)$ (where $\Delta g = |g_H - g_A|$):
 $$G(\Delta g) = \begin{cases} 
 1.0 & \text{if } \Delta g \le 1 \\ 
 G_2 & \text{if } \Delta g = 2 \\ 
-\frac{a_{\text{margin}} + \Delta g}{b_{\text{margin}}} & \text{if } \Delta g \ge 3 
+a_{\text{margin}} + b_{\text{margin}} \cdot \Delta g & \text{if } \Delta g \ge 3 
 \end{cases}$$
 
-Effective overall $K$-factor scaling:
-$$K_{\text{eff}} = K_{\text{base}} \cdot \left(M_{\text{overall}}\right)^{I_{\text{comp}}} \cdot G(\Delta g)$$
+Effective tier-specific step size:
+$$K_{\text{eff}} = K_{\text{tier}}(\text{Tournament}) \cdot G(\Delta g)$$
 
 Overall rating update:
 $$R^e_{H, k+1} = R^e_{H, k} + K_{\text{eff}} \cdot (S_H - E_H)$$
 $$R^e_{A, k+1} = R^e_{A, k} + K_{\text{eff}} \cdot (S_A - E_A)$$
 
-#### 2. Tactical Style Updates (Offensive $R^o$ & Defensive $R^d$):
-Expected goal intensities ($\lambda_H, \lambda_A$):
-$$\lambda_H = \mu_{\text{base}} \cdot 10^{\frac{(R^o_H - R^d_A + H_{\text{style}})}{D_{\text{style}}}}$$
-$$\lambda_A = \mu_{\text{base}} \cdot 10^{\frac{(R^o_A - R^d_H - H_{\text{style}})}{D_{\text{style}}}}$$
+---
 
-Effective style $K$-factor:
-$$K_{\text{style}} = K_{\text{base}} \cdot K_{\text{scale}} \cdot \left(M_{\text{style}}\right)^{I_{\text{comp}}}$$
+#### 2. Tactical Style Updates (Offensive $R^o$ & Defensive $R^d$ via `2eloODCh`):
+Dynamic style home advantage $H_{\text{OD}}(t)$:
+$$H_{\text{OD}}(t) = H^{\text{od}}_{\text{start}} + (H^{\text{od}}_{\text{end}} - H^{\text{od}}_{\text{start}}) \cdot \max\left(0, \min\left(1, \frac{\text{Year} - 1950}{76}\right)\right)$$
 
-Tactical style updates:
-$$R^o_{H, k+1} = R^o_{H, k} + K_{\text{style}} \cdot (g_H - \lambda_H)$$
-$$R^d_{A, k+1} = R^d_{A, k} + K_{\text{style}} \cdot (\lambda_H - g_H)$$
-$$R^o_{A, k+1} = R^o_{A, k} + K_{\text{style}} \cdot (g_A - \lambda_A)$$
-$$R^d_{H, k+1} = R^d_{H, k} + K_{\text{style}} \cdot (\lambda_A - g_A)$$
+Expected Poisson goal intensities ($\lambda_H, \lambda_A$):
+$$\lambda_H = \mu \cdot 10^{\frac{R^o_H - R^d_A + H_{\text{OD}}(t) \cdot (1 - I_{\text{neutral}})}{D_{\text{od}}}}$$
+$$\lambda_A = \mu \cdot 10^{\frac{R^o_A - (R^d_H + H_{\text{OD}}(t) \cdot (1 - I_{\text{neutral}}))}{D_{\text{od}}}}$$
+
+Tactical multi-vector updates:
+$$R^o_{H, k+1} = R^o_{H, k} + K^{\text{od}}_{\text{eff}} \cdot (g_H - \lambda_H)$$
+$$R^d_{A, k+1} = R^d_{A, k} + K^{\text{od}}_{\text{eff}} \cdot (\lambda_H - g_H)$$
+$$R^o_{A, k+1} = R^o_{A, k} + K^{\text{od}}_{\text{eff}} \cdot (g_A - \lambda_A)$$
+$$R^d_{H, k+1} = R^d_{H, k} + K^{\text{od}}_{\text{eff}} \cdot (\lambda_A - g_A)$$
 
 ---
 
-### Complete 12-Parameter Specification (`3-Elo Complete`):
+### Standard Reference Parameters:
 
-| Parameter | Description | Exact Tuned Value |
-| :--- | :--- | :---: |
-| $K_{\text{base}}$ | Base rating volatility factor | `32.05371` |
-| $M_{\text{overall}}$ | Competition weighting multiplier for competitive matches | `2.501047` |
-| $H_{\text{overall}}$ | Overall Home venue advantage constant | `218.209652` |
-| $D_{\text{overall}}$ | Overall logistic scale divisor | `1267.582933` |
-| $G_2$ | Goal difference margin multiplier for 2-goal victories | `1.097433` |
-| $a_{\text{margin}}$ | Margin saturation numerator constant ($\Delta g \ge 3$) | `4.326980` |
-| $b_{\text{margin}}$ | Margin saturation denominator constant ($\Delta g \ge 3$) | `3.603202` |
-| $M_{\text{style}}$ | Tactical style competition weighting multiplier | `1.072913` |
-| $H_{\text{style}}$ | Tactical style Home venue advantage constant | `60.945526` |
-| $D_{\text{style}}$ | Tactical style scale divisor | `974.553479` |
-| $K_{\text{scale}}$ | Style-to-overall $K$-factor ratio multiplier | `0.552142` |
-| $\mu_{\text{base}}$ | Baseline expected goal rate for Poisson intensity updates | `1.350000` |
+| System | Parameter | Description | Tuned Value |
+| :--- | :--- | :--- | :---: |
+| **`1eloCh`** | $K_{\text{WC}}$ | World Cup Finals step size | `91.9364` |
+| | $K_{\text{major}}$ | Continental Finals step size | `69.2474` |
+| | $K_{\text{qual}}$ | Qualifiers step size | `57.1201` |
+| | $K_{\text{minor}}$ | Minor tournaments step size | `47.5509` |
+| | $K_{\text{friendly}}$ | Friendlies step size | `46.7318` |
+| | $G_2$ | 2-goal margin multiplier | `1.9710` |
+| | $a_{\text{margin}}, b_{\text{margin}}$ | Margin linear scaling parameters | `0.8172, 0.3397` |
+| | $H_{\text{start}}, H_{\text{end}}$ | Home advantage decay ($1950 \rightarrow 2026$) | `204.70, 28.67` |
+| | $D_{\text{overall}}$ | Logistic scale divisor | `430.64` |
+| **`2eloODCh`**| $K_{\text{WC}}^{\text{od}}$ | World Cup goal capacity step size | `55.6998` |
+| | $K_{\text{major}}^{\text{od}}$ | Continental Finals goal step size | `39.8324` |
+| | $K_{\text{qual}}^{\text{od}}$ | Qualifiers goal step size | `26.2045` |
+| | $K_{\text{minor}}^{\text{od}}$ | Minor tournaments goal step size | `25.4591` |
+| | $K_{\text{friendly}}^{\text{od}}$ | Friendlies goal step size | `24.9857` |
+| | $G_2^{\text{od}}, a^{\text{od}}, b^{\text{od}}$ | Goal margin multiplier parameters | `1.5915, 1.4614, 0.0108` |
+| | $H^{\text{od}}_{\text{start}}, H^{\text{od}}_{\text{end}}$ | Style Home advantage decay ($1950 \rightarrow 2026$) | `123.06, 12.99` |
+| | $D_{\text{od}}$ | Style logistic divisor | `1106.37` |
+| | $\mu$ | Base expected goal rate | `1.3500` |
 
 ---
 
@@ -178,3 +189,19 @@ We systematically evaluate a 5-dimensional binary feature grid of 32 GLM specifi
 | **M30** | DixonColes | Independent | Quadratic | No | Yes |
 | **M31** | DixonColes | Independent | Quadratic | Yes | No |
 | **M32** | DixonColes | Independent | Quadratic | Yes | Yes |
+| **M33** | Poisson | Shared | Quartic | No | No |
+| **M34** | Poisson | Shared | Quartic | No | Yes |
+| **M35** | Poisson | Shared | Quartic | Yes | No |
+| **M36** | Poisson | Shared | Quartic | Yes | Yes |
+| **M37** | Poisson | Independent | Quartic | No | No |
+| **M38** | Poisson | Independent | Quartic | No | Yes |
+| **M39** | Poisson | Independent | Quartic | Yes | No |
+| **M40** | Poisson | Independent | Quartic | Yes | Yes |
+| **M41** | DixonColes | Shared | Quartic | No | No |
+| **M42** | DixonColes | Shared | Quartic | No | Yes |
+| **M43** | DixonColes | Shared | Quartic | Yes | No |
+| **M44** | DixonColes | Shared | Quartic | Yes | Yes |
+| **M45** | DixonColes | Independent | Quartic | No | No |
+| **M46** | DixonColes | Independent | Quartic | No | Yes |
+| **M47** | DixonColes | Independent | Quartic | Yes | No |
+| **M48** | DixonColes | Independent | Quartic | Yes | Yes |

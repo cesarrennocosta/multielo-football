@@ -250,7 +250,8 @@ def evaluate_5cv(df, model_code='M32', rating_col='elo_diff', rating_col_6mo=Non
     if 'result' not in df_eval.columns:
         df_eval['result'] = ['H' if gh > ga else ('D' if gh == ga else 'A') for gh, ga in zip(df_eval['home_score'], df_eval['away_score'])]
         
-    df_eval = df_eval[df_eval['year'] >= year_min]
+    if year_min is not None:
+        df_eval = df_eval[df_eval['year'] >= year_min]
     if year_max is not None:
         df_eval = df_eval[df_eval['year'] <= year_max]
     df_eval = df_eval.sort_values('date').reset_index(drop=True)
@@ -365,7 +366,11 @@ def evaluate_aics(df, model_code='M32', rating_col='fifa_diff', rating_col_6mo=N
     if 'year' not in df_eval.columns:
         df_eval['year'] = df_eval['date'].dt.year
         
-    df_eval = df_eval[(df_eval['year'] >= year_min) & (df_eval['year'] <= year_max)].sort_values('date').reset_index(drop=True)
+    if year_min is not None:
+        df_eval = df_eval[df_eval['year'] >= year_min]
+    if year_max is not None:
+        df_eval = df_eval[df_eval['year'] <= year_max]
+    df_eval = df_eval.sort_values('date').reset_index(drop=True)
     
     if use_balanced_dataset:
         df_bal = get_balanced_learning_dataset()
@@ -483,23 +488,24 @@ def compute_metric_zscores(metrics_dict):
 
     return z_scores
 
-def evaluate_model(df, model_code='M32', rating_col='elo_diff', rating_col_6mo=None, tourn_col='tourn_weight', k_rating=14, eval_weight_mode='fifa_topology', use_balanced_dataset=True, weighted_training=True, year_min=1950, year_max=None):
+def evaluate_model(df, model_code='M48', rating_col='elo_diff', rating_col_6mo=None, tourn_col='tourn_weight', k_rating=14, eval_weight_mode='fifa_topology', use_balanced_dataset=True, weighted_training=True, year_min=1950, year_max=None):
     """
     Consolidated evaluation function computing 5-CV metrics, AICs, and Chance Z-Scores.
-    Supports Scheme A (weighted_training=True, M01-M32) and Scheme B (weighted_training=False, M33-M64).
+    Supports all 48 GLM models (M01-M48).
     """
     raw_code = str(model_code).upper().strip()
     m_num = int(raw_code.replace("M", "")) if raw_code.replace("M", "").isdigit() else 32
     
-    if m_num > 32:
-        base_code = f"M{(m_num - 32):02d}"
+    if m_num > 48:
+        base_code = f"M{((m_num - 1) % 48 + 1):02d}"
         weighted_training = False
     else:
         base_code = f"M{m_num:02d}"
 
     mod = train_model(df, model_code=base_code, rating_col=rating_col, tourn_col=tourn_col, k_rating=k_rating, weighted_training=weighted_training)
     cv_dict = evaluate_5cv(df, model_code=base_code, rating_col=rating_col, rating_col_6mo=rating_col_6mo, tourn_col=tourn_col, k_rating=k_rating, eval_weight_mode=eval_weight_mode, use_balanced_dataset=use_balanced_dataset, weighted_training=weighted_training, year_min=year_min, year_max=year_max)
-    aic_dict = evaluate_aics(df, model_code=base_code, rating_col=rating_col, rating_col_6mo=rating_col_6mo, tourn_col=tourn_col, k_rating=k_rating, trained_model=mod, eval_weight_mode=eval_weight_mode, use_balanced_dataset=use_balanced_dataset)
+    aic_ymax = year_max if year_max is not None else 2099
+    aic_dict = evaluate_aics(df, model_code=base_code, rating_col=rating_col, rating_col_6mo=rating_col_6mo, tourn_col=tourn_col, k_rating=k_rating, trained_model=mod, eval_weight_mode=eval_weight_mode, use_balanced_dataset=use_balanced_dataset, year_min=year_min, year_max=aic_ymax)
     z_dict = compute_metric_zscores(cv_dict)
     
     res = {
@@ -507,7 +513,7 @@ def evaluate_model(df, model_code='M32', rating_col='elo_diff', rating_col_6mo=N
         'base_model_code': base_code,
         'specs': str(mod.specs),
         'k_params': mod.k_tot,
-        'scheme': 'Scheme B (Category/Unweighted)' if m_num > 32 else 'Scheme A (Weighted FIFA)',
+        'scheme': 'Scheme B (Unweighted)' if not weighted_training else 'Scheme A (Weighted FIFA)',
         **cv_dict,
         **z_dict,
         **aic_dict

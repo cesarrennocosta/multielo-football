@@ -1,5 +1,16 @@
 """
-Taxonomy, Training, Parameter Management, and Prediction Specifications for the 32 Poisson GLM Models (M01-M32).
+Taxonomy, Training, Parameter Management, and Prediction Specifications for the 48 Poisson & Dixon-Coles Models (M01-M48).
+-------------------------------------------------------------------------------------------------------------------------
+Taxonomy Axes:
+  1. Distribution:       Poisson (P, M01-M16, M33-M40) vs. Dixon-Coles (B, M17-M32, M41-M48)
+  2. Coupling:           Shared (S) vs. Independent (I)
+  3. Rating Response:    Linear (L, M01-M04, M09-M12, M17-M20, M25-M28)
+                         Quadratic (Q, M05-M08, M13-M16, M21-M24, M29-M32)
+                         Quartic (Pi_4, M33-M40, M41-M48)
+  4. Temporal Trend:     None (0) vs. Time Decay Trend (T)
+  5. Competition Weight: None (0) vs. Binary Dummy (C)
+
+Total Models = 2 x 2 x 3 x 2 x 2 = 48 Models (M01 to M48).
 """
 
 import os
@@ -11,7 +22,7 @@ from scipy.optimize import minimize
 from scipy.stats import poisson
 
 GLM_TAXONOMY = {
-    # Independent Poisson Models (P)
+    # Independent Poisson Models (P) - Linear & Quadratic (M01-M16)
     'M01': {'dist': 'Poisson', 'coupling': 'Shared', 'response': 'Linear', 'decay': False, 'competition': False},
     'M02': {'dist': 'Poisson', 'coupling': 'Shared', 'response': 'Linear', 'decay': False, 'competition': True},
     'M03': {'dist': 'Poisson', 'coupling': 'Shared', 'response': 'Linear', 'decay': True, 'competition': False},
@@ -29,7 +40,7 @@ GLM_TAXONOMY = {
     'M15': {'dist': 'Poisson', 'coupling': 'Independent', 'response': 'Quadratic', 'decay': True, 'competition': False},
     'M16': {'dist': 'Poisson', 'coupling': 'Independent', 'response': 'Quadratic', 'decay': True, 'competition': True},
     
-    # Bivariate Dixon-Coles Models (B)
+    # Bivariate Dixon-Coles Models (B) - Linear & Quadratic (M17-M32)
     'M17': {'dist': 'DixonColes', 'coupling': 'Shared', 'response': 'Linear', 'decay': False, 'competition': False},
     'M18': {'dist': 'DixonColes', 'coupling': 'Shared', 'response': 'Linear', 'decay': False, 'competition': True},
     'M19': {'dist': 'DixonColes', 'coupling': 'Shared', 'response': 'Linear', 'decay': True, 'competition': False},
@@ -46,6 +57,26 @@ GLM_TAXONOMY = {
     'M30': {'dist': 'DixonColes', 'coupling': 'Independent', 'response': 'Quadratic', 'decay': False, 'competition': True},
     'M31': {'dist': 'DixonColes', 'coupling': 'Independent', 'response': 'Quadratic', 'decay': True, 'competition': False},
     'M32': {'dist': 'DixonColes', 'coupling': 'Independent', 'response': 'Quadratic', 'decay': True, 'competition': True},
+    
+    # Quartic Win Expectancy Models (Pi_4) - Poisson (M33-M40)
+    'M33': {'dist': 'Poisson', 'coupling': 'Shared', 'response': 'Quartic', 'decay': False, 'competition': False},
+    'M34': {'dist': 'Poisson', 'coupling': 'Shared', 'response': 'Quartic', 'decay': False, 'competition': True},
+    'M35': {'dist': 'Poisson', 'coupling': 'Shared', 'response': 'Quartic', 'decay': True, 'competition': False},
+    'M36': {'dist': 'Poisson', 'coupling': 'Shared', 'response': 'Quartic', 'decay': True, 'competition': True},
+    'M37': {'dist': 'Poisson', 'coupling': 'Independent', 'response': 'Quartic', 'decay': False, 'competition': False},
+    'M38': {'dist': 'Poisson', 'coupling': 'Independent', 'response': 'Quartic', 'decay': False, 'competition': True},
+    'M39': {'dist': 'Poisson', 'coupling': 'Independent', 'response': 'Quartic', 'decay': True, 'competition': False},
+    'M40': {'dist': 'Poisson', 'coupling': 'Independent', 'response': 'Quartic', 'decay': True, 'competition': True},
+    
+    # Quartic Win Expectancy Models (Pi_4) - Bivariate Dixon-Coles (M41-M48)
+    'M41': {'dist': 'DixonColes', 'coupling': 'Shared', 'response': 'Quartic', 'decay': False, 'competition': False},
+    'M42': {'dist': 'DixonColes', 'coupling': 'Shared', 'response': 'Quartic', 'decay': False, 'competition': True},
+    'M43': {'dist': 'DixonColes', 'coupling': 'Shared', 'response': 'Quartic', 'decay': True, 'competition': False},
+    'M44': {'dist': 'DixonColes', 'coupling': 'Shared', 'response': 'Quartic', 'decay': True, 'competition': True},
+    'M45': {'dist': 'DixonColes', 'coupling': 'Independent', 'response': 'Quartic', 'decay': False, 'competition': False},
+    'M46': {'dist': 'DixonColes', 'coupling': 'Independent', 'response': 'Quartic', 'decay': False, 'competition': True},
+    'M47': {'dist': 'DixonColes', 'coupling': 'Independent', 'response': 'Quartic', 'decay': True, 'competition': False},
+    'M48': {'dist': 'DixonColes', 'coupling': 'Independent', 'response': 'Quartic', 'decay': True, 'competition': True}
 }
 
 DEFAULT_PARAMS_DIR = os.path.expanduser("~/.multielo/params")
@@ -63,11 +94,11 @@ def get_standard_params_path(model_code='M32', rating_system='fifa-sum'):
 
 def get_model_specs(model_code='M32'):
     """
-    Retrieve architectural specifications for a given GLM model code (M01-M32).
+    Retrieve architectural specifications for a given model code (M01-M48).
     """
     code = str(model_code).upper().strip()
     if code not in GLM_TAXONOMY:
-        raise ValueError(f"Unknown model code '{model_code}'. Must be between M01 and M32.")
+        raise ValueError(f"Unknown model code '{model_code}'. Must be between M01 and M48.")
     return GLM_TAXONOMY[code]
 
 def dixon_coles_tau_vec(y_h, y_a, lh, la, rho):
@@ -86,7 +117,7 @@ def dixon_coles_tau_vec(y_h, y_a, lh, la, rho):
 
 def build_design_matrix(df, model_code='M32', rating_col='fifa_diff', tourn_col='tourn_weight'):
     """
-    Build design matrix X for any of the 32 GLM model specifications.
+    Build design matrix X for any of the 48 model specifications (M01-M48).
     Supports single scalar rating_col or multidimensional lists/tuples of rating_col names.
     """
     specs = get_model_specs(model_code)
@@ -96,32 +127,46 @@ def build_design_matrix(df, model_code='M32', rating_col='fifa_diff', tourn_col=
     else:
         r_cols = [rating_col]
         
-    neutral = df['neutral'].values if 'neutral' in df.columns else np.zeros(len(df))
+    neutral = np.asarray(df['neutral'].values, dtype=float) if 'neutral' in df.columns else np.zeros(len(df), dtype=float)
     
     if 'year' in df.columns:
-        year_val = (df['year'].values - 1950.0) / 75.0
+        year_val = (np.asarray(df['year'].values, dtype=float) - 1950.0) / 75.0
     elif 'date' in df.columns:
         years = pd.to_datetime(df['date']).dt.year.values
-        year_val = (years - 1950.0) / 75.0
+        year_val = (np.asarray(years, dtype=float) - 1950.0) / 75.0
     else:
-        year_val = np.zeros(len(df))
+        year_val = np.zeros(len(df), dtype=float)
         
-    X_dict = {'const': np.ones(len(df))}
+    X_dict = {'const': np.ones(len(df), dtype=float)}
     
     for idx, col in enumerate(r_cols):
         if col in df.columns:
-            diff_vals = np.clip(df[col].values / 400.0, -10.0, 10.0)
+            diff_vals = np.clip(np.asarray(df[col].values, dtype=float) / 400.0, -10.0, 10.0)
         elif 'diff_val' in df.columns and idx == 0:
-            diff_vals = np.clip(df['diff_val'].values / 400.0, -10.0, 10.0)
+            diff_vals = np.clip(np.asarray(df['diff_val'].values, dtype=float) / 400.0, -10.0, 10.0)
         else:
-            diff_vals = np.zeros(len(df))
+            diff_vals = np.zeros(len(df), dtype=float)
             
-        c_name = f"diff_{idx+1}" if len(r_cols) > 1 else "diff"
-        X_dict[c_name] = diff_vals
-        
-        if specs['response'] == 'Quadratic':
+        if specs['response'] == 'Linear':
+            c_name = f"diff_{idx+1}" if len(r_cols) > 1 else "diff"
+            X_dict[c_name] = diff_vals
+            
+        elif specs['response'] == 'Quadratic':
+            c_name = f"diff_{idx+1}" if len(r_cols) > 1 else "diff"
             c_sq = f"diff2_{idx+1}" if len(r_cols) > 1 else "diff2"
+            X_dict[c_name] = diff_vals
             X_dict[c_sq] = np.clip(diff_vals ** 2, 0.0, 100.0)
+            
+        elif specs['response'] == 'Quartic':
+            # Win expectancy basis: w = 1 / (1 + 10^(-d)) - 0.5 in (-0.5, 0.5)
+            we_vals = 1.0 / (1.0 + 10.0 ** (-diff_vals))
+            w_centered = np.asarray(we_vals - 0.5, dtype=float)
+            
+            pfx = f"we_{idx+1}" if len(r_cols) > 1 else "we"
+            X_dict[f"{pfx}_1"] = w_centered
+            X_dict[f"{pfx}_2"] = np.asarray(w_centered ** 2, dtype=float)
+            X_dict[f"{pfx}_3"] = np.asarray(w_centered ** 3, dtype=float)
+            X_dict[f"{pfx}_4"] = np.asarray(w_centered ** 4, dtype=float)
             
     if specs['coupling'] == 'Independent':
         X_dict['neutral'] = neutral
@@ -131,54 +176,53 @@ def build_design_matrix(df, model_code='M32', rating_col='fifa_diff', tourn_col=
         
     if specs['competition']:
         if tourn_col in df.columns:
-            X_dict['tourn_w'] = df[tourn_col].values / 50.0
+            X_dict['tourn_w'] = np.asarray(df[tourn_col].values, dtype=float) / 50.0
         elif 'tournament' in df.columns:
             t_map = {'Friendly': 20, 'FIFA World Cup': 60, 'Copa América': 50, 'UEFA Euro': 50}
-            X_dict['tourn_w'] = np.array([t_map.get(t, 30) for t in df['tournament']]) / 50.0
+            X_dict['tourn_w'] = np.array([t_map.get(t, 30) for t in df['tournament']], dtype=float) / 50.0
         else:
-            X_dict['tourn_w'] = np.ones(len(df)) * (30.0 / 50.0)
+            X_dict['tourn_w'] = np.ones(len(df), dtype=float) * (30.0 / 50.0)
             
-    return pd.DataFrame(X_dict)
+    return pd.DataFrame(X_dict, dtype=float)
 
 SYSTEM_K_RATING = {
     'fifa-sum': 0,
     'eloratings': 0,
-    '1eloF': 4,
+    '1elos': 4,
     '1elo-simple': 4,
-    '1eloG': 7,
-    '1elo-g': 7,
-    '1eloX': 7,
+    '1elox': 7,
     '1elo-x': 7,
-    '2eloG': 14,
-    '2elo-g': 14,
-    '2eloOD': 5,
-    '2elo-od': 5,
-    '2eloODG': 7,
-    '2elo-odg': 7,
-    '2eloFS': 8,
+    '1elog': 7,
+    '1elo-g': 7,
+    '1elogc': 8,
+    '1elo-gc': 8,
+    '1eloc': 10,
+    '1elo-complete': 10,
+    '1elocc': 11,
+    '1elo-cc': 11,
+    '2elofs': 8,
     '2elo-fast-slow': 8,
-    '3eloH': 8,
-    '3elo-hybrid': 8,
-    '3eloC': 14,
-    '3elo-complete': 14,
-    '3eloODG': 11,
-    '3elo-odg': 11,
-    '4elo': 12,
-    '4eloM': 12,
-    '4elo-multiscale': 12,
-    '4eloG': 15,
-    '4elo-g': 15,
-    '4elood+2g': 14,
-    '4elo_od_2g': 14,
-    '4elood2g': 14,
-    '3elood+1g': 10,
-    '3elo_od_1g': 10,
-    '3elood1g': 10
+    '2elofsk': 10,
+    '2elofsg': 10,
+    '2elofsgc': 11,
+    '2elofsc': 14,
+    '2elofscc': 15,
+    '2elood': 5,
+    '2elo-od': 5,
+    '2eloodk': 7,
+    '2eloodg': 7,
+    '2eloodgc': 8,
+    '2eloodc': 10,
+    '2eloodcc': 11,
+    '3elo': 17,
+    '3elo-hybrid': 17,
+    '4elo': 21,
+    '4elo-multiscale': 21
 }
 
 class TrainedModel:
     """
-    Encapsulates a trained GLM Poisson / Dixon-Coles model from M01 to M32.
+    Encapsulates a trained GLM Poisson / Dixon-Coles model from M01 to M48.
     """
     def __init__(self, model_code, params_home, params_away, rho=0.0, rating_col='fifa_diff', rating_system='fifa-sum', k_rating=None):
         self.model_code = str(model_code).upper().strip()
@@ -194,7 +238,6 @@ class TrainedModel:
         if k_rating is not None:
             self.k_rating = int(k_rating)
         else:
-            # Infer k_rating from system prefix
             matched_k = 0
             for sys_key, k_val in SYSTEM_K_RATING.items():
                 if sys_key.lower() in self.rating_system.lower():
@@ -220,9 +263,15 @@ class TrainedModel:
         
         row_feat = [1.0]
         for d in diff_vals:
-            row_feat.append(d)
-            if self.specs['response'] == 'Quadratic':
+            if self.specs['response'] == 'Linear':
+                row_feat.append(d)
+            elif self.specs['response'] == 'Quadratic':
+                row_feat.append(d)
                 row_feat.append(d ** 2)
+            elif self.specs['response'] == 'Quartic':
+                we_val = 1.0 / (1.0 + 10.0 ** (-d))
+                w = we_val - 0.5
+                row_feat.extend([w, w**2, w**3, w**4])
                 
         if self.specs['coupling'] == 'Independent':
             row_feat.append(neutral)
@@ -337,32 +386,23 @@ class TrainedModel:
 
 def train_model(df, model_code='M32', rating_col='fifa_diff', tourn_col='tourn_weight', rating_system='fifa-sum', k_rating=14, weighted_training=True):
     """
-    Train any of the 64 GLM models (M01-M32 with Scheme A FIFA weights, M33-M64 with Scheme B category/unweighted).
+    Train any of the 48 models (M01-M48).
     """
-    raw_code = str(model_code).upper().strip()
-    m_num = int(raw_code.replace("M", "")) if raw_code.replace("M", "").isdigit() else 32
-    
-    if m_num > 32:
-        base_code = f"M{(m_num - 32):02d}"
-        weighted_training = False
-    else:
-        base_code = f"M{m_num:02d}"
-        
-    code = base_code
+    code = str(model_code).upper().strip()
     specs = get_model_specs(code)
     
     X_full = build_design_matrix(df, model_code=code, rating_col=rating_col, tourn_col=tourn_col)
-    y_h = df['home_score'].values
-    y_a = df['away_score'].values
+    y_h = np.asarray(df['home_score'].values, dtype=float)
+    y_a = np.asarray(df['away_score'].values, dtype=float)
     
     w_vec = None
     if weighted_training:
         if tourn_col in df.columns:
-            w_vec = df[tourn_col].values
+            w_vec = np.asarray(df[tourn_col].values, dtype=float)
         elif 'fifa_weight' in df.columns:
-            w_vec = df['fifa_weight'].values
+            w_vec = np.asarray(df['fifa_weight'].values, dtype=float)
         elif 'eval_weight' in df.columns:
-            w_vec = df['eval_weight'].values
+            w_vec = np.asarray(df['eval_weight'].values, dtype=float)
             
     try:
         if w_vec is not None:

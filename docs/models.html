@@ -1,0 +1,1490 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Methods &amp; Model Architecture Framework – MultiElo Football</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./https://raw.githubusercontent.com/cesarrennocosta/multielo-football/main/docs/favicon.ico" rel="icon">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-b85bc7c33db8c58e0ec93c3465666fed.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-56dc32c426be555a1d77c9ae6e4c859f.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-cb6193d658a1a89e0eb8bf6daebb3c87.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-56dc32c426be555a1d77c9ae6e4c859f.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">MultiElo Football</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="./index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./rankings.html"> 
+<span class="menu-text">Global Rankings</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./ratings.html"> 
+<span class="menu-text">Team Trajectories</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./world_no1.html"> 
+<span class="menu-text">World #1 Style</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./style_space.html"> 
+<span class="menu-text">Style Space</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./demo_simulation.html"> 
+<span class="menu-text">Python Library</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link active" href="./models.html" aria-current="page"> 
+<span class="menu-text">Methods</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/cesarrennocosta/multielo-football"> <i class="bi bi-github" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#production-rating-architectures-1eloch-2eloodch" id="toc-production-rating-architectures-1eloch-2eloodch" class="nav-link active" data-scroll-target="#production-rating-architectures-1eloch-2eloodch">1. Production Rating Architectures (<code>1eloCh</code> &amp; <code>2eloODCh</code>)</a>
+  <ul class="collapse">
+  <li><a href="#mathematical-rating-update-equations" id="toc-mathematical-rating-update-equations" class="nav-link" data-scroll-target="#mathematical-rating-update-equations">Mathematical Rating Update Equations</a></li>
+  <li><a href="#standard-reference-parameters" id="toc-standard-reference-parameters" class="nav-link" data-scroll-target="#standard-reference-parameters">Standard Reference Parameters:</a></li>
+  </ul></li>
+  <li><a href="#model-m_32-bivariate-poisson-glm-framework-b-i-q-t-c" id="toc-model-m_32-bivariate-poisson-glm-framework-b-i-q-t-c" class="nav-link" data-scroll-target="#model-m_32-bivariate-poisson-glm-framework-b-i-q-t-c">2. Model <span class="math inline">\(M_{32}\)</span> Bivariate Poisson GLM Framework (<code>B-I-Q-T-C</code>)</a>
+  <ul class="collapse">
+  <li><a href="#log-linear-poisson-intensities-lambda_h-lambda_a" id="toc-log-linear-poisson-intensities-lambda_h-lambda_a" class="nav-link" data-scroll-target="#log-linear-poisson-intensities-lambda_h-lambda_a">Log-Linear Poisson Intensities (<span class="math inline">\(\lambda_H, \lambda_A\)</span>):</a></li>
+  <li><a href="#feature-vectors-boldsymbolx_h-and-boldsymbolx_a" id="toc-feature-vectors-boldsymbolx_h-and-boldsymbolx_a" class="nav-link" data-scroll-target="#feature-vectors-boldsymbolx_h-and-boldsymbolx_a">Feature Vectors (<span class="math inline">\(\boldsymbol{x}_H\)</span> and <span class="math inline">\(\boldsymbol{x}_A\)</span>):</a></li>
+  <li><a href="#fitted-glm-parameter-coefficients-params_model_3eloc_m32_all_rating_m32_all.json" id="toc-fitted-glm-parameter-coefficients-params_model_3eloc_m32_all_rating_m32_all.json" class="nav-link" data-scroll-target="#fitted-glm-parameter-coefficients-params_model_3eloc_m32_all_rating_m32_all.json">Fitted GLM Parameter Coefficients (<code>params_model_3eloC_M32_ALL_rating_M32_ALL.json</code>):</a></li>
+  <li><a href="#bivariate-dixon-coles-goal-probability-distribution" id="toc-bivariate-dixon-coles-goal-probability-distribution" class="nav-link" data-scroll-target="#bivariate-dixon-coles-goal-probability-distribution">Bivariate Dixon-Coles Goal Probability Distribution:</a></li>
+  <li><a href="#model-validation-cross-validation-metrics" id="toc-model-validation-cross-validation-metrics" class="nav-link" data-scroll-target="#model-validation-cross-validation-metrics">Model Validation &amp; Cross-Validation Metrics:</a></li>
+  </ul></li>
+  <li><a href="#systematic-32-poisson-glm-feature-grid-m_01m_32" id="toc-systematic-32-poisson-glm-feature-grid-m_01m_32" class="nav-link" data-scroll-target="#systematic-32-poisson-glm-feature-grid-m_01m_32">3. Systematic 32 Poisson GLM Feature Grid (<span class="math inline">\(M_{01}\)</span>–<span class="math inline">\(M_{32}\)</span>)</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content column-page-left" id="quarto-document-content">
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Methods &amp; Model Architecture Framework</h1>
+<p class="subtitle lead">Mathematical Formulations, 1eloCh &amp; 2eloODCh Dynamics, Model M32, and Parameter Specifications</p>
+</div>
+
+
+
+<div class="quarto-title-meta column-page-left">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>This section details the mathematical formulations and parameter estimates for the standard reference <strong>1eloCh</strong> (overall winning strength) and <strong>2eloODCh</strong> (tactical offense/defense goal capacities) rating architectures, alongside the <strong><span class="math inline">\(M_{32}\)</span> Bivariate Poisson GLM</strong> forecasting model.</p>
+<hr>
+<section id="production-rating-architectures-1eloch-2eloodch" class="level2">
+<h2 class="anchored" data-anchor-id="production-rating-architectures-1eloch-2eloodch">1. Production Rating Architectures (<code>1eloCh</code> &amp; <code>2eloODCh</code>)</h2>
+<p>The multi-vector rating platform combines two specialized, cross-validated architectures: 1. <strong>Overall Rating (<span class="math inline">\(R^e\)</span>) — <code>1eloCh</code></strong>: Optimally tuned for long-term structural forecasting (<code>CV_RPS_slow</code>). 2. <strong>Offensive (<span class="math inline">\(R^o\)</span>) &amp; Defensive (<span class="math inline">\(R^d\)</span>) Ratings — <code>2eloODCh</code></strong>: Optimally tuned for short-term outcome and exact goal capacity forecasting (<code>CV_Fast+ESD</code>).</p>
+<section id="mathematical-rating-update-equations" class="level3">
+<h3 class="anchored" data-anchor-id="mathematical-rating-update-equations">Mathematical Rating Update Equations</h3>
+<section id="overall-rating-update-re-via-1eloch" class="level4">
+<h4 class="anchored" data-anchor-id="overall-rating-update-re-via-1eloch">1. Overall Rating Update (<span class="math inline">\(R^e\)</span> via <code>1eloCh</code>):</h4>
+<p>For a match between Home Team <span class="math inline">\(H\)</span> and Away Team <span class="math inline">\(A\)</span> on year <span class="math inline">\(t\)</span>:</p>
+<p>Dynamic linear time-decaying home advantage <span class="math inline">\(H(t)\)</span>: <span class="math display">\[H(t) = H_{\text{start}} + (H_{\text{end}} - H_{\text{start}}) \cdot \max\left(0, \min\left(1, \frac{\text{Year} - 1950}{76}\right)\right)\]</span></p>
+<p>Expected win probability <span class="math inline">\(E_H\)</span> via logistic sigmoid: <span class="math display">\[E_H = \frac{1}{1 + 10^{-\frac{(R^e_H + H(t) \cdot (1 - I_{\text{neutral}}) - R^e_A)}{D_{\text{overall}}}}}\]</span></p>
+<p>Goal difference margin scaling multiplier <span class="math inline">\(G(\Delta g)\)</span> (where <span class="math inline">\(\Delta g = |g_H - g_A|\)</span>): <span class="math display">\[G(\Delta g) = \begin{cases}
+1.0 &amp; \text{if } \Delta g \le 1 \\
+G_2 &amp; \text{if } \Delta g = 2 \\
+a_{\text{margin}} + b_{\text{margin}} \cdot \Delta g &amp; \text{if } \Delta g \ge 3
+\end{cases}\]</span></p>
+<p>Effective tier-specific step size: <span class="math display">\[K_{\text{eff}} = K_{\text{tier}}(\text{Tournament}) \cdot G(\Delta g)\]</span></p>
+<p>Overall rating update: <span class="math display">\[R^e_{H, k+1} = R^e_{H, k} + K_{\text{eff}} \cdot (S_H - E_H)\]</span> <span class="math display">\[R^e_{A, k+1} = R^e_{A, k} + K_{\text{eff}} \cdot (S_A - E_A)\]</span></p>
+<hr>
+</section>
+<section id="tactical-style-updates-offensive-ro-defensive-rd-via-2eloodch" class="level4">
+<h4 class="anchored" data-anchor-id="tactical-style-updates-offensive-ro-defensive-rd-via-2eloodch">2. Tactical Style Updates (Offensive <span class="math inline">\(R^o\)</span> &amp; Defensive <span class="math inline">\(R^d\)</span> via <code>2eloODCh</code>):</h4>
+<p>Dynamic style home advantage <span class="math inline">\(H_{\text{OD}}(t)\)</span>: <span class="math display">\[H_{\text{OD}}(t) = H^{\text{od}}_{\text{start}} + (H^{\text{od}}_{\text{end}} - H^{\text{od}}_{\text{start}}) \cdot \max\left(0, \min\left(1, \frac{\text{Year} - 1950}{76}\right)\right)\]</span></p>
+<p>Expected Poisson goal intensities (<span class="math inline">\(\lambda_H, \lambda_A\)</span>): <span class="math display">\[\lambda_H = \mu \cdot 10^{\frac{R^o_H - R^d_A + H_{\text{OD}}(t) \cdot (1 - I_{\text{neutral}})}{D_{\text{od}}}}\]</span> <span class="math display">\[\lambda_A = \mu \cdot 10^{\frac{R^o_A - (R^d_H + H_{\text{OD}}(t) \cdot (1 - I_{\text{neutral}}))}{D_{\text{od}}}}\]</span></p>
+<p>Tactical multi-vector updates: <span class="math display">\[R^o_{H, k+1} = R^o_{H, k} + K^{\text{od}}_{\text{eff}} \cdot (g_H - \lambda_H)\]</span> <span class="math display">\[R^d_{A, k+1} = R^d_{A, k} + K^{\text{od}}_{\text{eff}} \cdot (\lambda_H - g_H)\]</span> <span class="math display">\[R^o_{A, k+1} = R^o_{A, k} + K^{\text{od}}_{\text{eff}} \cdot (g_A - \lambda_A)\]</span> <span class="math display">\[R^d_{H, k+1} = R^d_{H, k} + K^{\text{od}}_{\text{eff}} \cdot (\lambda_A - g_A)\]</span></p>
+<hr>
+</section>
+</section>
+<section id="standard-reference-parameters" class="level3">
+<h3 class="anchored" data-anchor-id="standard-reference-parameters">Standard Reference Parameters:</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 23%">
+<col style="width: 23%">
+<col style="width: 23%">
+<col style="width: 29%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">System</th>
+<th style="text-align: left;">Parameter</th>
+<th style="text-align: left;">Description</th>
+<th style="text-align: center;">Tuned Value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong><code>1eloCh</code></strong></td>
+<td style="text-align: left;"><span class="math inline">\(K_{\text{WC}}\)</span></td>
+<td style="text-align: left;">World Cup Finals step size</td>
+<td style="text-align: center;"><code>91.9364</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="math inline">\(K_{\text{major}}\)</span></td>
+<td style="text-align: left;">Continental Finals step size</td>
+<td style="text-align: center;"><code>69.2474</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="math inline">\(K_{\text{qual}}\)</span></td>
+<td style="text-align: left;">Qualifiers step size</td>
+<td style="text-align: center;"><code>57.1201</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="math inline">\(K_{\text{minor}}\)</span></td>
+<td style="text-align: left;">Minor tournaments step size</td>
+<td style="text-align: center;"><code>47.5509</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="math inline">\(K_{\text{friendly}}\)</span></td>
+<td style="text-align: left;">Friendlies step size</td>
+<td style="text-align: center;"><code>46.7318</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="math inline">\(G_2\)</span></td>
+<td style="text-align: left;">2-goal margin multiplier</td>
+<td style="text-align: center;"><code>1.9710</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="math inline">\(a_{\text{margin}}, b_{\text{margin}}\)</span></td>
+<td style="text-align: left;">Margin linear scaling parameters</td>
+<td style="text-align: center;"><code>0.8172, 0.3397</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="math inline">\(H_{\text{start}}, H_{\text{end}}\)</span></td>
+<td style="text-align: left;">Home advantage decay (<span class="math inline">\(1950 \rightarrow 2026\)</span>)</td>
+<td style="text-align: center;"><code>204.70, 28.67</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="math inline">\(D_{\text{overall}}\)</span></td>
+<td style="text-align: left;">Logistic scale divisor</td>
+<td style="text-align: center;"><code>430.64</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong><code>2eloODCh</code></strong></td>
+<td style="text-align: left;"><span class="math inline">\(K_{\text{WC}}^{\text{od}}\)</span></td>
+<td style="text-align: left;">World Cup goal capacity step size</td>
+<td style="text-align: center;"><code>55.6998</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="math inline">\(K_{\text{major}}^{\text{od}}\)</span></td>
+<td style="text-align: left;">Continental Finals goal step size</td>
+<td style="text-align: center;"><code>39.8324</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="math inline">\(K_{\text{qual}}^{\text{od}}\)</span></td>
+<td style="text-align: left;">Qualifiers goal step size</td>
+<td style="text-align: center;"><code>26.2045</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="math inline">\(K_{\text{minor}}^{\text{od}}\)</span></td>
+<td style="text-align: left;">Minor tournaments goal step size</td>
+<td style="text-align: center;"><code>25.4591</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="math inline">\(K_{\text{friendly}}^{\text{od}}\)</span></td>
+<td style="text-align: left;">Friendlies goal step size</td>
+<td style="text-align: center;"><code>24.9857</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="math inline">\(G_2^{\text{od}}, a^{\text{od}}, b^{\text{od}}\)</span></td>
+<td style="text-align: left;">Goal margin multiplier parameters</td>
+<td style="text-align: center;"><code>1.5915, 1.4614, 0.0108</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="math inline">\(H^{\text{od}}_{\text{start}}, H^{\text{od}}_{\text{end}}\)</span></td>
+<td style="text-align: left;">Style Home advantage decay (<span class="math inline">\(1950 \rightarrow 2026\)</span>)</td>
+<td style="text-align: center;"><code>123.06, 12.99</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="math inline">\(D_{\text{od}}\)</span></td>
+<td style="text-align: left;">Style logistic divisor</td>
+<td style="text-align: center;"><code>1106.37</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="math inline">\(\mu\)</span></td>
+<td style="text-align: left;">Base expected goal rate</td>
+<td style="text-align: center;"><code>1.3500</code></td>
+</tr>
+</tbody>
+</table>
+<hr>
+</section>
+</section>
+<section id="model-m_32-bivariate-poisson-glm-framework-b-i-q-t-c" class="level2">
+<h2 class="anchored" data-anchor-id="model-m_32-bivariate-poisson-glm-framework-b-i-q-t-c">2. Model <span class="math inline">\(M_{32}\)</span> Bivariate Poisson GLM Framework (<code>B-I-Q-T-C</code>)</h2>
+<p>Model <strong><span class="math inline">\(M_{32}\)</span></strong> is a <strong>21-parameter Bivariate Poisson Generalized Linear Model (GLM)</strong> with quadratic rating response, non-linear temporal trends, competition weighting, and separate Home/Away feature vectors.</p>
+<section id="log-linear-poisson-intensities-lambda_h-lambda_a" class="level3">
+<h3 class="anchored" data-anchor-id="log-linear-poisson-intensities-lambda_h-lambda_a">Log-Linear Poisson Intensities (<span class="math inline">\(\lambda_H, \lambda_A\)</span>):</h3>
+<p>The expected goal intensities for the Home team (<span class="math inline">\(\lambda_H\)</span>) and Away team (<span class="math inline">\(\lambda_A\)</span>) are modeled via exponential link functions:</p>
+<p><span class="math display">\[\ln \lambda_H = \boldsymbol{\beta}_{\text{home}}^T \boldsymbol{x}_H\]</span></p>
+<p><span class="math display">\[\ln \lambda_A = \boldsymbol{\beta}_{\text{away}}^T \boldsymbol{x}_A\]</span></p>
+</section>
+<section id="feature-vectors-boldsymbolx_h-and-boldsymbolx_a" class="level3">
+<h3 class="anchored" data-anchor-id="feature-vectors-boldsymbolx_h-and-boldsymbolx_a">Feature Vectors (<span class="math inline">\(\boldsymbol{x}_H\)</span> and <span class="math inline">\(\boldsymbol{x}_A\)</span>):</h3>
+<p>The 9-element feature vectors incorporate overall strength differentials, tactical style interactions, non-linear quadratic terms, venue indicators, and temporal trend polynomials:</p>
+<p><span class="math display">\[\boldsymbol{x}_H = \big[ 1, \, \Delta R_{e, H}, \, \Delta R_{\text{style}, H}, \, \Delta R_{e, H}^2, \, \Delta R_{\text{style}, H}^2, \, I_{\text{home}}, \, t_{\text{norm}}, \, t_{\text{norm}}^2, \, I_{\text{comp}} \big]^T\]</span></p>
+<p><span class="math display">\[\boldsymbol{x}_A = \big[ 1, \, \Delta R_{e, A}, \, \Delta R_{\text{style}, A}, \, \Delta R_{e, A}^2, \, \Delta R_{\text{style}, A}^2, \, I_{\text{home}}, \, t_{\text{norm}}, \, t_{\text{norm}}^2, \, I_{\text{comp}} \big]^T\]</span></p>
+<p>where: - <span class="math inline">\(\Delta R_{e, H} = R^e_H - R^e_A\)</span> (Overall Elo Differential) - <span class="math inline">\(\Delta R_{\text{style}, H} = R^o_H - R^d_A\)</span> (Home Offense vs Away Defense Differential) - <span class="math inline">\(\Delta R_{\text{style}, A} = R^o_A - R^d_H\)</span> (Away Offense vs Home Defense Differential) - <span class="math inline">\(I_{\text{home}} \in \{0, 1\}\)</span> (Home Venue Advantage Indicator) - <span class="math inline">\(t_{\text{norm}} = \frac{\text{Year} - 1872}{154}\)</span> (Normalized Historical Time Trend) - <span class="math inline">\(I_{\text{comp}} \in \{0, 1\}\)</span> (Competitive Tournament Match Indicator)</p>
+<hr>
+</section>
+<section id="fitted-glm-parameter-coefficients-params_model_3eloc_m32_all_rating_m32_all.json" class="level3">
+<h3 class="anchored" data-anchor-id="fitted-glm-parameter-coefficients-params_model_3eloc_m32_all_rating_m32_all.json">Fitted GLM Parameter Coefficients (<code>params_model_3eloC_M32_ALL_rating_M32_ALL.json</code>):</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 22%">
+<col style="width: 27%">
+<col style="width: 27%">
+<col style="width: 22%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Feature Parameter</th>
+<th style="text-align: center;">Home Coefficient (<span class="math inline">\(\boldsymbol{\beta}_{\text{home}}\)</span>)</th>
+<th style="text-align: center;">Away Coefficient (<span class="math inline">\(\boldsymbol{\beta}_{\text{away}}\)</span>)</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>Intercept</strong> (<code>const</code>)</td>
+<td style="text-align: center;"><code>+0.0002435</code></td>
+<td style="text-align: center;"><code>+0.0002933</code></td>
+<td style="text-align: left;">Base baseline intensity constant</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Elo Differential</strong> (<code>elo_diff</code>)</td>
+<td style="text-align: center;"><code>+0.0016433</code></td>
+<td style="text-align: center;"><code>+0.0015649</code></td>
+<td style="text-align: left;">Linear overall Elo differential response</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Tactical Style Differential</strong> (<code>off_def_diff</code>)</td>
+<td style="text-align: center;"><code>-7.0576e-08</code></td>
+<td style="text-align: center;"><code>-4.7528e-08</code></td>
+<td style="text-align: left;">Linear offensive vs defensive interaction</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Elo Differential Squared</strong> (<code>elo_diff_sq</code>)</td>
+<td style="text-align: center;"><code>+2.4301e-07</code></td>
+<td style="text-align: center;"><code>+3.7748e-07</code></td>
+<td style="text-align: left;">Non-linear overall rating response curve</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Style Differential Squared</strong> (<code>off_def_diff_sq</code>)</td>
+<td style="text-align: center;"><code>+0.1338331</code></td>
+<td style="text-align: center;"><code>-0.2937227</code></td>
+<td style="text-align: left;">Non-linear tactical style interaction curvature</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Home Advantage</strong> (<code>is_home</code>)</td>
+<td style="text-align: center;"><code>+0.0036401</code></td>
+<td style="text-align: center;"><code>+0.0010374</code></td>
+<td style="text-align: left;">Home venue advantage scaling coefficient</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Temporal Trend (Linear)</strong> (<code>year_norm</code>)</td>
+<td style="text-align: center;"><code>-5.9611e-05</code></td>
+<td style="text-align: center;"><code>+1.7682e-05</code></td>
+<td style="text-align: left;">Historical era trend adjustment factor</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Temporal Trend (Quadratic)</strong> (<code>year_norm2</code>)</td>
+<td style="text-align: center;"><code>+0.3656975</code></td>
+<td style="text-align: center;"><code>+0.1680858</code></td>
+<td style="text-align: left;">Modern era goal frequency polynomial shift</td>
+</tr>
+</tbody>
+</table>
+<hr>
+</section>
+<section id="bivariate-dixon-coles-goal-probability-distribution" class="level3">
+<h3 class="anchored" data-anchor-id="bivariate-dixon-coles-goal-probability-distribution">Bivariate Dixon-Coles Goal Probability Distribution:</h3>
+<p>The joint scoreline probability matrix <span class="math inline">\(P(G_H = x, G_A = y)\)</span> applies the Dixon-Coles low-score dependency factor <span class="math inline">\(\rho = -0.082093\)</span>:</p>
+<p><span class="math display">\[P(G_H = x, G_A = y) = \tau(x, y) \cdot \left( \frac{\lambda_H^x e^{-\lambda_H}}{x!} \right) \cdot \left( \frac{\lambda_A^y e^{-\lambda_A}}{y!} \right)\]</span></p>
+<p>where:</p>
+<p><span class="math display">\[\tau(x, y) = \begin{cases}
+1 - \lambda_H \lambda_A \rho &amp; \text{if } x = 0, y = 0 \\
+1 + \lambda_H \rho &amp; \text{if } x = 1, y = 0 \\
+1 + \lambda_A \rho &amp; \text{if } x = 0, y = 1 \\
+1 - \rho &amp; \text{if } x = 1, y = 1 \\
+1 &amp; \text{otherwise}
+\end{cases}\]</span></p>
+<hr>
+</section>
+<section id="model-validation-cross-validation-metrics" class="level3">
+<h3 class="anchored" data-anchor-id="model-validation-cross-validation-metrics">Model Validation &amp; Cross-Validation Metrics:</h3>
+<ul>
+<li><strong>Ranked Probability Score (RPS)</strong>: <code>0.1666</code></li>
+<li><strong>Error Score Distribution (ESD)</strong>: <code>1.8655</code></li>
+<li><strong>5-Fold Cross-Validation Metric</strong>: <code>0.2623 ± 0.0076</code></li>
+</ul>
+<hr>
+</section>
+</section>
+<section id="systematic-32-poisson-glm-feature-grid-m_01m_32" class="level2">
+<h2 class="anchored" data-anchor-id="systematic-32-poisson-glm-feature-grid-m_01m_32">3. Systematic 32 Poisson GLM Feature Grid (<span class="math inline">\(M_{01}\)</span>–<span class="math inline">\(M_{32}\)</span>)</h2>
+<p>We systematically evaluate a 5-dimensional binary feature grid of 32 GLM specifications (<span class="math inline">\(M_{01}\)</span> through <span class="math inline">\(M_{32}\)</span>):</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 15%">
+<col style="width: 15%">
+<col style="width: 15%">
+<col style="width: 15%">
+<col style="width: 19%">
+<col style="width: 19%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Model Code</th>
+<th style="text-align: left;">Distribution</th>
+<th style="text-align: left;">Parameter Coupling</th>
+<th style="text-align: left;">Rating Response</th>
+<th style="text-align: center;">Temporal Decay (T)</th>
+<th style="text-align: center;">Competition Weight (C)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>M01</strong></td>
+<td style="text-align: left;">Poisson</td>
+<td style="text-align: left;">Shared</td>
+<td style="text-align: left;">Linear</td>
+<td style="text-align: center;">No</td>
+<td style="text-align: center;">No</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>M02</strong></td>
+<td style="text-align: left;">Poisson</td>
+<td style="text-align: left;">Shared</td>
+<td style="text-align: left;">Linear</td>
+<td style="text-align: center;">No</td>
+<td style="text-align: center;">Yes</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>M03</strong></td>
+<td style="text-align: left;">Poisson</td>
+<td style="text-align: left;">Shared</td>
+<td style="text-align: left;">Linear</td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: center;">No</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>M04</strong></td>
+<td style="text-align: left;">Poisson</td>
+<td style="text-align: left;">Shared</td>
+<td style="text-align: left;">Linear</td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: center;">Yes</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>M05</strong></td>
+<td style="text-align: left;">Poisson</td>
+<td style="text-align: left;">Shared</td>
+<td style="text-align: left;">Quadratic</td>
+<td style="text-align: center;">No</td>
+<td style="text-align: center;">No</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>M06</strong></td>
+<td style="text-align: left;">Poisson</td>
+<td style="text-align: left;">Shared</td>
+<td style="text-align: left;">Quadratic</td>
+<td style="text-align: center;">No</td>
+<td style="text-align: center;">Yes</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>M07</strong></td>
+<td style="text-align: left;">Poisson</td>
+<td style="text-align: left;">Shared</td>
+<td style="text-align: left;">Quadratic</td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: center;">No</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>M08</strong></td>
+<td style="text-align: left;">Poisson</td>
+<td style="text-align: left;">Shared</td>
+<td style="text-align: left;">Quadratic</td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: center;">Yes</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>M09</strong></td>
+<td style="text-align: left;">Poisson</td>
+<td style="text-align: left;">Independent</td>
+<td style="text-align: left;">Linear</td>
+<td style="text-align: center;">No</td>
+<td style="text-align: center;">No</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>M10</strong></td>
+<td style="text-align: left;">Poisson</td>
+<td style="text-align: left;">Independent</td>
+<td style="text-align: left;">Linear</td>
+<td style="text-align: center;">No</td>
+<td style="text-align: center;">Yes</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>M11</strong></td>
+<td style="text-align: left;">Poisson</td>
+<td style="text-align: left;">Independent</td>
+<td style="text-align: left;">Linear</td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: center;">No</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>M12</strong></td>
+<td style="text-align: left;">Poisson</td>
+<td style="text-align: left;">Independent</td>
+<td style="text-align: left;">Linear</td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: center;">Yes</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>M13</strong></td>
+<td style="text-align: left;">Poisson</td>
+<td style="text-align: left;">Independent</td>
+<td style="text-align: left;">Quadratic</td>
+<td style="text-align: center;">No</td>
+<td style="text-align: center;">No</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>M14</strong></td>
+<td style="text-align: left;">Poisson</td>
+<td style="text-align: left;">Independent</td>
+<td style="text-align: left;">Quadratic</td>
+<td style="text-align: center;">No</td>
+<td style="text-align: center;">Yes</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>M15</strong></td>
+<td style="text-align: left;">Poisson</td>
+<td style="text-align: left;">Independent</td>
+<td style="text-align: left;">Quadratic</td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: center;">No</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>M16</strong></td>
+<td style="text-align: left;">Poisson</td>
+<td style="text-align: left;">Independent</td>
+<td style="text-align: left;">Quadratic</td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: center;">Yes</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>M17</strong></td>
+<td style="text-align: left;">DixonColes</td>
+<td style="text-align: left;">Shared</td>
+<td style="text-align: left;">Linear</td>
+<td style="text-align: center;">No</td>
+<td style="text-align: center;">No</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>M18</strong></td>
+<td style="text-align: left;">DixonColes</td>
+<td style="text-align: left;">Shared</td>
+<td style="text-align: left;">Linear</td>
+<td style="text-align: center;">No</td>
+<td style="text-align: center;">Yes</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>M19</strong></td>
+<td style="text-align: left;">DixonColes</td>
+<td style="text-align: left;">Shared</td>
+<td style="text-align: left;">Linear</td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: center;">No</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>M20</strong></td>
+<td style="text-align: left;">DixonColes</td>
+<td style="text-align: left;">Shared</td>
+<td style="text-align: left;">Linear</td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: center;">Yes</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>M21</strong></td>
+<td style="text-align: left;">DixonColes</td>
+<td style="text-align: left;">Shared</td>
+<td style="text-align: left;">Quadratic</td>
+<td style="text-align: center;">No</td>
+<td style="text-align: center;">No</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>M22</strong></td>
+<td style="text-align: left;">DixonColes</td>
+<td style="text-align: left;">Shared</td>
+<td style="text-align: left;">Quadratic</td>
+<td style="text-align: center;">No</td>
+<td style="text-align: center;">Yes</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>M23</strong></td>
+<td style="text-align: left;">DixonColes</td>
+<td style="text-align: left;">Shared</td>
+<td style="text-align: left;">Quadratic</td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: center;">No</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>M24</strong></td>
+<td style="text-align: left;">DixonColes</td>
+<td style="text-align: left;">Shared</td>
+<td style="text-align: left;">Quadratic</td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: center;">Yes</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>M25</strong></td>
+<td style="text-align: left;">DixonColes</td>
+<td style="text-align: left;">Independent</td>
+<td style="text-align: left;">Linear</td>
+<td style="text-align: center;">No</td>
+<td style="text-align: center;">No</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>M26</strong></td>
+<td style="text-align: left;">DixonColes</td>
+<td style="text-align: left;">Independent</td>
+<td style="text-align: left;">Linear</td>
+<td style="text-align: center;">No</td>
+<td style="text-align: center;">Yes</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>M27</strong></td>
+<td style="text-align: left;">DixonColes</td>
+<td style="text-align: left;">Independent</td>
+<td style="text-align: left;">Linear</td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: center;">No</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>M28</strong></td>
+<td style="text-align: left;">DixonColes</td>
+<td style="text-align: left;">Independent</td>
+<td style="text-align: left;">Linear</td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: center;">Yes</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>M29</strong></td>
+<td style="text-align: left;">DixonColes</td>
+<td style="text-align: left;">Independent</td>
+<td style="text-align: left;">Quadratic</td>
+<td style="text-align: center;">No</td>
+<td style="text-align: center;">No</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>M30</strong></td>
+<td style="text-align: left;">DixonColes</td>
+<td style="text-align: left;">Independent</td>
+<td style="text-align: left;">Quadratic</td>
+<td style="text-align: center;">No</td>
+<td style="text-align: center;">Yes</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>M31</strong></td>
+<td style="text-align: left;">DixonColes</td>
+<td style="text-align: left;">Independent</td>
+<td style="text-align: left;">Quadratic</td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: center;">No</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>M32</strong></td>
+<td style="text-align: left;">DixonColes</td>
+<td style="text-align: left;">Independent</td>
+<td style="text-align: left;">Quadratic</td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: center;">Yes</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>M33</strong></td>
+<td style="text-align: left;">Poisson</td>
+<td style="text-align: left;">Shared</td>
+<td style="text-align: left;">Quartic</td>
+<td style="text-align: center;">No</td>
+<td style="text-align: center;">No</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>M34</strong></td>
+<td style="text-align: left;">Poisson</td>
+<td style="text-align: left;">Shared</td>
+<td style="text-align: left;">Quartic</td>
+<td style="text-align: center;">No</td>
+<td style="text-align: center;">Yes</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>M35</strong></td>
+<td style="text-align: left;">Poisson</td>
+<td style="text-align: left;">Shared</td>
+<td style="text-align: left;">Quartic</td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: center;">No</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>M36</strong></td>
+<td style="text-align: left;">Poisson</td>
+<td style="text-align: left;">Shared</td>
+<td style="text-align: left;">Quartic</td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: center;">Yes</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>M37</strong></td>
+<td style="text-align: left;">Poisson</td>
+<td style="text-align: left;">Independent</td>
+<td style="text-align: left;">Quartic</td>
+<td style="text-align: center;">No</td>
+<td style="text-align: center;">No</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>M38</strong></td>
+<td style="text-align: left;">Poisson</td>
+<td style="text-align: left;">Independent</td>
+<td style="text-align: left;">Quartic</td>
+<td style="text-align: center;">No</td>
+<td style="text-align: center;">Yes</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>M39</strong></td>
+<td style="text-align: left;">Poisson</td>
+<td style="text-align: left;">Independent</td>
+<td style="text-align: left;">Quartic</td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: center;">No</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>M40</strong></td>
+<td style="text-align: left;">Poisson</td>
+<td style="text-align: left;">Independent</td>
+<td style="text-align: left;">Quartic</td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: center;">Yes</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>M41</strong></td>
+<td style="text-align: left;">DixonColes</td>
+<td style="text-align: left;">Shared</td>
+<td style="text-align: left;">Quartic</td>
+<td style="text-align: center;">No</td>
+<td style="text-align: center;">No</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>M42</strong></td>
+<td style="text-align: left;">DixonColes</td>
+<td style="text-align: left;">Shared</td>
+<td style="text-align: left;">Quartic</td>
+<td style="text-align: center;">No</td>
+<td style="text-align: center;">Yes</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>M43</strong></td>
+<td style="text-align: left;">DixonColes</td>
+<td style="text-align: left;">Shared</td>
+<td style="text-align: left;">Quartic</td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: center;">No</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>M44</strong></td>
+<td style="text-align: left;">DixonColes</td>
+<td style="text-align: left;">Shared</td>
+<td style="text-align: left;">Quartic</td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: center;">Yes</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>M45</strong></td>
+<td style="text-align: left;">DixonColes</td>
+<td style="text-align: left;">Independent</td>
+<td style="text-align: left;">Quartic</td>
+<td style="text-align: center;">No</td>
+<td style="text-align: center;">No</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>M46</strong></td>
+<td style="text-align: left;">DixonColes</td>
+<td style="text-align: left;">Independent</td>
+<td style="text-align: left;">Quartic</td>
+<td style="text-align: center;">No</td>
+<td style="text-align: center;">Yes</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>M47</strong></td>
+<td style="text-align: left;">DixonColes</td>
+<td style="text-align: left;">Independent</td>
+<td style="text-align: left;">Quartic</td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: center;">No</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>M48</strong></td>
+<td style="text-align: left;">DixonColes</td>
+<td style="text-align: left;">Independent</td>
+<td style="text-align: left;">Quartic</td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: center;">Yes</td>
+</tr>
+</tbody>
+</table>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
