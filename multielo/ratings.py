@@ -54,8 +54,11 @@ def compute_ratings(df, system='3eloCh', params=None):
     elif system_key in ['1elo-complete', '1elo-c', '1eloc', '1elocc', '1elo-cc']:
         res = _compute_1elo_complete(df_out, teams, params)
         return _compute_6mo_lag(res, rating_col_h='elo_home', rating_col_a='elo_away', out_diff_col='elo_diff_6mo')
-    elif system_key in ['1eloch', '1elo-ch', '1elo-c-h', '1eloc_h']:
+    elif system_key in ['1eloch', '1elo-ch', '1elo-c-h', '1eloc_h', '1elochc', '1elo-chc']:
         res = _compute_1elo_complete_hdecay(df_out, teams, params)
+        return _compute_6mo_lag(res, rating_col_h='elo_home', rating_col_a='elo_away', out_diff_col='elo_diff_6mo')
+    elif system_key in ['1eloca', '1elo-ca', '1elo-c-a', '1elocac', '1elo-cac', '1elo-c-adapt']:
+        res = _compute_1elo_complete_hadapt(df_out, teams, params)
         return _compute_6mo_lag(res, rating_col_h='elo_home', rating_col_a='elo_away', out_diff_col='elo_diff_6mo')
     elif system_key in ['1elog', '1elo-g', '1elogc', '1elo-gc']:
         res = _compute_1elo_g(df_out, teams, params)
@@ -66,7 +69,7 @@ def compute_ratings(df, system='3eloCh', params=None):
         res = _compute_6mo_lag(res, rating_col_h='elo2_home', rating_col_a='elo2_away', out_diff_col='elo2_diff_6mo')
         res['elo_diff_6mo'] = res['elo1_diff_6mo']
         return res
-    elif system_key in ['1elox', '1elo-x']:
+    elif system_key in ['1elox', '1elo-x', '1elok', '1elo-k']:
         res = _compute_1elo_x(df_out, teams, params)
         return _compute_6mo_lag(res, rating_col_h='elo_home', rating_col_a='elo_away', out_diff_col='elo_diff_6mo')
     elif system_key in ['2elo-od', '2elood', '2elo_od', '2elo-pure', '2elo-style', '2elo-sd', '2elood_pure', '2elo_pure']:
@@ -109,6 +112,14 @@ def compute_ratings(df, system='3eloCh', params=None):
         res['diff_def_6mo'] = res['off_away_6mo'] - res['def_home_6mo'] if 'off_away_6mo' in res.columns and 'def_home_6mo' in res.columns else res['diff_def']
         res['elo_diff_6mo'] = res['diff_off_6mo'] - res['diff_def_6mo']
         return res
+    elif system_key in ['2eloodca', '2eloodcac', '2elo-odca', '2elo-odcac', '2elo_odca', '2elo_odcac']:
+        res = _compute_2elo_odc_adaptive(df_out, teams, params)
+        res = _compute_6mo_lag(res, rating_col_h='off_home', rating_col_a='off_away', out_diff_col='off_diff_6mo')
+        res = _compute_6mo_lag(res, rating_col_h='def_home', rating_col_a='def_away', out_diff_col='def_diff_6mo')
+        res['diff_off_6mo'] = res['off_home_6mo'] - res['def_away_6mo'] if 'off_home_6mo' in res.columns and 'def_away_6mo' in res.columns else res['diff_off']
+        res['diff_def_6mo'] = res['off_away_6mo'] - res['def_home_6mo'] if 'off_away_6mo' in res.columns and 'def_home_6mo' in res.columns else res['diff_def']
+        res['elo_diff_6mo'] = res['diff_off_6mo'] - res['diff_def_6mo']
+        return res
     elif system_key in ['3eloodg', '3elo-odg', '3elo_odg']:
         res = _compute_3elo_odg(df_out, teams, params)
         res = _compute_6mo_lag(res, rating_col_h='elo_home', rating_col_a='elo_away', out_diff_col='diff_overall_6mo')
@@ -140,6 +151,12 @@ def compute_ratings(df, system='3eloCh', params=None):
         res['diff_off_6mo'] = res['off_home_6mo'] - res['def_away_6mo'] if 'off_home_6mo' in res.columns and 'def_away_6mo' in res.columns else res['diff_off']
         res['diff_def_6mo'] = res['off_away_6mo'] - res['def_home_6mo'] if 'off_away_6mo' in res.columns and 'def_home_6mo' in res.columns else res['diff_def']
         res['elo_diff_6mo'] = res['elo1_diff_6mo']
+        return res
+    elif system_key in ['2elo-fsch', '2elofsch', '2elo_fsch', '2elo-fschc', '2elofschc', '2elo_fschc', '2elo-fsc-h', '2elofsc_h']:
+        res = _compute_2elo_fsc_hdecay(df_out, teams, params)
+        res = _compute_6mo_lag(res, rating_col_h='elo_home_fast', rating_col_a='elo_away_fast', out_diff_col='elo_diff_fast_6mo')
+        res = _compute_6mo_lag(res, rating_col_h='elo_home_slow', rating_col_a='elo_away_slow', out_diff_col='elo_diff_slow_6mo')
+        res['elo_diff_6mo'] = res['elo_diff_fast_6mo']
         return res
     elif system_key in ['2elo-fsc', '2elofsc', '2elo_fsc', '2elo-fast+slow-c', '2elo-fsc-complete', '2elofscc', '2elo-fscc']:
         res = _compute_2elo_fsc(df_out, teams, params)
@@ -467,9 +484,13 @@ def _compute_1elo_complete(df, teams, params):
     Ho = float(p.get('H_overall', 83.8974))
     Div = float(p.get('divisor_overall', 764.3723))
 
+    max_m = p.get('max_margin', p.get('margin_cap', None))
+    max_m = int(max_m) if max_m is not None else None
+
     params_dict = {
         'K_WC': kwc, 'K_major': kmaj, 'K_qual': kqual, 'K_minor': kmin, 'K_friendly': kfri,
-        'G2': G2, 'a_margin': am, 'b_margin': bm, 'H_overall': Ho, 'divisor_overall': Div
+        'G2': G2, 'a_margin': am, 'b_margin': bm, 'H_overall': Ho, 'divisor_overall': Div,
+        'max_margin': max_m
     }
 
     r_elo = {t: 1500.0 for t in teams}
@@ -487,8 +508,7 @@ def _compute_1elo_complete(df, teams, params):
         we_h = 1.0 / (1.0 + 10.0 ** exp_val)
         sh = 1.0 if gh > ga else (0.0 if gh < ga else 0.5)
 
-        max_m = params_dict.get('max_margin', None) if params_dict else None
-        N = min(abs(gh - ga), int(max_m)) if max_m is not None else abs(gh - ga)
+        N = min(abs(gh - ga), max_m) if max_m is not None else abs(gh - ga)
         if N <= 1:
             G = 1.0
         elif N == 2:
@@ -527,9 +547,13 @@ def _compute_1elo_complete_hdecay(df, teams, params):
     H_end = float(p.get('H_end', p.get('H_overall_end', p.get('H_overall', 50.0))))
     Div = float(p.get('divisor_overall', 764.3723))
 
+    max_m = p.get('max_margin', p.get('margin_cap', None))
+    max_m = int(max_m) if max_m is not None else None
+
     params_dict = {
         'K_WC': kwc, 'K_major': kmaj, 'K_qual': kqual, 'K_minor': kmin, 'K_friendly': kfri,
-        'G2': G2, 'a_margin': am, 'b_margin': bm, 'H_start': H_start, 'H_end': H_end, 'divisor_overall': Div
+        'G2': G2, 'a_margin': am, 'b_margin': bm, 'H_start': H_start, 'H_end': H_end, 'divisor_overall': Div,
+        'max_margin': max_m
     }
 
     r_elo = {t: 1500.0 for t in teams}
@@ -563,8 +587,7 @@ def _compute_1elo_complete_hdecay(df, teams, params):
         we_h = 1.0 / (1.0 + 10.0 ** exp_val)
         sh = 1.0 if gh > ga else (0.0 if gh < ga else 0.5)
 
-        max_m = params_dict.get('max_margin', None) if params_dict else None
-        N = min(abs(gh - ga), int(max_m)) if max_m is not None else abs(gh - ga)
+        N = min(abs(gh - ga), max_m) if max_m is not None else abs(gh - ga)
         if N <= 1:
             G = 1.0
         elif N == 2:
@@ -580,6 +603,104 @@ def _compute_1elo_complete_hdecay(df, teams, params):
 
     df['elo_home'] = eh; df['elo_away'] = ea
     df['elo_diff'] = np.array(eh) - np.array(ea)
+    return df
+
+
+def _compute_1elo_complete_hadapt(df, teams, params):
+    """
+    1eloCa System: 1eloC with annual self-adapting home advantage H_y.
+    At the end of each calendar year y, H is updated from the net Elo change
+    of home teams across all non-neutral matches played in year y:
+      - adapt_mode == 'sum'  : H_{y+1} = clip(H_y + K_H * sum(delta_R_home), 0, H_max)
+      - adapt_mode == 'mean' : H_{y+1} = clip(H_y + K_H * mean(delta_R_home), 0, H_max)
+    Strictly causal (no look-ahead) and independent of intra-year match ordering.
+    """
+    p = params or {}
+    kwc = float(p.get('K_WC', 62.91))
+    kmaj = float(p.get('K_major', 48.69))
+    kqual = float(p.get('K_qual', 48.18))
+    kmin = float(p.get('K_minor', 48.14))
+    kfri = float(p.get('K_friendly', 48.14))
+
+    G2 = float(p.get('G2', 1.8235))
+    am = float(p.get('a_margin', 1.4420))
+    bm = float(p.get('b_margin', 0.4977))
+
+    H_init = float(p.get('H_init', p.get('H_start', 100.0)))
+    K_H = float(p.get('K_H', 0.01))
+    adapt_mode = str(p.get('adapt_mode', 'sum')).lower().strip()
+    H_max = float(p.get('H_max', 500.0))
+    Div = float(p.get('divisor_overall', 651.43))
+
+    max_m = p.get('max_margin', p.get('margin_cap', None))
+    max_m = int(max_m) if max_m is not None else None
+
+    params_dict = {
+        'K_WC': kwc, 'K_major': kmaj, 'K_qual': kqual, 'K_minor': kmin, 'K_friendly': kfri,
+        'G2': G2, 'a_margin': am, 'b_margin': bm, 'H_init': H_init, 'K_H': K_H,
+        'adapt_mode': adapt_mode, 'divisor_overall': Div, 'max_margin': max_m
+    }
+
+    r_elo = {t: 1500.0 for t in teams}
+    eh, ea, h_used = [], [], []
+
+    if 'date' in df.columns:
+        dt_s = pd.to_datetime(df['date'])
+        years = dt_s.dt.year.values
+    elif 'year' in df.columns:
+        years = df['year'].values
+    else:
+        years = np.full(len(df), 1988)
+
+    H_curr = max(0.0, min(H_max, H_init))
+    prev_yr = int(years[0]) if len(years) > 0 else 1872
+    yr_delta_sum = 0.0
+    yr_non_neutral_cnt = 0
+
+    for idx, row in enumerate(df.itertuples()):
+        yr = int(years[idx])
+        if yr != prev_yr:
+            if yr_non_neutral_cnt > 0:
+                signal = (yr_delta_sum / yr_non_neutral_cnt) if adapt_mode == 'mean' else yr_delta_sum
+                H_curr = max(0.0, min(H_max, H_curr + K_H * signal))
+            yr_delta_sum = 0.0
+            yr_non_neutral_cnt = 0
+            prev_yr = yr
+
+        h, a = row.home_team, row.away_team
+        gh, ga = int(row.home_score), int(row.away_score)
+        neutral = int(row.neutral) if hasattr(row, 'neutral') and not pd.isna(row.neutral) else 0
+        tourn = getattr(row, 'tournament', 'Friendly')
+
+        eh.append(r_elo[h]); ea.append(r_elo[a]); h_used.append(H_curr)
+
+        h_adv = H_curr if neutral == 0 else 0.0
+        exp_val = max(-100.0, min(100.0, (r_elo[a] - (r_elo[h] + h_adv)) / Div))
+        we_h = 1.0 / (1.0 + 10.0 ** exp_val)
+        sh = 1.0 if gh > ga else (0.0 if gh < ga else 0.5)
+
+        N = min(abs(gh - ga), max_m) if max_m is not None else abs(gh - ga)
+        if N <= 1:
+            G = 1.0
+        elif N == 2:
+            G = G2
+        else:
+            G = am + bm * float(N)
+
+        K_tier = _get_1elo_complete_ktier(tourn, params_dict)
+        K_eff = K_tier * G
+
+        delta_h = K_eff * (sh - we_h)
+        r_elo[h] += delta_h
+        r_elo[a] -= delta_h
+
+        if neutral == 0:
+            yr_delta_sum += delta_h
+            yr_non_neutral_cnt += 1
+
+    df['elo_home'] = eh; df['elo_away'] = ea
+    df['elo_diff'] = np.array(eh) - np.array(ea)
+    df['H_used'] = h_used
     return df
 
 
@@ -812,6 +933,7 @@ def _compute_2elo_od(df, teams, params):
     return df
 
 
+
 def _compute_2elo_odg(df, teams, params):
     """
     2eloODG System: Offense+Defense dual Elo with 1eloG non-linear goal difference margin G(g_h, g_a).
@@ -878,6 +1000,7 @@ def _compute_2elo_odg(df, teams, params):
     return df
 
 
+
 def _compute_2elo_odx(df, teams, params):
     """
     2eloODX System: Decoupled Offense+Defense (2eloOD) ratings with multi-tier K-factors (8 free parameters).
@@ -929,6 +1052,7 @@ def _compute_2elo_odx(df, teams, params):
     df['diff_def'] = np.array(oa) - np.array(dh)
     df['elo_diff'] = df['diff_off'] - df['diff_def']
     return df
+
 
 
 def _compute_2elo_odc(df, teams, params):
@@ -998,6 +1122,7 @@ def _compute_2elo_odc(df, teams, params):
     df['diff_def'] = np.array(oa) - np.array(dh)
     df['elo_diff'] = df['diff_off'] - df['diff_def']
     return df
+
 
 
 def _compute_2elo_odc_hdecay(df, teams, params):
@@ -1083,6 +1208,102 @@ def _compute_2elo_odc_hdecay(df, teams, params):
     df['diff_off'] = np.array(oh) - np.array(da)
     df['diff_def'] = np.array(oa) - np.array(dh)
     df['elo_diff'] = df['diff_off'] - df['diff_def']
+    return df
+
+
+def _compute_2elo_odc_adaptive(df, teams, params):
+    """
+    2eloODCa / 2eloODCac System: Complete Decoupled Offense+Defense Elo with strictly causal
+    annual mean home-advantage adaptation H_y^OD.
+    At the end of calendar year y:
+      H_{y+1}^OD = max(0.0, H_y^OD + K_H_od * mean_{m in M_y^home} (0.5 * (dR_off_h + dR_def_h)))
+    """
+    p = params or {}
+    kbase = float(p.get('K_base', p.get('K_od', 25.0)))
+    mob = float(p.get('M_overall', p.get('M_od', 1.5)))
+
+    kwc = float(p.get('K_WC_od', p.get('K_WC', kbase * mob)))
+    kmaj = float(p.get('K_major_od', p.get('K_major', kbase * mob)))
+    kqual = float(p.get('K_qual_od', p.get('K_qual', kbase * mob)))
+    kmin = float(p.get('K_minor_od', p.get('K_minor', kbase)))
+    kfri = float(p.get('K_friendly_od', p.get('K_friendly', kbase)))
+
+    g2_v = float(p.get('G2_od', p.get('G2', 1.2834)))
+    am_v = float(p.get('a_margin_od', p.get('a_margin', 0.6440)))
+    bm_v = float(p.get('b_margin_od', p.get('b_margin', 0.1774)))
+
+    H_y = float(p.get('H_init_od', p.get('H_init', 100.0)))
+    K_H = float(p.get('K_H_od', p.get('K_H', 0.5)))
+    agg_mode = str(p.get('H_agg_mode', 'mean')).lower().strip()
+    Ds = float(p.get('divisor_od', p.get('divisor_overall', p.get('divisor', 1703.1960))))
+    mu = float(p.get('mu', 1.35))
+    max_m = p.get('max_margin', None)
+
+    ktier_params = {'K_WC': kwc, 'K_major': kmaj, 'K_qual': kqual, 'K_minor': kmin, 'K_friendly': kfri}
+    r_off = {t: 1500.0 for t in teams}
+    r_def = {t: 1500.0 for t in teams}
+    oh, oa, dh, da, hy_list = [], [], [], [], []
+
+    if 'date' in df.columns:
+        years = pd.to_datetime(df['date']).dt.year.values
+    elif 'year' in df.columns:
+        years = df['year'].values
+    else:
+        years = np.full(len(df), 1988)
+
+    cur_yr = int(years[0]) if len(years) > 0 else 1872
+    yr_deltas = []
+
+    for idx, row in enumerate(df.itertuples()):
+        yr = int(years[idx])
+        if yr != cur_yr:
+            if len(yr_deltas) > 0:
+                phi = float(np.sum(yr_deltas)) if agg_mode == 'sum' else float(np.mean(yr_deltas))
+                H_y = max(0.0, H_y + K_H * phi)
+            yr_deltas = []
+            cur_yr = yr
+
+        h, a = row.home_team, row.away_team
+        gh, ga = float(row.home_score), float(row.away_score)
+        neutral = int(row.neutral) if hasattr(row, 'neutral') and not pd.isna(row.neutral) else 0
+        tourn = getattr(row, 'tournament', 'Friendly')
+
+        oh.append(r_off[h]); oa.append(r_off[a])
+        dh.append(r_def[h]); da.append(r_def[a])
+        hy_list.append(H_y)
+
+        h_adv = H_y if neutral == 0 else 0.0
+        N = min(abs(gh - ga), int(max_m)) if max_m is not None else abs(gh - ga)
+        if N <= 1:
+            G_mult = 1.0
+        elif N == 2:
+            G_mult = g2_v
+        else:
+            G_mult = am_v + bm_v * float(N)
+
+        exp_h = max(-3.0, min(3.0, (r_off[h] - r_def[a] + h_adv) / Ds))
+        lh = max(0.01, min(15.0, mu * (10.0 ** exp_h)))
+        exp_a = max(-3.0, min(3.0, (r_off[a] - (r_def[h] + h_adv)) / Ds))
+        la = max(0.01, min(15.0, mu * (10.0 ** exp_a)))
+
+        K_eff = _get_1elo_complete_ktier(tourn, ktier_params) * G_mult
+        d_off_h = K_eff * (gh - lh)
+        d_def_h = K_eff * (la - ga)
+
+        r_off[h] += d_off_h
+        r_def[a] -= d_off_h
+        r_off[a] -= d_def_h
+        r_def[h] += d_def_h
+
+        if neutral == 0:
+            yr_deltas.append(0.5 * (d_off_h + d_def_h))
+
+    df['off_home'] = oh; df['off_away'] = oa
+    df['def_home'] = dh; df['def_away'] = da
+    df['diff_off'] = np.array(oh) - np.array(da)
+    df['diff_def'] = np.array(oa) - np.array(dh)
+    df['elo_diff'] = df['diff_off'] - df['diff_def']
+    df['H_y_od'] = hy_list
     return df
 
 
@@ -1367,6 +1588,114 @@ def _compute_2elo_fsc(df, teams, params):
     
     df['elo_home'] = fh
     df['elo_away'] = fa
+    df['elo_diff'] = np.array(fh) - np.array(fa)
+    return df
+
+
+def _compute_2elo_fsc_hdecay(df, teams, params):
+    """
+    2eloFSCh / 2eloFSChc System: Complete Dual-Timescale Fast+Slow Elo with linear time decay
+    of the home advantage H(t), 5-tier K-factors, non-linear goal difference margin G on both timescales,
+    and goal margin capping.
+    """
+    p = params or {}
+    
+    # Fast parameters
+    kwc_f = float(p.get('K_WC_fast', p.get('K_WC_f', p.get('K_WC', 60.0))))
+    kmaj_f = float(p.get('K_major_fast', p.get('K_major_f', p.get('K_major', 50.0))))
+    kqual_f = float(p.get('K_qual_fast', p.get('K_qual_f', p.get('K_qual', 40.0))))
+    kmin_f = float(p.get('K_minor_fast', p.get('K_minor_f', p.get('K_minor', 30.0))))
+    kfri_f = float(p.get('K_friendly_fast', p.get('K_friendly_f', p.get('K_friendly', 20.0))))
+    
+    g2_f = float(p.get('G2_fast', p.get('G2_f', p.get('G2', 1.5))))
+    am_f = float(p.get('a_margin_fast', p.get('a_margin_f', p.get('a_margin', 1.75))))
+    bm_f = float(p.get('b_margin_fast', p.get('b_margin_f', p.get('b_margin', 0.125))))
+    
+    H_start_f = float(p.get('H_start_fast', p.get('H_start', p.get('H_fast', p.get('H_overall', 100.0)))))
+    H_end_f = float(p.get('H_end_fast', p.get('H_end', p.get('H_fast', p.get('H_overall', 50.0)))))
+    Div_f = float(p.get('divisor_fast', p.get('divisor_f', p.get('divisor_overall', 400.0))))
+    
+    ktier_f_dict = {'K_WC': kwc_f, 'K_major': kmaj_f, 'K_qual': kqual_f, 'K_minor': kmin_f, 'K_friendly': kfri_f}
+    
+    # Slow parameters
+    kwc_s = float(p.get('K_WC_slow', p.get('K_WC_s', p.get('K_WC', 30.0))))
+    kmaj_s = float(p.get('K_major_slow', p.get('K_major_s', p.get('K_major', 25.0))))
+    kqual_s = float(p.get('K_qual_slow', p.get('K_qual_s', p.get('K_qual', 20.0))))
+    kmin_s = float(p.get('K_minor_slow', p.get('K_minor_s', p.get('K_minor', 15.0))))
+    kfri_s = float(p.get('K_friendly_slow', p.get('K_friendly_s', p.get('K_friendly', 10.0))))
+    
+    g2_s = float(p.get('G2_slow', p.get('G2_s', p.get('G2', 1.5))))
+    am_s = float(p.get('a_margin_slow', p.get('a_margin_s', p.get('a_margin', 1.75))))
+    bm_s = float(p.get('b_margin_slow', p.get('b_margin_s', p.get('b_margin', 0.125))))
+    
+    H_start_s = float(p.get('H_start_slow', p.get('H_start', p.get('H_slow', p.get('H_overall', 100.0)))))
+    H_end_s = float(p.get('H_end_slow', p.get('H_end', p.get('H_slow', p.get('H_overall', 50.0)))))
+    Div_s = float(p.get('divisor_slow', p.get('divisor_s', p.get('divisor_overall', 400.0))))
+    
+    ktier_s_dict = {'K_WC': kwc_s, 'K_major': kmaj_s, 'K_qual': kqual_s, 'K_minor': kmin_s, 'K_friendly': kfri_s}
+    
+    r_fast = {t: 1500.0 for t in teams}
+    r_slow = {t: 1500.0 for t in teams}
+    fh, fa, sh, sa = [], [], [], []
+    
+    years = []
+    if 'date' in df.columns:
+        dt_s = pd.to_datetime(df['date'])
+        years = dt_s.dt.year.values
+    elif 'year' in df.columns:
+        years = df['year'].values
+    else:
+        years = np.full(len(df), 1988)
+        
+    max_m = p.get('max_margin', None)
+    
+    for idx, row in enumerate(df.itertuples()):
+        h, a = row.home_team, row.away_team
+        gh, ga = float(row.home_score), float(row.away_score)
+        neutral = int(row.neutral) if hasattr(row, 'neutral') and not pd.isna(row.neutral) else 0
+        tourn = getattr(row, 'tournament', 'Friendly')
+        
+        fh.append(r_fast[h]); fa.append(r_fast[a])
+        sh.append(r_slow[h]); sa.append(r_slow[a])
+        
+        s_h = 1.0 if gh > ga else (0.0 if gh < ga else 0.5)
+        N = min(abs(gh - ga), int(max_m)) if max_m is not None else abs(gh - ga)
+        
+        yr = float(years[idx])
+        frac = max(0.0, min(1.0, (yr - 1950.0) / 76.0))
+        H_t_f = max(0.0, H_start_f + (H_end_f - H_start_f) * frac)
+        h_adv_f = H_t_f if neutral == 0 else 0.0
+        
+        H_t_s = max(0.0, H_start_s + (H_end_s - H_start_s) * frac)
+        h_adv_s = H_t_s if neutral == 0 else 0.0
+        
+        # 1. Fast Update
+        G_f = 1.0 if N <= 1 else (g2_f if N == 2 else am_f + bm_f * float(N))
+        exp_f = max(-100.0, min(100.0, (r_fast[a] - (r_fast[h] + h_adv_f)) / Div_f))
+        we_f = 1.0 / (1.0 + 10.0 ** exp_f)
+        K_tier_f = _get_1elo_complete_ktier(tourn, ktier_f_dict)
+        K_eff_f = K_tier_f * G_f
+        
+        r_fast[h] += K_eff_f * (s_h - we_f)
+        r_fast[a] += K_eff_f * ((1.0 - s_h) - (1.0 - we_f))
+        
+        # 2. Slow Update
+        G_s = 1.0 if N <= 1 else (g2_s if N == 2 else am_s + bm_s * float(N))
+        exp_s = max(-100.0, min(100.0, (r_slow[a] - (r_slow[h] + h_adv_s)) / Div_s))
+        we_s = 1.0 / (1.0 + 10.0 ** exp_s)
+        K_tier_s = _get_1elo_complete_ktier(tourn, ktier_s_dict)
+        K_eff_s = K_tier_s * G_s
+        
+        r_slow[h] += K_eff_s * (s_h - we_s)
+        r_slow[a] += K_eff_s * ((1.0 - s_h) - (1.0 - we_s))
+        
+    df['fast_home'] = fh; df['fast_away'] = fa
+    df['slow_home'] = sh; df['slow_away'] = sa
+    df['elo_home_fast'] = fh; df['elo_away_fast'] = fa
+    df['elo_diff_fast'] = np.array(fh) - np.array(fa)
+    df['elo_home_slow'] = sh; df['elo_away_slow'] = sa
+    df['elo_diff_slow'] = np.array(sh) - np.array(sa)
+    df['elo_home'] = fh; df['elo_away'] = fa
     df['elo_diff'] = np.array(fh) - np.array(fa)
     return df
 
