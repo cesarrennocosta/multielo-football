@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Methods &amp; Model Architecture Framework – MultiElo Football</title>
+<title>Methods &amp; Model Architecture – MultiElo Football</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -343,25 +343,14 @@ window.Quarto = {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#production-rating-architectures-1eloch-2eloodch" id="toc-production-rating-architectures-1eloch-2eloodch" class="nav-link active" data-scroll-target="#production-rating-architectures-1eloch-2eloodch">1. Production Rating Architectures (<code>1eloCh</code> &amp; <code>2eloODCh</code>)</a>
+  <li><a href="#production-rating-systems-1elocac-2eloodcac" id="toc-production-rating-systems-1elocac-2eloodcac" class="nav-link active" data-scroll-target="#production-rating-systems-1elocac-2eloodcac">1. Production Rating Systems (<code>1EloCac</code> &amp; <code>2EloODCac</code>)</a>
   <ul class="collapse">
-  <li><a href="#mathematical-rating-update-equations" id="toc-mathematical-rating-update-equations" class="nav-link" data-scroll-target="#mathematical-rating-update-equations">Mathematical Rating Update Equations</a></li>
-  <li><a href="#standard-reference-parameters" id="toc-standard-reference-parameters" class="nav-link" data-scroll-target="#standard-reference-parameters">Standard Reference Parameters:</a></li>
+  <li><a href="#scalar-overall-strength-1elocac" id="toc-scalar-overall-strength-1elocac" class="nav-link" data-scroll-target="#scalar-overall-strength-1elocac">1.1 Scalar Overall Strength (<code>1EloCac</code>)</a></li>
+  <li><a href="#decoupled-offensive-defensive-ratings-2eloodcac" id="toc-decoupled-offensive-defensive-ratings-2eloodcac" class="nav-link" data-scroll-target="#decoupled-offensive-defensive-ratings-2eloodcac">1.2 Decoupled Offensive &amp; Defensive Ratings (<code>2EloODCac</code>)</a></li>
+  <li><a href="#published-parameter-specifications" id="toc-published-parameter-specifications" class="nav-link" data-scroll-target="#published-parameter-specifications">Published Parameter Specifications</a></li>
   </ul></li>
-  <li><a href="#multi-scale-elo-architecture-taxonomy" id="toc-multi-scale-elo-architecture-taxonomy" class="nav-link" data-scroll-target="#multi-scale-elo-architecture-taxonomy">2. Multi-Scale Elo Architecture Taxonomy</a>
-  <ul class="collapse">
-  <li><a href="#summary-matrix-of-model-families" id="toc-summary-matrix-of-model-families" class="nav-link" data-scroll-target="#summary-matrix-of-model-families">Summary Matrix of Model Families</a></li>
-  <li><a href="#detailed-architecture-specifications" id="toc-detailed-architecture-specifications" class="nav-link" data-scroll-target="#detailed-architecture-specifications">Detailed Architecture Specifications:</a></li>
-  </ul></li>
-  <li><a href="#model-m_32-bivariate-poisson-glm-framework-b-i-q-t-c" id="toc-model-m_32-bivariate-poisson-glm-framework-b-i-q-t-c" class="nav-link" data-scroll-target="#model-m_32-bivariate-poisson-glm-framework-b-i-q-t-c">3. Model <span class="math inline">\(M_{32}\)</span> Bivariate Poisson GLM Framework (<code>B-I-Q-T-C</code>)</a>
-  <ul class="collapse">
-  <li><a href="#log-linear-poisson-intensities-lambda_h-lambda_a" id="toc-log-linear-poisson-intensities-lambda_h-lambda_a" class="nav-link" data-scroll-target="#log-linear-poisson-intensities-lambda_h-lambda_a">Log-Linear Poisson Intensities (<span class="math inline">\(\lambda_H, \lambda_A\)</span>):</a></li>
-  <li><a href="#feature-vectors-boldsymbolx_h-and-boldsymbolx_a" id="toc-feature-vectors-boldsymbolx_h-and-boldsymbolx_a" class="nav-link" data-scroll-target="#feature-vectors-boldsymbolx_h-and-boldsymbolx_a">Feature Vectors (<span class="math inline">\(\boldsymbol{x}_H\)</span> and <span class="math inline">\(\boldsymbol{x}_A\)</span>):</a></li>
-  <li><a href="#fitted-glm-parameter-coefficients-params_model_3eloc_m32_all_rating_m32_all.json" id="toc-fitted-glm-parameter-coefficients-params_model_3eloc_m32_all_rating_m32_all.json" class="nav-link" data-scroll-target="#fitted-glm-parameter-coefficients-params_model_3eloc_m32_all_rating_m32_all.json">Fitted GLM Parameter Coefficients (<code>params_model_3eloC_M32_ALL_rating_M32_ALL.json</code>):</a></li>
-  <li><a href="#bivariate-dixon-coles-goal-probability-distribution" id="toc-bivariate-dixon-coles-goal-probability-distribution" class="nav-link" data-scroll-target="#bivariate-dixon-coles-goal-probability-distribution">Bivariate Dixon-Coles Goal Probability Distribution:</a></li>
-  <li><a href="#model-validation-cross-validation-metrics" id="toc-model-validation-cross-validation-metrics" class="nav-link" data-scroll-target="#model-validation-cross-validation-metrics">Model Validation &amp; Cross-Validation Metrics:</a></li>
-  </ul></li>
-  <li><a href="#systematic-32-poisson-glm-feature-grid-m_01m_32" id="toc-systematic-32-poisson-glm-feature-grid-m_01m_32" class="nav-link" data-scroll-target="#systematic-32-poisson-glm-feature-grid-m_01m_32">3. Systematic 32 Poisson GLM Feature Grid (<span class="math inline">\(M_{01}\)</span>–<span class="math inline">\(M_{32}\)</span>)</a></li>
+  <li><a href="#linear-bivariate-dixoncoles-scoreline-layer-m_25" id="toc-linear-bivariate-dixoncoles-scoreline-layer-m_25" class="nav-link" data-scroll-target="#linear-bivariate-dixoncoles-scoreline-layer-m_25">2. Linear Bivariate Dixon–Coles Scoreline Layer (<span class="math inline">\(M_{25}\)</span>)</a></li>
+  <li><a href="#cross-era-top-10-consensus-expected-dominance-index" id="toc-cross-era-top-10-consensus-expected-dominance-index" class="nav-link" data-scroll-target="#cross-era-top-10-consensus-expected-dominance-index">3. Cross-Era Top-10 Consensus Expected Dominance Index</a></li>
   </ul>
 </nav>
     </div>
@@ -371,8 +360,8 @@ window.Quarto = {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Methods &amp; Model Architecture Framework</h1>
-<p class="subtitle lead">Mathematical Formulations, 1eloCh &amp; 2eloODCh Dynamics, Model M32, and Parameter Specifications</p>
+<h1 class="title">Methods &amp; Model Architecture</h1>
+<p class="subtitle lead">Regularized 1EloCac &amp; 2EloODCac Rating Systems, Cross-Era Normalization, and Model M25</p>
 </div>
 
 
@@ -389,37 +378,27 @@ window.Quarto = {
 </header>
 
 
-<p>This section details the mathematical formulations and parameter estimates for the standard reference <strong>1eloCh</strong> (overall winning strength) and <strong>2eloODCh</strong> (tactical offense/defense goal capacities) rating architectures, alongside the <strong><span class="math inline">\(M_{32}\)</span> Bivariate Poisson GLM</strong> forecasting model.</p>
+<p>This page summarizes the production rating systems (<strong><code>1EloCac</code></strong> and <strong><code>2EloODCac</code></strong>) and the operational scoreline regression (<strong><span class="math inline">\(M_{25}\)</span></strong>, Independent Linear Bivariate Dixon–Coles) powering the live leaderboards and tactical visualizations.</p>
 <hr>
-<section id="production-rating-architectures-1eloch-2eloodch" class="level2">
-<h2 class="anchored" data-anchor-id="production-rating-architectures-1eloch-2eloodch">1. Production Rating Architectures (<code>1eloCh</code> &amp; <code>2eloODCh</code>)</h2>
-<p>The multi-vector rating platform combines two specialized, cross-validated architectures: 1. <strong>Overall Rating (<span class="math inline">\(R^e\)</span>) — <code>1eloCh</code></strong>: Optimally tuned for long-term structural forecasting (<code>CV_RPS_slow</code>). 2. <strong>Offensive (<span class="math inline">\(R^o\)</span>) &amp; Defensive (<span class="math inline">\(R^d\)</span>) Ratings — <code>2eloODCh</code></strong>: Optimally tuned for short-term outcome and exact goal capacity forecasting (<code>CV_Fast+ESD</code>).</p>
-<section id="mathematical-rating-update-equations" class="level3">
-<h3 class="anchored" data-anchor-id="mathematical-rating-update-equations">Mathematical Rating Update Equations</h3>
-<section id="overall-rating-update-re-via-1eloch" class="level4">
-<h4 class="anchored" data-anchor-id="overall-rating-update-re-via-1eloch">1. Overall Rating Update (<span class="math inline">\(R^e\)</span> via <code>1eloCh</code>):</h4>
-<p>For a match between Home Team <span class="math inline">\(H\)</span> and Away Team <span class="math inline">\(A\)</span> on year <span class="math inline">\(t\)</span>:</p>
-<p>Dynamic linear time-decaying home advantage <span class="math inline">\(H(t)\)</span>: <span class="math display">\[H(t) = H_{\text{start}} + (H_{\text{end}} - H_{\text{start}}) \cdot \max\left(0, \min\left(1, \frac{\text{Year} - 1950}{76}\right)\right)\]</span></p>
-<p>Expected win probability <span class="math inline">\(E_H\)</span> via logistic sigmoid: <span class="math display">\[E_H = \frac{1}{1 + 10^{-\frac{(R^e_H + H(t) \cdot (1 - I_{\text{neutral}}) - R^e_A)}{D_{\text{overall}}}}}\]</span></p>
-<p>Goal difference margin scaling multiplier <span class="math inline">\(G(\Delta g)\)</span> (where <span class="math inline">\(\Delta g = |g_H - g_A|\)</span>): <span class="math display">\[G(\Delta g) = \begin{cases}
-1.0 &amp; \text{if } \Delta g \le 1 \\
-G_2 &amp; \text{if } \Delta g = 2 \\
-a_{\text{margin}} + b_{\text{margin}} \cdot \Delta g &amp; \text{if } \Delta g \ge 3
-\end{cases}\]</span></p>
-<p>Effective tier-specific step size: <span class="math display">\[K_{\text{eff}} = K_{\text{tier}}(\text{Tournament}) \cdot G(\Delta g)\]</span></p>
-<p>Overall rating update: <span class="math display">\[R^e_{H, k+1} = R^e_{H, k} + K_{\text{eff}} \cdot (S_H - E_H)\]</span> <span class="math display">\[R^e_{A, k+1} = R^e_{A, k} + K_{\text{eff}} \cdot (S_A - E_A)\]</span></p>
-<hr>
+<section id="production-rating-systems-1elocac-2eloodcac" class="level2">
+<h2 class="anchored" data-anchor-id="production-rating-systems-1elocac-2eloodcac">1. Production Rating Systems (<code>1EloCac</code> &amp; <code>2EloODCac</code>)</h2>
+<section id="scalar-overall-strength-1elocac" class="level3">
+<h3 class="anchored" data-anchor-id="scalar-overall-strength-1elocac">1.1 Scalar Overall Strength (<code>1EloCac</code>)</h3>
+<p>For a match between home team <span class="math inline">\(A\)</span> and away team <span class="math inline">\(B\)</span> in calendar year <span class="math inline">\(y\)</span>, expected win probability follows the logistic curve with causal annual home advantage <span class="math inline">\(H_y\)</span> (<span class="math inline">\(h_m = H_y\)</span> on non-neutral ground, <span class="math inline">\(0\)</span> on neutral ground):</p>
+<p><span class="math display">\[W_e = \frac{1}{1 + 10^{-(R_A + h_m - R_B)/D}}\]</span></p>
+<p>Ratings update via <span class="math inline">\(R_A^{(t+1)} = R_A^{(t)} + K_{\text{tier}} \cdot G(N_{\text{eff}}) \cdot (W - W_e)\)</span>, where <span class="math inline">\(N_{\text{eff}} = \min(|g_A - g_B|, 6)\)</span> caps blowout margins at <span class="math inline">\(C = 6\)</span> goals. At the end of each calendar year <span class="math inline">\(y\)</span>, <span class="math inline">\(H_y\)</span> updates causally from the annual mean net Elo gain of home teams across non-neutral matches:</p>
+<p><span class="math display">\[H_{y+1} = \max\!\left(0,\; H_y + K_H \cdot \frac{1}{|\mathcal{M}_y^{\text{home}}|} \sum_{m \in \mathcal{M}_y^{\text{home}}} \Delta R_{h,m}\right)\]</span></p>
 </section>
-<section id="tactical-style-updates-offensive-ro-defensive-rd-via-2eloodch" class="level4">
-<h4 class="anchored" data-anchor-id="tactical-style-updates-offensive-ro-defensive-rd-via-2eloodch">2. Tactical Style Updates (Offensive <span class="math inline">\(R^o\)</span> &amp; Defensive <span class="math inline">\(R^d\)</span> via <code>2eloODCh</code>):</h4>
-<p>Dynamic style home advantage <span class="math inline">\(H_{\text{OD}}(t)\)</span>: <span class="math display">\[H_{\text{OD}}(t) = H^{\text{od}}_{\text{start}} + (H^{\text{od}}_{\text{end}} - H^{\text{od}}_{\text{start}}) \cdot \max\left(0, \min\left(1, \frac{\text{Year} - 1950}{76}\right)\right)\]</span></p>
-<p>Expected Poisson goal intensities (<span class="math inline">\(\lambda_H, \lambda_A\)</span>): <span class="math display">\[\lambda_H = \mu \cdot 10^{\frac{R^o_H - R^d_A + H_{\text{OD}}(t) \cdot (1 - I_{\text{neutral}})}{D_{\text{od}}}}\]</span> <span class="math display">\[\lambda_A = \mu \cdot 10^{\frac{R^o_A - (R^d_H + H_{\text{OD}}(t) \cdot (1 - I_{\text{neutral}}))}{D_{\text{od}}}}\]</span></p>
-<p>Tactical multi-vector updates: <span class="math display">\[R^o_{H, k+1} = R^o_{H, k} + K^{\text{od}}_{\text{eff}} \cdot (g_H - \lambda_H)\]</span> <span class="math display">\[R^d_{A, k+1} = R^d_{A, k} + K^{\text{od}}_{\text{eff}} \cdot (\lambda_H - g_H)\]</span> <span class="math display">\[R^o_{A, k+1} = R^o_{A, k} + K^{\text{od}}_{\text{eff}} \cdot (g_A - \lambda_A)\]</span> <span class="math display">\[R^d_{H, k+1} = R^d_{H, k} + K^{\text{od}}_{\text{eff}} \cdot (\lambda_A - g_A)\]</span></p>
-<hr>
+<section id="decoupled-offensive-defensive-ratings-2eloodcac" class="level3">
+<h3 class="anchored" data-anchor-id="decoupled-offensive-defensive-ratings-2eloodcac">1.2 Decoupled Offensive &amp; Defensive Ratings (<code>2EloODCac</code>)</h3>
+<p>Each nation maintains an offensive rating <span class="math inline">\(R_{\text{Off}, i}\)</span> and a defensive rating <span class="math inline">\(R_{\text{Def}, i}\)</span>. Expected goal rates relative to <span class="math inline">\(\mu_{\text{base}} = 1.35\)</span> are:</p>
+<p><span class="math display">\[\hat{\mu}_A = 1.35 \cdot 10^{(R_{\text{Off},A} - R_{\text{Def},B} + h_m)/D_{\text{OD}}}, \qquad \hat{\mu}_B = 1.35 \cdot 10^{(R_{\text{Off},B} - R_{\text{Def},A} - h_m)/D_{\text{OD}}}\]</span></p>
+<p>Ratings update via two zero-sum goal-residual exchanges (<span class="math inline">\(N_{\text{eff}} = \min(|g_A - g_B|, 3)\)</span>, <span class="math inline">\(C = 3\)</span> goals):</p>
+<p><span class="math display">\[\Delta R_{\text{Off},A} = -\Delta R_{\text{Def},B} = K_{\text{eff}} (g_A - \hat{\mu}_A), \qquad \Delta R_{\text{Off},B} = -\Delta R_{\text{Def},A} = K_{\text{eff}} (g_B - \hat{\mu}_B)\]</span></p>
+<p>Home advantage <span class="math inline">\(H_y^{\text{OD}}\)</span> adapts causally at each year-end from the annual mean net transfer <span class="math inline">\(\frac{1}{2}(\Delta R_{\text{Off},h,m} + \Delta R_{\text{Def},h,m})\)</span>.</p>
 </section>
-</section>
-<section id="standard-reference-parameters" class="level3">
-<h3 class="anchored" data-anchor-id="standard-reference-parameters">Standard Reference Parameters:</h3>
+<section id="published-parameter-specifications" class="level3">
+<h3 class="anchored" data-anchor-id="published-parameter-specifications">Published Parameter Specifications</h3>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 23%">
@@ -432,760 +411,117 @@ a_{\text{margin}} + b_{\text{margin}} \cdot \Delta g &amp; \text{if } \Delta g \
 <th style="text-align: left;">System</th>
 <th style="text-align: left;">Parameter</th>
 <th style="text-align: left;">Description</th>
-<th style="text-align: center;">Tuned Value</th>
+<th style="text-align: center;">Value</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;"><strong><code>1eloCh</code></strong></td>
-<td style="text-align: left;"><span class="math inline">\(K_{\text{WC}}\)</span></td>
-<td style="text-align: left;">World Cup Finals step size</td>
-<td style="text-align: center;"><code>91.9364</code></td>
+<td style="text-align: left;"><strong><code>1EloCac</code></strong></td>
+<td style="text-align: left;"><span class="math inline">\(K_{\text{friendly}} / K_{\text{minor}} / K_{\text{qual}} / K_{\text{major}} / K_{\text{WC}}\)</span></td>
+<td style="text-align: left;">Monotonic tier weights</td>
+<td style="text-align: center;"><code>39.43 / 39.44 / 42.16 / 42.73 / 45.33</code></td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"></td>
-<td style="text-align: left;"><span class="math inline">\(K_{\text{major}}\)</span></td>
-<td style="text-align: left;">Continental Finals step size</td>
-<td style="text-align: center;"><code>69.2474</code></td>
+<td style="text-align: left;"><span class="math inline">\(G_2, a_{\text{margin}}, b_{\text{margin}}, C\)</span></td>
+<td style="text-align: left;">Goal-margin scaling &amp; cap</td>
+<td style="text-align: center;"><code>1.886, 0.563, 0.904, C = 6</code></td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"></td>
-<td style="text-align: left;"><span class="math inline">\(K_{\text{qual}}\)</span></td>
-<td style="text-align: left;">Qualifiers step size</td>
-<td style="text-align: center;"><code>57.1201</code></td>
+<td style="text-align: left;"><span class="math inline">\(H_0 (1872), K_H, D\)</span></td>
+<td style="text-align: left;">Causal annual <span class="math inline">\(H_y\)</span> &amp; scale divisor</td>
+<td style="text-align: center;"><code>100.0, 0.1636, 544.61</code></td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"></td>
-<td style="text-align: left;"><span class="math inline">\(K_{\text{minor}}\)</span></td>
-<td style="text-align: left;">Minor tournaments step size</td>
-<td style="text-align: center;"><code>47.5509</code></td>
+<td style="text-align: left;"><strong><code>2EloODCac</code></strong></td>
+<td style="text-align: left;"><span class="math inline">\(K_{\text{friendly}} / K_{\text{minor}} / K_{\text{qual}} / K_{\text{major}} / K_{\text{WC}}\)</span></td>
+<td style="text-align: left;">Monotonic tier weights</td>
+<td style="text-align: center;"><code>24.48 / 24.49 / 24.49 / 29.54 / 35.32</code></td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"></td>
-<td style="text-align: left;"><span class="math inline">\(K_{\text{friendly}}\)</span></td>
-<td style="text-align: left;">Friendlies step size</td>
-<td style="text-align: center;"><code>46.7318</code></td>
+<td style="text-align: left;"><span class="math inline">\(G_2^{\text{od}}, a^{\text{od}}, b^{\text{od}}, C\)</span></td>
+<td style="text-align: left;">Goal-margin scaling &amp; cap</td>
+<td style="text-align: center;"><code>1.283, 0.644, 0.177, C = 3</code></td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"></td>
-<td style="text-align: left;"><span class="math inline">\(G_2\)</span></td>
-<td style="text-align: left;">2-goal margin multiplier</td>
-<td style="text-align: center;"><code>1.9710</code></td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"></td>
-<td style="text-align: left;"><span class="math inline">\(a_{\text{margin}}, b_{\text{margin}}\)</span></td>
-<td style="text-align: left;">Margin linear scaling parameters</td>
-<td style="text-align: center;"><code>0.8172, 0.3397</code></td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"></td>
-<td style="text-align: left;"><span class="math inline">\(H_{\text{start}}, H_{\text{end}}\)</span></td>
-<td style="text-align: left;">Home advantage decay (<span class="math inline">\(1950 \rightarrow 2026\)</span>)</td>
-<td style="text-align: center;"><code>204.70, 28.67</code></td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"></td>
-<td style="text-align: left;"><span class="math inline">\(D_{\text{overall}}\)</span></td>
-<td style="text-align: left;">Logistic scale divisor</td>
-<td style="text-align: center;"><code>430.64</code></td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><strong><code>2eloODCh</code></strong></td>
-<td style="text-align: left;"><span class="math inline">\(K_{\text{WC}}^{\text{od}}\)</span></td>
-<td style="text-align: left;">World Cup goal capacity step size</td>
-<td style="text-align: center;"><code>55.6998</code></td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"></td>
-<td style="text-align: left;"><span class="math inline">\(K_{\text{major}}^{\text{od}}\)</span></td>
-<td style="text-align: left;">Continental Finals goal step size</td>
-<td style="text-align: center;"><code>39.8324</code></td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"></td>
-<td style="text-align: left;"><span class="math inline">\(K_{\text{qual}}^{\text{od}}\)</span></td>
-<td style="text-align: left;">Qualifiers goal step size</td>
-<td style="text-align: center;"><code>26.2045</code></td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"></td>
-<td style="text-align: left;"><span class="math inline">\(K_{\text{minor}}^{\text{od}}\)</span></td>
-<td style="text-align: left;">Minor tournaments goal step size</td>
-<td style="text-align: center;"><code>25.4591</code></td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"></td>
-<td style="text-align: left;"><span class="math inline">\(K_{\text{friendly}}^{\text{od}}\)</span></td>
-<td style="text-align: left;">Friendlies goal step size</td>
-<td style="text-align: center;"><code>24.9857</code></td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"></td>
-<td style="text-align: left;"><span class="math inline">\(G_2^{\text{od}}, a^{\text{od}}, b^{\text{od}}\)</span></td>
-<td style="text-align: left;">Goal margin multiplier parameters</td>
-<td style="text-align: center;"><code>1.5915, 1.4614, 0.0108</code></td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"></td>
-<td style="text-align: left;"><span class="math inline">\(H^{\text{od}}_{\text{start}}, H^{\text{od}}_{\text{end}}\)</span></td>
-<td style="text-align: left;">Style Home advantage decay (<span class="math inline">\(1950 \rightarrow 2026\)</span>)</td>
-<td style="text-align: center;"><code>123.06, 12.99</code></td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"></td>
-<td style="text-align: left;"><span class="math inline">\(D_{\text{od}}\)</span></td>
-<td style="text-align: left;">Style logistic divisor</td>
-<td style="text-align: center;"><code>1106.37</code></td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"></td>
-<td style="text-align: left;"><span class="math inline">\(\mu\)</span></td>
-<td style="text-align: left;">Base expected goal rate</td>
-<td style="text-align: center;"><code>1.3500</code></td>
+<td style="text-align: left;"><span class="math inline">\(H_0^{\text{OD}} (1872), K_H^{\text{OD}}, D_{\text{OD}}, \mu_{\text{base}}\)</span></td>
+<td style="text-align: left;">Causal annual <span class="math inline">\(H_y^{\text{OD}}\)</span> &amp; scale</td>
+<td style="text-align: center;"><code>100.0, 4.00, 1703.20, 1.35</code></td>
 </tr>
 </tbody>
 </table>
 <hr>
 </section>
 </section>
-<section id="multi-scale-elo-architecture-taxonomy" class="level2">
-<h2 class="anchored" data-anchor-id="multi-scale-elo-architecture-taxonomy">2. Multi-Scale Elo Architecture Taxonomy</h2>
-<p>The framework implements 5 comprehensive model families spanning 1 to 4 state vectors:</p>
-<section id="summary-matrix-of-model-families" class="level3">
-<h3 class="anchored" data-anchor-id="summary-matrix-of-model-families">Summary Matrix of Model Families</h3>
+<section id="linear-bivariate-dixoncoles-scoreline-layer-m_25" class="level2">
+<h2 class="anchored" data-anchor-id="linear-bivariate-dixoncoles-scoreline-layer-m_25">2. Linear Bivariate Dixon–Coles Scoreline Layer (<span class="math inline">\(M_{25}\)</span>)</h2>
+<p>Joint scoreline probabilities over the truncated <span class="math inline">\(11 \times 11\)</span> goal grid follow the bivariate Dixon–Coles distribution:</p>
+<p><span class="math display">\[P(Y_A = x, Y_B = y \mid \lambda_m, \mu_m, \rho) = \tau(x, y, \lambda_m, \mu_m, \rho) \, \frac{\lambda_m^x e^{-\lambda_m}}{x!} \, \frac{\mu_m^y e^{-\mu_m}}{y!}\]</span></p>
+<p>where <span class="math inline">\(\tau(0,0) = 1 - \lambda_m\mu_m\rho\)</span>, <span class="math inline">\(\tau(1,0) = 1 + \mu_m\rho\)</span>, <span class="math inline">\(\tau(0,1) = 1 + \lambda_m\rho\)</span>, <span class="math inline">\(\tau(1,1) = 1 - \rho\)</span>, and <span class="math inline">\(\tau = 1\)</span> otherwise.</p>
 <table class="caption-top table">
 <colgroup>
-<col style="width: 18%">
-<col style="width: 18%">
-<col style="width: 22%">
-<col style="width: 18%">
-<col style="width: 22%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 17%">
+<col style="width: 17%">
+<col style="width: 17%">
+<col style="width: 17%">
 </colgroup>
 <thead>
 <tr class="header">
-<th style="text-align: left;">Family</th>
-<th style="text-align: left;">Model Variants</th>
-<th style="text-align: center;">State Vectors</th>
-<th style="text-align: left;">Core Dynamics</th>
-<th style="text-align: center;">Standard Flagship</th>
+<th style="text-align: left;">Pipeline</th>
+<th style="text-align: left;">Equation</th>
+<th style="text-align: center;">Intercept (<span class="math inline">\(\beta_0\)</span>)</th>
+<th style="text-align: center;">Rating Slope(s)</th>
+<th style="text-align: center;">Neutral (<span class="math inline">\(N_m\)</span>)</th>
+<th style="text-align: center;">Dixon–Coles <span class="math inline">\(\rho\)</span></th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;"><strong>Benchmarks</strong></td>
-<td style="text-align: left;"><code>fifasum</code>, <code>eloratings</code></td>
-<td style="text-align: center;"><span class="math inline">\(R_{\text{FIFA}}, R_{\text{Elo}}\)</span></td>
-<td style="text-align: left;">Official FIFA SUM &amp; World Football Elo</td>
-<td style="text-align: center;"><code>eloratings</code></td>
+<td style="text-align: left;"><strong><code>1EloCac</code> + <span class="math inline">\(M_{25}\)</span></strong></td>
+<td style="text-align: left;">Home (<span class="math inline">\(\ln \lambda\)</span>)</td>
+<td style="text-align: center;"><code>+0.4452</code></td>
+<td style="text-align: center;"><code>+0.4588</code> (<span class="math inline">\(\Delta R / 400\)</span>)</td>
+<td style="text-align: center;"><code>-0.1134</code></td>
+<td style="text-align: center;"><code>-0.0461</code></td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><strong>1-Elo Family</strong></td>
-<td style="text-align: left;"><code>1eloS</code>, <code>1eloG</code>, <code>1eloX</code>, <code>1eloC</code>, <code>1eloCh</code></td>
-<td style="text-align: center;"><span class="math inline">\(R^e\)</span></td>
-<td style="text-align: left;">Overall strength, competition tiers, margin scaling, home decay</td>
-<td style="text-align: center;"><strong><code>1eloCh</code></strong></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">Away (<span class="math inline">\(\ln \mu\)</span>)</td>
+<td style="text-align: center;"><code>-0.0705</code></td>
+<td style="text-align: center;"><code>-0.4949</code> (<span class="math inline">\(\Delta R / 400\)</span>)</td>
+<td style="text-align: center;"><code>+0.3063</code></td>
+<td style="text-align: center;"></td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><strong>2-Elo Fast+Slow</strong></td>
-<td style="text-align: left;"><code>2eloFS</code>, <code>2eloFSK</code>, <code>2eloFSG</code>, <code>2eloFSC</code></td>
-<td style="text-align: center;"><span class="math inline">\(R_{\text{fast}}, R_{\text{slow}}\)</span></td>
-<td style="text-align: left;">Fast form + slow structural quality memory dynamics</td>
-<td style="text-align: center;"><code>2eloFSC</code></td>
+<td style="text-align: left;"><strong><code>2EloODCac</code> + <span class="math inline">\(M_{25}\)</span></strong></td>
+<td style="text-align: left;">Home (<span class="math inline">\(\ln \lambda\)</span>)</td>
+<td style="text-align: center;"><code>+0.5044</code></td>
+<td style="text-align: center;"><code>+0.4326</code> (<span class="math inline">\(\tilde{\Delta r}_{\text{off}}\)</span>), <code>-0.0859</code> (<span class="math inline">\(\tilde{\Delta r}_{\text{def}}\)</span>)</td>
+<td style="text-align: center;"><code>-0.1418</code></td>
+<td style="text-align: center;"><code>-0.0413</code></td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><strong>2-Elo Offense+Defense</strong></td>
-<td style="text-align: left;"><code>2eloOD</code>, <code>2eloODK</code>, <code>2eloODG</code>, <code>2eloODC</code>, <code>2eloODCh</code></td>
-<td style="text-align: center;"><span class="math inline">\(R^o, R^d\)</span></td>
-<td style="text-align: left;">Decoupled offensive &amp; defensive Poisson goal capacities</td>
-<td style="text-align: center;"><strong><code>2eloODCh</code></strong></td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><strong>3-Elo Family</strong></td>
-<td style="text-align: left;"><code>3eloH</code>, <code>3eloC</code>, <code>3eloCh</code> (<code>3elo-standard</code>)</td>
-<td style="text-align: center;"><span class="math inline">\(R^e, R^o, R^d\)</span></td>
-<td style="text-align: left;">Tri-vector joint overall strength + decoupled tactical style</td>
-<td style="text-align: center;"><strong><code>3eloCh</code></strong></td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><strong>4-Elo Family</strong></td>
-<td style="text-align: left;"><code>4elo</code> (<code>4elo-ms</code>), <code>4eloG</code> (<code>4eloOD+2G</code>)</td>
-<td style="text-align: center;"><span class="math inline">\(R_{\text{fast}}, R_{\text{slow}}, R^o, R^d\)</span></td>
-<td style="text-align: left;">Quad-vector multi-scale memory + style capacity matrix</td>
-<td style="text-align: center;"><code>4eloG</code></td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="detailed-architecture-specifications" class="level3">
-<h3 class="anchored" data-anchor-id="detailed-architecture-specifications">Detailed Architecture Specifications:</h3>
-<section id="elo-family-overall-match-outcome-strength" class="level4">
-<h4 class="anchored" data-anchor-id="elo-family-overall-match-outcome-strength">1. 1-Elo Family (Overall Match Outcome Strength)</h4>
-<ul>
-<li><strong><code>1elo-simple</code> (<code>1eloS</code>, <code>1eloF</code>)</strong>: 4 parameters (<span class="math inline">\(K_{\text{base}}, M_{\text{comp}}, H, D\)</span>). Single-scale logistic Elo.</li>
-<li><strong><code>1eloG</code></strong>: 5 parameters (<span class="math inline">\(K_{\text{base}}, M_{\text{comp}}, G_2, H, D\)</span>). Discrete 2-goal margin multiplier.</li>
-<li><strong><code>1eloX</code></strong>: 7 parameters (<span class="math inline">\(K_{\text{base}}, M_{\text{comp}}, a_{\text{margin}}, b_{\text{margin}}, H, D\)</span>). Continuous margin scaling.</li>
-<li><strong><code>1elo-complete</code> (<code>1eloC</code>)</strong>: 10 parameters (<span class="math inline">\(K_{\text{WC}}, K_{\text{major}}, K_{\text{qual}}, K_{\text{minor}}, K_{\text{friendly}}, G_2, a, b, H, D\)</span>). Full competition tier step sizes.</li>
-<li><strong><code>1eloCh</code> (<code>1elo-ch</code>)</strong>: 11 parameters. Full tier step sizes + linear time decay of home advantage <span class="math inline">\(H(t)\)</span> — <strong>[Standard Reference]</strong>.</li>
-</ul>
-</section>
-<section id="elo-fastslow-family-dual-timescale-outcome-dynamics" class="level4">
-<h4 class="anchored" data-anchor-id="elo-fastslow-family-dual-timescale-outcome-dynamics">2. 2-Elo Fast+Slow Family (Dual-Timescale Outcome Dynamics)</h4>
-<ul>
-<li><strong><code>2eloFS</code> (<code>2elo-fast-slow</code>)</strong>: 8 parameters. Decouples fast form volatility (<span class="math inline">\(K_{\text{fast}}\)</span>) from long-term structural momentum (<span class="math inline">\(K_{\text{slow}}\)</span>).</li>
-<li><strong><code>2eloFSK</code></strong>: Tier-weighted dual-timescale step sizes.</li>
-<li><strong><code>2eloFSG</code></strong>: Goal difference margin weighted dual-timescale model.</li>
-<li><strong><code>2eloFSC</code></strong>: Complete tier-weighted and margin-scaled dual-timescale model.</li>
-</ul>
-</section>
-<section id="elo-offensedefense-family-decoupled-goal-capacities" class="level4">
-<h4 class="anchored" data-anchor-id="elo-offensedefense-family-decoupled-goal-capacities">3. 2-Elo Offense+Defense Family (Decoupled Goal Capacities)</h4>
-<ul>
-<li><strong><code>2eloOD</code> (<code>2elo-od</code>)</strong>: 5 parameters (<span class="math inline">\(K_{\text{base}}, M_{\text{comp}}, H_{\text{od}}, D_{\text{od}}, \mu\)</span>). Decoupled offensive (<span class="math inline">\(R^o\)</span>) and defensive (<span class="math inline">\(R^d\)</span>) Poisson goal capacity vectors.</li>
-<li><strong><code>2eloODK</code></strong>: Tier-weighted attack and defense step sizes.</li>
-<li><strong><code>2eloODG</code></strong>: Margin-scaled attack and defense step sizes.</li>
-<li><strong><code>2eloODC</code></strong>: Complete tier-weighted and margin-scaled attack and defense model.</li>
-<li><strong><code>2eloODCh</code> (<code>2elo-odch</code>)</strong>: Complete tier-weighted attack and defense model with linear home decay <span class="math inline">\(H_{\text{OD}}(t)\)</span> — <strong>[Standard Reference]</strong>.</li>
-</ul>
-</section>
-<section id="elo-family-tri-vector-outcome-tactical-style" class="level4">
-<h4 class="anchored" data-anchor-id="elo-family-tri-vector-outcome-tactical-style">4. 3-Elo Family (Tri-Vector Outcome + Tactical Style)</h4>
-<ul>
-<li><strong><code>3elo-hybrid</code> (<code>3eloH</code>)</strong>: 8 parameters. Overall strength (<span class="math inline">\(R^e\)</span>) coupled with decoupled attack (<span class="math inline">\(R^o\)</span>) and defense (<span class="math inline">\(R^d\)</span>).</li>
-<li><strong><code>3elo-complete</code> (<code>3eloC</code>)</strong>: 12 parameters. Complete overall tier step sizes coupled with complete style vectors.</li>
-<li><strong><code>3eloCh</code> (<code>3elo-standard</code>)</strong>: Standard production architecture combining <strong><code>1eloCh</code></strong> and <strong><code>2eloODCh</code></strong> — <strong>[Standard Reference]</strong>.</li>
-</ul>
-</section>
-<section id="elo-family-quad-vector-multi-scale-style-matrix" class="level4">
-<h4 class="anchored" data-anchor-id="elo-family-quad-vector-multi-scale-style-matrix">5. 4-Elo Family (Quad-Vector Multi-Scale + Style Matrix)</h4>
-<ul>
-<li><strong><code>4elo-multiscale</code> (<code>4elo</code>)</strong>: 12 parameters. Combines dual-timescale outcome tracking (<span class="math inline">\(R_{\text{fast}}, R_{\text{slow}}\)</span>) with decoupled style (<span class="math inline">\(R^o, R^d\)</span>).</li>
-<li><strong><code>4eloG</code> (<code>4eloOD+2G</code>, <code>4elo_2odc_2fsc</code>)</strong>: Full 4-vector complete architecture with tier and margin scaling.</li>
-</ul>
-<hr>
-</section>
-</section>
-</section>
-<section id="model-m_32-bivariate-poisson-glm-framework-b-i-q-t-c" class="level2">
-<h2 class="anchored" data-anchor-id="model-m_32-bivariate-poisson-glm-framework-b-i-q-t-c">3. Model <span class="math inline">\(M_{32}\)</span> Bivariate Poisson GLM Framework (<code>B-I-Q-T-C</code>)</h2>
-<p>Model <strong><span class="math inline">\(M_{32}\)</span></strong> is a <strong>21-parameter Bivariate Poisson Generalized Linear Model (GLM)</strong> with quadratic rating response, non-linear temporal trends, competition weighting, and separate Home/Away feature vectors.</p>
-<section id="log-linear-poisson-intensities-lambda_h-lambda_a" class="level3">
-<h3 class="anchored" data-anchor-id="log-linear-poisson-intensities-lambda_h-lambda_a">Log-Linear Poisson Intensities (<span class="math inline">\(\lambda_H, \lambda_A\)</span>):</h3>
-<p>The expected goal intensities for the Home team (<span class="math inline">\(\lambda_H\)</span>) and Away team (<span class="math inline">\(\lambda_A\)</span>) are modeled via exponential link functions:</p>
-<p><span class="math display">\[\ln \lambda_H = \boldsymbol{\beta}_{\text{home}}^T \boldsymbol{x}_H\]</span></p>
-<p><span class="math display">\[\ln \lambda_A = \boldsymbol{\beta}_{\text{away}}^T \boldsymbol{x}_A\]</span></p>
-</section>
-<section id="feature-vectors-boldsymbolx_h-and-boldsymbolx_a" class="level3">
-<h3 class="anchored" data-anchor-id="feature-vectors-boldsymbolx_h-and-boldsymbolx_a">Feature Vectors (<span class="math inline">\(\boldsymbol{x}_H\)</span> and <span class="math inline">\(\boldsymbol{x}_A\)</span>):</h3>
-<p>The 9-element feature vectors incorporate overall strength differentials, tactical style interactions, non-linear quadratic terms, venue indicators, and temporal trend polynomials:</p>
-<p><span class="math display">\[\boldsymbol{x}_H = \big[ 1, \, \Delta R_{e, H}, \, \Delta R_{\text{style}, H}, \, \Delta R_{e, H}^2, \, \Delta R_{\text{style}, H}^2, \, I_{\text{home}}, \, t_{\text{norm}}, \, t_{\text{norm}}^2, \, I_{\text{comp}} \big]^T\]</span></p>
-<p><span class="math display">\[\boldsymbol{x}_A = \big[ 1, \, \Delta R_{e, A}, \, \Delta R_{\text{style}, A}, \, \Delta R_{e, A}^2, \, \Delta R_{\text{style}, A}^2, \, I_{\text{home}}, \, t_{\text{norm}}, \, t_{\text{norm}}^2, \, I_{\text{comp}} \big]^T\]</span></p>
-<p>where: - <span class="math inline">\(\Delta R_{e, H} = R^e_H - R^e_A\)</span> (Overall Elo Differential) - <span class="math inline">\(\Delta R_{\text{style}, H} = R^o_H - R^d_A\)</span> (Home Offense vs Away Defense Differential) - <span class="math inline">\(\Delta R_{\text{style}, A} = R^o_A - R^d_H\)</span> (Away Offense vs Home Defense Differential) - <span class="math inline">\(I_{\text{home}} \in \{0, 1\}\)</span> (Home Venue Advantage Indicator) - <span class="math inline">\(t_{\text{norm}} = \frac{\text{Year} - 1872}{154}\)</span> (Normalized Historical Time Trend) - <span class="math inline">\(I_{\text{comp}} \in \{0, 1\}\)</span> (Competitive Tournament Match Indicator)</p>
-<hr>
-</section>
-<section id="fitted-glm-parameter-coefficients-params_model_3eloc_m32_all_rating_m32_all.json" class="level3">
-<h3 class="anchored" data-anchor-id="fitted-glm-parameter-coefficients-params_model_3eloc_m32_all_rating_m32_all.json">Fitted GLM Parameter Coefficients (<code>params_model_3eloC_M32_ALL_rating_M32_ALL.json</code>):</h3>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 22%">
-<col style="width: 27%">
-<col style="width: 27%">
-<col style="width: 22%">
-</colgroup>
-<thead>
-<tr class="header">
-<th style="text-align: left;">Feature Parameter</th>
-<th style="text-align: center;">Home Coefficient (<span class="math inline">\(\boldsymbol{\beta}_{\text{home}}\)</span>)</th>
-<th style="text-align: center;">Away Coefficient (<span class="math inline">\(\boldsymbol{\beta}_{\text{away}}\)</span>)</th>
-<th style="text-align: left;">Description</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;"><strong>Intercept</strong> (<code>const</code>)</td>
-<td style="text-align: center;"><code>+0.0002435</code></td>
-<td style="text-align: center;"><code>+0.0002933</code></td>
-<td style="text-align: left;">Base baseline intensity constant</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><strong>Elo Differential</strong> (<code>elo_diff</code>)</td>
-<td style="text-align: center;"><code>+0.0016433</code></td>
-<td style="text-align: center;"><code>+0.0015649</code></td>
-<td style="text-align: left;">Linear overall Elo differential response</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><strong>Tactical Style Differential</strong> (<code>off_def_diff</code>)</td>
-<td style="text-align: center;"><code>-7.0576e-08</code></td>
-<td style="text-align: center;"><code>-4.7528e-08</code></td>
-<td style="text-align: left;">Linear offensive vs defensive interaction</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><strong>Elo Differential Squared</strong> (<code>elo_diff_sq</code>)</td>
-<td style="text-align: center;"><code>+2.4301e-07</code></td>
-<td style="text-align: center;"><code>+3.7748e-07</code></td>
-<td style="text-align: left;">Non-linear overall rating response curve</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><strong>Style Differential Squared</strong> (<code>off_def_diff_sq</code>)</td>
-<td style="text-align: center;"><code>+0.1338331</code></td>
-<td style="text-align: center;"><code>-0.2937227</code></td>
-<td style="text-align: left;">Non-linear tactical style interaction curvature</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><strong>Home Advantage</strong> (<code>is_home</code>)</td>
-<td style="text-align: center;"><code>+0.0036401</code></td>
-<td style="text-align: center;"><code>+0.0010374</code></td>
-<td style="text-align: left;">Home venue advantage scaling coefficient</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><strong>Temporal Trend (Linear)</strong> (<code>year_norm</code>)</td>
-<td style="text-align: center;"><code>-5.9611e-05</code></td>
-<td style="text-align: center;"><code>+1.7682e-05</code></td>
-<td style="text-align: left;">Historical era trend adjustment factor</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><strong>Temporal Trend (Quadratic)</strong> (<code>year_norm2</code>)</td>
-<td style="text-align: center;"><code>+0.3656975</code></td>
-<td style="text-align: center;"><code>+0.1680858</code></td>
-<td style="text-align: left;">Modern era goal frequency polynomial shift</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">Away (<span class="math inline">\(\ln \mu\)</span>)</td>
+<td style="text-align: center;"><code>-0.0095</code></td>
+<td style="text-align: center;"><code>-0.0965</code> (<span class="math inline">\(\tilde{\Delta r}_{\text{off}}\)</span>), <code>+0.4573</code> (<span class="math inline">\(\tilde{\Delta r}_{\text{def}}\)</span>)</td>
+<td style="text-align: center;"><code>+0.2696</code></td>
+<td style="text-align: center;"></td>
 </tr>
 </tbody>
 </table>
 <hr>
 </section>
-<section id="bivariate-dixon-coles-goal-probability-distribution" class="level3">
-<h3 class="anchored" data-anchor-id="bivariate-dixon-coles-goal-probability-distribution">Bivariate Dixon-Coles Goal Probability Distribution:</h3>
-<p>The joint scoreline probability matrix <span class="math inline">\(P(G_H = x, G_A = y)\)</span> applies the Dixon-Coles low-score dependency factor <span class="math inline">\(\rho = -0.082093\)</span>:</p>
-<p><span class="math display">\[P(G_H = x, G_A = y) = \tau(x, y) \cdot \left( \frac{\lambda_H^x e^{-\lambda_H}}{x!} \right) \cdot \left( \frac{\lambda_A^y e^{-\lambda_A}}{y!} \right)\]</span></p>
-<p>where:</p>
-<p><span class="math display">\[\tau(x, y) = \begin{cases}
-1 - \lambda_H \lambda_A \rho &amp; \text{if } x = 0, y = 0 \\
-1 + \lambda_H \rho &amp; \text{if } x = 1, y = 0 \\
-1 + \lambda_A \rho &amp; \text{if } x = 0, y = 1 \\
-1 - \rho &amp; \text{if } x = 1, y = 1 \\
-1 &amp; \text{otherwise}
-\end{cases}\]</span></p>
-<hr>
-</section>
-<section id="model-validation-cross-validation-metrics" class="level3">
-<h3 class="anchored" data-anchor-id="model-validation-cross-validation-metrics">Model Validation &amp; Cross-Validation Metrics:</h3>
-<ul>
-<li><strong>Ranked Probability Score (RPS)</strong>: <code>0.1666</code></li>
-<li><strong>Error Score Distribution (ESD)</strong>: <code>1.8655</code></li>
-<li><strong>5-Fold Cross-Validation Metric</strong>: <code>0.2623 ± 0.0076</code></li>
-</ul>
-<hr>
-</section>
-</section>
-<section id="systematic-32-poisson-glm-feature-grid-m_01m_32" class="level2">
-<h2 class="anchored" data-anchor-id="systematic-32-poisson-glm-feature-grid-m_01m_32">3. Systematic 32 Poisson GLM Feature Grid (<span class="math inline">\(M_{01}\)</span>–<span class="math inline">\(M_{32}\)</span>)</h2>
-<p>We systematically evaluate a 5-dimensional binary feature grid of 32 GLM specifications (<span class="math inline">\(M_{01}\)</span> through <span class="math inline">\(M_{32}\)</span>):</p>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 15%">
-<col style="width: 15%">
-<col style="width: 15%">
-<col style="width: 15%">
-<col style="width: 19%">
-<col style="width: 19%">
-</colgroup>
-<thead>
-<tr class="header">
-<th style="text-align: left;">Model Code</th>
-<th style="text-align: left;">Distribution</th>
-<th style="text-align: left;">Parameter Coupling</th>
-<th style="text-align: left;">Rating Response</th>
-<th style="text-align: center;">Temporal Decay (T)</th>
-<th style="text-align: center;">Competition Weight (C)</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;"><strong>M01</strong></td>
-<td style="text-align: left;">Poisson</td>
-<td style="text-align: left;">Shared</td>
-<td style="text-align: left;">Linear</td>
-<td style="text-align: center;">No</td>
-<td style="text-align: center;">No</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><strong>M02</strong></td>
-<td style="text-align: left;">Poisson</td>
-<td style="text-align: left;">Shared</td>
-<td style="text-align: left;">Linear</td>
-<td style="text-align: center;">No</td>
-<td style="text-align: center;">Yes</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><strong>M03</strong></td>
-<td style="text-align: left;">Poisson</td>
-<td style="text-align: left;">Shared</td>
-<td style="text-align: left;">Linear</td>
-<td style="text-align: center;">Yes</td>
-<td style="text-align: center;">No</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><strong>M04</strong></td>
-<td style="text-align: left;">Poisson</td>
-<td style="text-align: left;">Shared</td>
-<td style="text-align: left;">Linear</td>
-<td style="text-align: center;">Yes</td>
-<td style="text-align: center;">Yes</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><strong>M05</strong></td>
-<td style="text-align: left;">Poisson</td>
-<td style="text-align: left;">Shared</td>
-<td style="text-align: left;">Quadratic</td>
-<td style="text-align: center;">No</td>
-<td style="text-align: center;">No</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><strong>M06</strong></td>
-<td style="text-align: left;">Poisson</td>
-<td style="text-align: left;">Shared</td>
-<td style="text-align: left;">Quadratic</td>
-<td style="text-align: center;">No</td>
-<td style="text-align: center;">Yes</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><strong>M07</strong></td>
-<td style="text-align: left;">Poisson</td>
-<td style="text-align: left;">Shared</td>
-<td style="text-align: left;">Quadratic</td>
-<td style="text-align: center;">Yes</td>
-<td style="text-align: center;">No</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><strong>M08</strong></td>
-<td style="text-align: left;">Poisson</td>
-<td style="text-align: left;">Shared</td>
-<td style="text-align: left;">Quadratic</td>
-<td style="text-align: center;">Yes</td>
-<td style="text-align: center;">Yes</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><strong>M09</strong></td>
-<td style="text-align: left;">Poisson</td>
-<td style="text-align: left;">Independent</td>
-<td style="text-align: left;">Linear</td>
-<td style="text-align: center;">No</td>
-<td style="text-align: center;">No</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><strong>M10</strong></td>
-<td style="text-align: left;">Poisson</td>
-<td style="text-align: left;">Independent</td>
-<td style="text-align: left;">Linear</td>
-<td style="text-align: center;">No</td>
-<td style="text-align: center;">Yes</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><strong>M11</strong></td>
-<td style="text-align: left;">Poisson</td>
-<td style="text-align: left;">Independent</td>
-<td style="text-align: left;">Linear</td>
-<td style="text-align: center;">Yes</td>
-<td style="text-align: center;">No</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><strong>M12</strong></td>
-<td style="text-align: left;">Poisson</td>
-<td style="text-align: left;">Independent</td>
-<td style="text-align: left;">Linear</td>
-<td style="text-align: center;">Yes</td>
-<td style="text-align: center;">Yes</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><strong>M13</strong></td>
-<td style="text-align: left;">Poisson</td>
-<td style="text-align: left;">Independent</td>
-<td style="text-align: left;">Quadratic</td>
-<td style="text-align: center;">No</td>
-<td style="text-align: center;">No</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><strong>M14</strong></td>
-<td style="text-align: left;">Poisson</td>
-<td style="text-align: left;">Independent</td>
-<td style="text-align: left;">Quadratic</td>
-<td style="text-align: center;">No</td>
-<td style="text-align: center;">Yes</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><strong>M15</strong></td>
-<td style="text-align: left;">Poisson</td>
-<td style="text-align: left;">Independent</td>
-<td style="text-align: left;">Quadratic</td>
-<td style="text-align: center;">Yes</td>
-<td style="text-align: center;">No</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><strong>M16</strong></td>
-<td style="text-align: left;">Poisson</td>
-<td style="text-align: left;">Independent</td>
-<td style="text-align: left;">Quadratic</td>
-<td style="text-align: center;">Yes</td>
-<td style="text-align: center;">Yes</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><strong>M17</strong></td>
-<td style="text-align: left;">DixonColes</td>
-<td style="text-align: left;">Shared</td>
-<td style="text-align: left;">Linear</td>
-<td style="text-align: center;">No</td>
-<td style="text-align: center;">No</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><strong>M18</strong></td>
-<td style="text-align: left;">DixonColes</td>
-<td style="text-align: left;">Shared</td>
-<td style="text-align: left;">Linear</td>
-<td style="text-align: center;">No</td>
-<td style="text-align: center;">Yes</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><strong>M19</strong></td>
-<td style="text-align: left;">DixonColes</td>
-<td style="text-align: left;">Shared</td>
-<td style="text-align: left;">Linear</td>
-<td style="text-align: center;">Yes</td>
-<td style="text-align: center;">No</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><strong>M20</strong></td>
-<td style="text-align: left;">DixonColes</td>
-<td style="text-align: left;">Shared</td>
-<td style="text-align: left;">Linear</td>
-<td style="text-align: center;">Yes</td>
-<td style="text-align: center;">Yes</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><strong>M21</strong></td>
-<td style="text-align: left;">DixonColes</td>
-<td style="text-align: left;">Shared</td>
-<td style="text-align: left;">Quadratic</td>
-<td style="text-align: center;">No</td>
-<td style="text-align: center;">No</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><strong>M22</strong></td>
-<td style="text-align: left;">DixonColes</td>
-<td style="text-align: left;">Shared</td>
-<td style="text-align: left;">Quadratic</td>
-<td style="text-align: center;">No</td>
-<td style="text-align: center;">Yes</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><strong>M23</strong></td>
-<td style="text-align: left;">DixonColes</td>
-<td style="text-align: left;">Shared</td>
-<td style="text-align: left;">Quadratic</td>
-<td style="text-align: center;">Yes</td>
-<td style="text-align: center;">No</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><strong>M24</strong></td>
-<td style="text-align: left;">DixonColes</td>
-<td style="text-align: left;">Shared</td>
-<td style="text-align: left;">Quadratic</td>
-<td style="text-align: center;">Yes</td>
-<td style="text-align: center;">Yes</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><strong>M25</strong></td>
-<td style="text-align: left;">DixonColes</td>
-<td style="text-align: left;">Independent</td>
-<td style="text-align: left;">Linear</td>
-<td style="text-align: center;">No</td>
-<td style="text-align: center;">No</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><strong>M26</strong></td>
-<td style="text-align: left;">DixonColes</td>
-<td style="text-align: left;">Independent</td>
-<td style="text-align: left;">Linear</td>
-<td style="text-align: center;">No</td>
-<td style="text-align: center;">Yes</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><strong>M27</strong></td>
-<td style="text-align: left;">DixonColes</td>
-<td style="text-align: left;">Independent</td>
-<td style="text-align: left;">Linear</td>
-<td style="text-align: center;">Yes</td>
-<td style="text-align: center;">No</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><strong>M28</strong></td>
-<td style="text-align: left;">DixonColes</td>
-<td style="text-align: left;">Independent</td>
-<td style="text-align: left;">Linear</td>
-<td style="text-align: center;">Yes</td>
-<td style="text-align: center;">Yes</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><strong>M29</strong></td>
-<td style="text-align: left;">DixonColes</td>
-<td style="text-align: left;">Independent</td>
-<td style="text-align: left;">Quadratic</td>
-<td style="text-align: center;">No</td>
-<td style="text-align: center;">No</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><strong>M30</strong></td>
-<td style="text-align: left;">DixonColes</td>
-<td style="text-align: left;">Independent</td>
-<td style="text-align: left;">Quadratic</td>
-<td style="text-align: center;">No</td>
-<td style="text-align: center;">Yes</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><strong>M31</strong></td>
-<td style="text-align: left;">DixonColes</td>
-<td style="text-align: left;">Independent</td>
-<td style="text-align: left;">Quadratic</td>
-<td style="text-align: center;">Yes</td>
-<td style="text-align: center;">No</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><strong>M32</strong></td>
-<td style="text-align: left;">DixonColes</td>
-<td style="text-align: left;">Independent</td>
-<td style="text-align: left;">Quadratic</td>
-<td style="text-align: center;">Yes</td>
-<td style="text-align: center;">Yes</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><strong>M33</strong></td>
-<td style="text-align: left;">Poisson</td>
-<td style="text-align: left;">Shared</td>
-<td style="text-align: left;">Quartic</td>
-<td style="text-align: center;">No</td>
-<td style="text-align: center;">No</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><strong>M34</strong></td>
-<td style="text-align: left;">Poisson</td>
-<td style="text-align: left;">Shared</td>
-<td style="text-align: left;">Quartic</td>
-<td style="text-align: center;">No</td>
-<td style="text-align: center;">Yes</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><strong>M35</strong></td>
-<td style="text-align: left;">Poisson</td>
-<td style="text-align: left;">Shared</td>
-<td style="text-align: left;">Quartic</td>
-<td style="text-align: center;">Yes</td>
-<td style="text-align: center;">No</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><strong>M36</strong></td>
-<td style="text-align: left;">Poisson</td>
-<td style="text-align: left;">Shared</td>
-<td style="text-align: left;">Quartic</td>
-<td style="text-align: center;">Yes</td>
-<td style="text-align: center;">Yes</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><strong>M37</strong></td>
-<td style="text-align: left;">Poisson</td>
-<td style="text-align: left;">Independent</td>
-<td style="text-align: left;">Quartic</td>
-<td style="text-align: center;">No</td>
-<td style="text-align: center;">No</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><strong>M38</strong></td>
-<td style="text-align: left;">Poisson</td>
-<td style="text-align: left;">Independent</td>
-<td style="text-align: left;">Quartic</td>
-<td style="text-align: center;">No</td>
-<td style="text-align: center;">Yes</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><strong>M39</strong></td>
-<td style="text-align: left;">Poisson</td>
-<td style="text-align: left;">Independent</td>
-<td style="text-align: left;">Quartic</td>
-<td style="text-align: center;">Yes</td>
-<td style="text-align: center;">No</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><strong>M40</strong></td>
-<td style="text-align: left;">Poisson</td>
-<td style="text-align: left;">Independent</td>
-<td style="text-align: left;">Quartic</td>
-<td style="text-align: center;">Yes</td>
-<td style="text-align: center;">Yes</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><strong>M41</strong></td>
-<td style="text-align: left;">DixonColes</td>
-<td style="text-align: left;">Shared</td>
-<td style="text-align: left;">Quartic</td>
-<td style="text-align: center;">No</td>
-<td style="text-align: center;">No</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><strong>M42</strong></td>
-<td style="text-align: left;">DixonColes</td>
-<td style="text-align: left;">Shared</td>
-<td style="text-align: left;">Quartic</td>
-<td style="text-align: center;">No</td>
-<td style="text-align: center;">Yes</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><strong>M43</strong></td>
-<td style="text-align: left;">DixonColes</td>
-<td style="text-align: left;">Shared</td>
-<td style="text-align: left;">Quartic</td>
-<td style="text-align: center;">Yes</td>
-<td style="text-align: center;">No</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><strong>M44</strong></td>
-<td style="text-align: left;">DixonColes</td>
-<td style="text-align: left;">Shared</td>
-<td style="text-align: left;">Quartic</td>
-<td style="text-align: center;">Yes</td>
-<td style="text-align: center;">Yes</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><strong>M45</strong></td>
-<td style="text-align: left;">DixonColes</td>
-<td style="text-align: left;">Independent</td>
-<td style="text-align: left;">Quartic</td>
-<td style="text-align: center;">No</td>
-<td style="text-align: center;">No</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><strong>M46</strong></td>
-<td style="text-align: left;">DixonColes</td>
-<td style="text-align: left;">Independent</td>
-<td style="text-align: left;">Quartic</td>
-<td style="text-align: center;">No</td>
-<td style="text-align: center;">Yes</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><strong>M47</strong></td>
-<td style="text-align: left;">DixonColes</td>
-<td style="text-align: left;">Independent</td>
-<td style="text-align: left;">Quartic</td>
-<td style="text-align: center;">Yes</td>
-<td style="text-align: center;">No</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><strong>M48</strong></td>
-<td style="text-align: left;">DixonColes</td>
-<td style="text-align: left;">Independent</td>
-<td style="text-align: left;">Quartic</td>
-<td style="text-align: center;">Yes</td>
-<td style="text-align: center;">Yes</td>
-</tr>
-</tbody>
-</table>
+<section id="cross-era-top-10-consensus-expected-dominance-index" class="level2">
+<h2 class="anchored" data-anchor-id="cross-era-top-10-consensus-expected-dominance-index">3. Cross-Era Top-10 Consensus Expected Dominance Index</h2>
+<p>At any date <span class="math inline">\(t\)</span>, trimmed elite anchors <span class="math inline">\(\bar{R}_{\text{Off}}^{(t)}\)</span> and <span class="math inline">\(\bar{R}_{\text{Def}}^{(t)}\)</span> average ranks 3 through 8 among active nations (played within the last 24 months), mapping ratings onto a <span class="math inline">\(0\)</span>–<span class="math inline">\(10\)</span> scale where <span class="math inline">\(5.0\)</span> marks contemporary Top-10 parity:</p>
+<p><span class="math display">\[\text{Index}_{\text{Off}, i}^{(t)} = \frac{10}{1 + 10^{(\bar{R}_{\text{Off}}^{(t)} - R_{\text{Off}, i}^{(t)})/D_{\text{OD}}}}, \qquad \text{Index}_{\text{Def}, i}^{(t)} = \frac{10}{1 + 10^{(\bar{R}_{\text{Def}}^{(t)} - R_{\text{Def}, i}^{(t)})/D_{\text{OD}}}}\]</span></p>
+<p>Combined overall quality is <span class="math inline">\(Q = \tfrac{1}{2}(\text{Index}_{\text{Off}} + \text{Index}_{\text{Def}})\)</span> and tactical tilt is <span class="math inline">\(\Delta_{\text{style}} = \text{Index}_{\text{Off}} - \text{Index}_{\text{Def}}\)</span>.</p>
 
 
 </section>

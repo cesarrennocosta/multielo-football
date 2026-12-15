@@ -616,23 +616,23 @@ def _compute_1elo_complete_hadapt(df, teams, params):
     Strictly causal (no look-ahead) and independent of intra-year match ordering.
     """
     p = params or {}
-    kwc = float(p.get('K_WC', 62.91))
-    kmaj = float(p.get('K_major', 48.69))
-    kqual = float(p.get('K_qual', 48.18))
-    kmin = float(p.get('K_minor', 48.14))
-    kfri = float(p.get('K_friendly', 48.14))
+    kwc = float(p.get('K_WC', 45.33122551377615))
+    kmaj = float(p.get('K_major', 42.72641927581781))
+    kqual = float(p.get('K_qual', 42.15982762965311))
+    kmin = float(p.get('K_minor', 39.435077615931505))
+    kfri = float(p.get('K_friendly', 39.42520088025699))
 
-    G2 = float(p.get('G2', 1.8235))
-    am = float(p.get('a_margin', 1.4420))
-    bm = float(p.get('b_margin', 0.4977))
+    G2 = float(p.get('G2', 1.886339557241835))
+    am = float(p.get('a_margin', 0.5630562068583074))
+    bm = float(p.get('b_margin', 0.903943389913157))
 
     H_init = float(p.get('H_init', p.get('H_start', 100.0)))
-    K_H = float(p.get('K_H', 0.01))
-    adapt_mode = str(p.get('adapt_mode', 'sum')).lower().strip()
+    K_H = float(p.get('K_H', 0.16359271762308245))
+    adapt_mode = str(p.get('adapt_mode', 'mean')).lower().strip()
     H_max = float(p.get('H_max', 500.0))
-    Div = float(p.get('divisor_overall', 651.43))
+    Div = float(p.get('divisor_overall', 544.613377650048))
 
-    max_m = p.get('max_margin', p.get('margin_cap', None))
+    max_m = p.get('max_margin', p.get('margin_cap', 6))
     max_m = int(max_m) if max_m is not None else None
 
     params_dict = {
@@ -642,7 +642,7 @@ def _compute_1elo_complete_hadapt(df, teams, params):
     }
 
     r_elo = {t: 1500.0 for t in teams}
-    eh, ea, h_used = [], [], []
+    eh, ea, peh, pea, h_used = [], [], [], [], []
 
     if 'date' in df.columns:
         dt_s = pd.to_datetime(df['date'])
@@ -693,12 +693,14 @@ def _compute_1elo_complete_hadapt(df, teams, params):
         delta_h = K_eff * (sh - we_h)
         r_elo[h] += delta_h
         r_elo[a] -= delta_h
+        peh.append(r_elo[h]); pea.append(r_elo[a])
 
         if neutral == 0:
             yr_delta_sum += delta_h
             yr_non_neutral_cnt += 1
 
     df['elo_home'] = eh; df['elo_away'] = ea
+    df['post_elo_home'] = peh; df['post_elo_away'] = pea
     df['elo_diff'] = np.array(eh) - np.array(ea)
     df['H_used'] = h_used
     return df
@@ -1219,30 +1221,27 @@ def _compute_2elo_odc_adaptive(df, teams, params):
       H_{y+1}^OD = max(0.0, H_y^OD + K_H_od * mean_{m in M_y^home} (0.5 * (dR_off_h + dR_def_h)))
     """
     p = params or {}
-    kbase = float(p.get('K_base', p.get('K_od', 25.0)))
-    mob = float(p.get('M_overall', p.get('M_od', 1.5)))
+    kwc = float(p.get('K_WC_od', p.get('K_WC', 35.32482358731949)))
+    kmaj = float(p.get('K_major_od', p.get('K_major', 29.54315483101898)))
+    kqual = float(p.get('K_qual_od', p.get('K_qual', 24.490441688637137)))
+    kmin = float(p.get('K_minor_od', p.get('K_minor', 24.49018197416705)))
+    kfri = float(p.get('K_friendly_od', p.get('K_friendly', 24.476061977371014)))
 
-    kwc = float(p.get('K_WC_od', p.get('K_WC', kbase * mob)))
-    kmaj = float(p.get('K_major_od', p.get('K_major', kbase * mob)))
-    kqual = float(p.get('K_qual_od', p.get('K_qual', kbase * mob)))
-    kmin = float(p.get('K_minor_od', p.get('K_minor', kbase)))
-    kfri = float(p.get('K_friendly_od', p.get('K_friendly', kbase)))
-
-    g2_v = float(p.get('G2_od', p.get('G2', 1.2834)))
-    am_v = float(p.get('a_margin_od', p.get('a_margin', 0.6440)))
-    bm_v = float(p.get('b_margin_od', p.get('b_margin', 0.1774)))
+    g2_v = float(p.get('G2_od', p.get('G2', 1.2834051719908348)))
+    am_v = float(p.get('a_margin_od', p.get('a_margin', 0.6440307182160346)))
+    bm_v = float(p.get('b_margin_od', p.get('b_margin', 0.1773978032648036)))
 
     H_y = float(p.get('H_init_od', p.get('H_init', 100.0)))
-    K_H = float(p.get('K_H_od', p.get('K_H', 0.5)))
+    K_H = float(p.get('K_H_od', p.get('K_H', 4.0)))
     agg_mode = str(p.get('H_agg_mode', 'mean')).lower().strip()
-    Ds = float(p.get('divisor_od', p.get('divisor_overall', p.get('divisor', 1703.1960))))
+    Ds = float(p.get('divisor_od', p.get('divisor_overall', p.get('divisor', 1703.1959598265023))))
     mu = float(p.get('mu', 1.35))
-    max_m = p.get('max_margin', None)
+    max_m = p.get('max_margin', 3)
 
     ktier_params = {'K_WC': kwc, 'K_major': kmaj, 'K_qual': kqual, 'K_minor': kmin, 'K_friendly': kfri}
     r_off = {t: 1500.0 for t in teams}
     r_def = {t: 1500.0 for t in teams}
-    oh, oa, dh, da, hy_list = [], [], [], [], []
+    oh, oa, dh, da, poh, poa, pdh, pda, hy_list = [], [], [], [], [], [], [], [], []
 
     if 'date' in df.columns:
         years = pd.to_datetime(df['date']).dt.year.values
@@ -1294,12 +1293,16 @@ def _compute_2elo_odc_adaptive(df, teams, params):
         r_def[a] -= d_off_h
         r_off[a] -= d_def_h
         r_def[h] += d_def_h
+        poh.append(r_off[h]); poa.append(r_off[a])
+        pdh.append(r_def[h]); pda.append(r_def[a])
 
         if neutral == 0:
             yr_deltas.append(0.5 * (d_off_h + d_def_h))
 
     df['off_home'] = oh; df['off_away'] = oa
     df['def_home'] = dh; df['def_away'] = da
+    df['post_off_home'] = poh; df['post_off_away'] = poa
+    df['post_def_home'] = pdh; df['post_def_away'] = pda
     df['diff_off'] = np.array(oh) - np.array(da)
     df['diff_def'] = np.array(oa) - np.array(dh)
     df['elo_diff'] = df['diff_off'] - df['diff_def']
@@ -1849,55 +1852,28 @@ def _compute_3elo_standard(df, teams, params=None):
     """
     Standard Production Rating System for Website Deployment.
     Combines:
-      1. 1eloCh optimized for RPS Slow (long-term structural overall strength with linear home decay)
-      2. 2eloODCh optimized for RPS Fast + ESD (fast decoupled offense and defense goal capacities with linear home decay)
+      1. 1EloCac (overall winning strength with C=6 blowout cap and causal annual mean H_y)
+      2. 2EloODCac (decoupled offensive and defensive goal ratings with C=3 cap and causal annual mean H_y^OD)
     """
     p = params or {}
-    
-    # 1. 1eloCh Parameters (Optimized for RPS Slow on Multi-Era Control)
-    p_1ch = p.get('1eloCh', p.get('1eloC', {
-        'K_friendly': p.get('K_friendly', 46.73178910978838),
-        'K_minor': p.get('K_minor', 47.55088763002795),
-        'K_qual': p.get('K_qual', 57.12005747183391),
-        'K_major': p.get('K_major', 69.24738377398997),
-        'K_WC': p.get('K_WC', 91.93637038990364),
-        'H_start': p.get('H_start', 204.6968175925427),
-        'H_end': p.get('H_end', 28.673817490507048),
-        'divisor_overall': p.get('divisor_overall', 430.64037953066133),
-        'G2': p.get('G2', 1.9709766337808694),
-        'a_margin': p.get('a_margin', 0.8172376362752063),
-        'b_margin': p.get('b_margin', 0.33971901536295224)
-    }))
-    
-    # 2. 2eloODCh Parameters (Optimized for Fast+ESD on Multi-Era Control)
-    p_2odch = p.get('2eloODCh', p.get('2eloODK', p.get('2eloODC', {
-        'K_friendly_od': p.get('K_friendly_od', 24.985657029981546),
-        'K_minor_od': p.get('K_minor_od', 25.459122876452238),
-        'K_qual_od': p.get('K_qual_od', 26.20449830763131),
-        'K_major_od': p.get('K_major_od', 39.83239043948147),
-        'K_WC_od': p.get('K_WC_od', 55.69982299467503),
-        'H_start_od': p.get('H_start_od', 123.06088606350025),
-        'H_end_od': p.get('H_end_od', 12.994086822620632),
-        'divisor_od': p.get('divisor_od', 1106.3718590354674),
-        'G2_od': p.get('G2_od', 1.5914727187507818),
-        'a_margin_od': p.get('a_margin_od', 1.4614355237463774),
-        'b_margin_od': p.get('b_margin_od', 0.010788667797704704),
-        'mu': p.get('mu', 1.35)
-    })))
-    
-    # Compute 1eloCh trajectory
-    df_1ch = _compute_1elo_complete_hdecay(df.copy(), teams, p_1ch)
-    
-    # Compute 2eloODCh trajectory
-    df_2odch = _compute_2elo_odc_hdecay(df.copy(), teams, p_2odch)
-    
-    df_out = df_1ch.copy()
-    df_out['off_home'] = df_2odch['off_home']
-    df_out['off_away'] = df_2odch['off_away']
-    df_out['def_home'] = df_2odch['def_home']
-    df_out['def_away'] = df_2odch['def_away']
-    df_out['diff_off'] = df_2odch['diff_off']
-    df_out['diff_def'] = df_2odch['diff_def']
+    p_1cac = p.get('1EloCac', p.get('1elocac', None))
+    p_2cac = p.get('2EloODCac', p.get('2eloodcac', None))
+
+    df_1cac = _compute_1elo_complete_hadapt(df.copy(), teams, p_1cac)
+    df_2cac = _compute_2elo_odc_adaptive(df.copy(), teams, p_2cac)
+
+    df_out = df_1cac.copy()
+    df_out['off_home'] = df_2cac['off_home']
+    df_out['off_away'] = df_2cac['off_away']
+    df_out['def_home'] = df_2cac['def_home']
+    df_out['def_away'] = df_2cac['def_away']
+    df_out['post_off_home'] = df_2cac['post_off_home']
+    df_out['post_off_away'] = df_2cac['post_off_away']
+    df_out['post_def_home'] = df_2cac['post_def_home']
+    df_out['post_def_away'] = df_2cac['post_def_away']
+    df_out['diff_off'] = df_2cac['diff_off']
+    df_out['diff_def'] = df_2cac['diff_def']
+    df_out['H_y_od'] = df_2cac['H_y_od']
     return df_out
 
 
