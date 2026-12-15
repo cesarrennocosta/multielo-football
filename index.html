@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Multi-Dimensional Elo Ratings &amp; Forecasting – MultiElo Football</title>
+<title>MultiElo Football</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -390,7 +390,6 @@ window.Quarto = {
   <li><a href="#multielo-football" id="toc-multielo-football" class="nav-link active" data-scroll-target="#multielo-football">MultiElo Football</a></li>
   <li><a href="#quickstart-python-package" id="toc-quickstart-python-package" class="nav-link" data-scroll-target="#quickstart-python-package">⚡ Quickstart Python Package</a></li>
   <li><a href="#authors-development" id="toc-authors-development" class="nav-link" data-scroll-target="#authors-development">👨‍💻 Authors &amp; Development</a></li>
-  <li><a href="#scientific-citation" id="toc-scientific-citation" class="nav-link" data-scroll-target="#scientific-citation">📜 Scientific Citation</a></li>
   </ul>
 </nav>
     </div>
@@ -400,8 +399,8 @@ window.Quarto = {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Multi-Dimensional Elo Ratings &amp; Forecasting</h1>
-<p class="subtitle lead">Interactive Data Platform for International Football Strength &amp; Tactical Style</p>
+<h1 class="title">MultiElo Football</h1>
+<p class="subtitle lead">Regularized Scalar (1EloCac) &amp; Decoupled Offensive-Defensive (2EloODCac) Ratings for International Football</p>
 </div>
 
 
@@ -420,18 +419,18 @@ window.Quarto = {
 
 <section id="multielo-football" class="level1 hero-banner">
 <h1>MultiElo Football</h1>
-<p>Multi-dimensional Elo rating architectures and 32 Poisson Generalized Linear Models (<span class="math inline">\(M_{01}\)</span>–<span class="math inline">\(M_{32}\)</span>) for national team football forecasting (1872–2026).</p>
+<p>Strictly causal, blowout-capped Elo architectures (<code>1EloCac</code> &amp; <code>2EloODCac</code>) paired with Linear Bivariate Dixon–Coles scoreline modeling (<span class="math inline">\(M_{25}\)</span>) across international men’s football (1872–2026).</p>
 <p><a href="rankings.html" class="btn btn-primary btn-lg" role="button">View Global Rankings</a> <a href="world_no1.html" class="btn btn-outline-light btn-lg" role="button">Explore World #1 Style Space</a></p>
 </section>
 <div style="background: #f8fafc; padding: 10px 18px; border-radius: 8px; border: 1px solid #cbd5e1; margin-bottom: 24px; font-weight: 600; color: #475569; display: inline-block;">
-  📅 <strong>Data Last Updated:</strong> July 19, 2026 &nbsp;|&nbsp; ⚽ <strong>Total Match Records:</strong> 49,520 &nbsp;|&nbsp; 📊 <strong>Data Source:</strong> <a href="https://www.kaggle.com/datasets/martj42/international-results-p1" target="_blank" style="color: #2563eb; text-decoration: none;">Kaggle International Football Results (1872–2026)</a>
+  📅 <strong>Data Last Updated:</strong> November 17, 2026 &nbsp;|&nbsp; ⚽ <strong>Total Matches:</strong> 50,093 &nbsp;|&nbsp; ⚙️ <strong>Engine:</strong> <code>1EloCac</code> ($C=6$) &amp; <code>2EloODCac</code> ($C=3$) &nbsp;|&nbsp; 📊 <strong>Source:</strong> <a href="https://github.com/cesarrennocosta/multiElo" target="_blank" style="color: #2563eb; text-decoration: none;">multiElo Daily Kaggle Mirror (1872–2026)</a>
 </div>
 
 ::: {.row}
 ::: {.col-md-4}
 <div class="card-metric" style="background: #ffffff; color: #0f172a; border: 1px solid #cbd5e1; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); padding: 18px;">
   <h4 style="color: #2563eb; font-weight: 700; border-bottom: 2px solid #2563eb; padding-bottom: 8px; margin-bottom: 12px;" class="anchored">
-    🏆 Top 10 Overall Elo ($R^e$)
+    🏆 Top 10 Overall (<code>1EloCac</code>)
   </h4>
   
 <table class="table table-sm table-hover caption-top">
@@ -445,53 +444,53 @@ window.Quarto = {
 <tbody>
 <tr class="odd">
 <td><strong>🥇 Spain</strong></td>
-<td style="text-align: right;"><strong>3565.5</strong> <span style="color: #16a34a; font-size: 0.85rem;">(+70.6)</span></td>
+<td style="text-align: right;"><strong>2767.7</strong> <span style="color: #dc2626; font-size: 0.85rem;">(-27.4)</span></td>
 <td style="text-align: center;"><span style="color: #94a3b8;">-</span></td>
 </tr>
 <tr class="even">
-<td><strong>🥈 Argentina</strong></td>
-<td style="text-align: right;"><strong>3507.4</strong> <span style="color: #16a34a; font-size: 0.85rem;">(+91.9)</span></td>
-<td style="text-align: center;"><span style="color: #94a3b8;">-</span></td>
-</tr>
-<tr class="odd">
-<td><strong>🥉 France</strong></td>
-<td style="text-align: right;"><strong>3390.9</strong> <span style="color: #16a34a; font-size: 0.85rem;">(+156.7)</span></td>
-<td style="text-align: center;"><span style="color: #94a3b8;">-</span></td>
-</tr>
-<tr class="even">
-<td><strong>4. England</strong></td>
-<td style="text-align: right;"><strong>3239.5</strong> <span style="color: #16a34a; font-size: 0.85rem;">(+106.9)</span></td>
+<td><strong>🥈 England</strong></td>
+<td style="text-align: right;"><strong>2682.2</strong> <span style="color: #16a34a; font-size: 0.85rem;">(+33.6)</span></td>
 <td style="text-align: center;"><span style="color: #16a34a; font-weight: 600;">▲ 1</span></td>
 </tr>
 <tr class="odd">
-<td><strong>5. Brazil</strong></td>
-<td style="text-align: right;"><strong>3212.6</strong> <span style="color: #16a34a; font-size: 0.85rem;">(+75.3)</span></td>
+<td><strong>🥉 Argentina</strong></td>
+<td style="text-align: right;"><strong>2662.6</strong> <span style="color: #dc2626; font-size: 0.85rem;">(-32.8)</span></td>
 <td style="text-align: center;"><span style="color: #dc2626; font-weight: 600;">▼ 1</span></td>
 </tr>
 <tr class="even">
-<td><strong>6. Portugal</strong></td>
-<td style="text-align: right;"><strong>3171.1</strong> <span style="color: #16a34a; font-size: 0.85rem;">(+51.6)</span></td>
+<td><strong>4. France</strong></td>
+<td style="text-align: right;"><strong>2549.9</strong> <span style="color: #dc2626; font-size: 0.85rem;">(-46.2)</span></td>
 <td style="text-align: center;"><span style="color: #94a3b8;">-</span></td>
+</tr>
+<tr class="odd">
+<td><strong>5. Brazil</strong></td>
+<td style="text-align: right;"><strong>2508.7</strong> <span style="color: #dc2626; font-size: 0.85rem;">(-26.5)</span></td>
+<td style="text-align: center;"><span style="color: #94a3b8;">-</span></td>
+</tr>
+<tr class="even">
+<td><strong>6. Belgium</strong></td>
+<td style="text-align: right;"><strong>2468.8</strong> <span style="color: #16a34a; font-size: 0.85rem;">(+42.9)</span></td>
+<td style="text-align: center;"><span style="color: #16a34a; font-weight: 600;">▲ 2</span></td>
 </tr>
 <tr class="odd">
 <td><strong>7. Colombia</strong></td>
-<td style="text-align: right;"><strong>3099.3</strong> <span style="color: #16a34a; font-size: 0.85rem;">(+55.4)</span></td>
+<td style="text-align: right;"><strong>2448.3</strong> <span style="color: #dc2626; font-size: 0.85rem;">(-4.8)</span></td>
 <td style="text-align: center;"><span style="color: #94a3b8;">-</span></td>
 </tr>
 <tr class="even">
-<td><strong>8. Netherlands</strong></td>
-<td style="text-align: right;"><strong>3028.8</strong> <span style="color: #16a34a; font-size: 0.85rem;">(+57.3)</span></td>
-<td style="text-align: center;"><span style="color: #16a34a; font-weight: 600;">▲ 1</span></td>
+<td><strong>8. Germany</strong></td>
+<td style="text-align: right;"><strong>2425.4</strong> <span style="color: #16a34a; font-size: 0.85rem;">(+102.9)</span></td>
+<td style="text-align: center;"><span style="color: #16a34a; font-weight: 600;">▲ 5</span></td>
 </tr>
 <tr class="odd">
-<td><strong>9. Morocco</strong></td>
-<td style="text-align: right;"><strong>2992.9</strong> <span style="color: #16a34a; font-size: 0.85rem;">(+108.5)</span></td>
-<td style="text-align: center;"><span style="color: #16a34a; font-weight: 600;">▲ 2</span></td>
+<td><strong>9. Switzerland</strong></td>
+<td style="text-align: right;"><strong>2417.4</strong> <span style="color: #16a34a; font-size: 0.85rem;">(+2.9)</span></td>
+<td style="text-align: center;"><span style="color: #94a3b8;">-</span></td>
 </tr>
 <tr class="even">
-<td><strong>10. Belgium</strong></td>
-<td style="text-align: right;"><strong>2984.1</strong> <span style="color: #16a34a; font-size: 0.85rem;">(+140.3)</span></td>
-<td style="text-align: center;"><span style="color: #16a34a; font-weight: 600;">▲ 3</span></td>
+<td><strong>10. Portugal</strong></td>
+<td style="text-align: right;"><strong>2409.6</strong> <span style="color: #dc2626; font-size: 0.85rem;">(-103.3)</span></td>
+<td style="text-align: center;"><span style="color: #dc2626; font-weight: 600;">▼ 4</span></td>
 </tr>
 </tbody>
 </table>
@@ -502,67 +501,67 @@ window.Quarto = {
 ::: {.col-md-4}
 <div class="card-metric" style="background: #ffffff; color: #0f172a; border: 1px solid #cbd5e1; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); padding: 18px;">
   <h4 style="color: #d97706; font-weight: 700; border-bottom: 2px solid #d97706; padding-bottom: 8px; margin-bottom: 12px;" class="anchored">
-    ⚔️ Top 10 Offensive ($R^o$)
+    ⚔️ Top 10 Offense (<code>2EloODCac</code>)
   </h4>
   
 <table class="table table-sm table-hover caption-top">
 <thead>
 <tr class="header" style="color: #64748b;">
 <th data-quarto-table-cell-role="th">Team</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">Offense Pts</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">Off Pts</th>
 <th style="text-align: center;" data-quarto-table-cell-role="th">MoM</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td><strong>🥇 Germany</strong></td>
-<td style="text-align: right;"><strong>2097.0</strong> <span style="color: #16a34a; font-size: 0.85rem;">(+53.3)</span></td>
-<td style="text-align: center;"><span style="color: #16a34a; font-weight: 600;">▲ 1</span></td>
+<td><strong>🥇 England</strong></td>
+<td style="text-align: right;"><strong>2661.1</strong> <span style="color: #dc2626; font-size: 0.85rem;">(-7.9)</span></td>
+<td style="text-align: center;"><span style="color: #94a3b8;">-</span></td>
 </tr>
 <tr class="even">
-<td><strong>🥈 Brazil</strong></td>
-<td style="text-align: right;"><strong>2090.8</strong> <span style="color: #16a34a; font-size: 0.85rem;">(+7.0)</span></td>
-<td style="text-align: center;"><span style="color: #dc2626; font-weight: 600;">▼ 1</span></td>
+<td><strong>🥈 Argentina</strong></td>
+<td style="text-align: right;"><strong>2538.8</strong> <span style="color: #16a34a; font-size: 0.85rem;">(+69.0)</span></td>
+<td style="text-align: center;"><span style="color: #16a34a; font-weight: 600;">▲ 3</span></td>
 </tr>
 <tr class="odd">
 <td><strong>🥉 Belgium</strong></td>
-<td style="text-align: right;"><strong>2088.3</strong> <span style="color: #16a34a; font-size: 0.85rem;">(+46.1)</span></td>
-<td style="text-align: center;"><span style="color: #16a34a; font-weight: 600;">▲ 1</span></td>
-</tr>
-<tr class="even">
-<td><strong>4. Argentina</strong></td>
-<td style="text-align: right;"><strong>2069.6</strong> <span style="color: #16a34a; font-size: 0.85rem;">(+93.5)</span></td>
-<td style="text-align: center;"><span style="color: #16a34a; font-weight: 600;">▲ 4</span></td>
-</tr>
-<tr class="odd">
-<td><strong>5. Norway</strong></td>
-<td style="text-align: right;"><strong>2063.3</strong> <span style="color: #16a34a; font-size: 0.85rem;">(+54.3)</span></td>
-<td style="text-align: center;"><span style="color: #16a34a; font-weight: 600;">▲ 1</span></td>
-</tr>
-<tr class="even">
-<td><strong>6. France</strong></td>
-<td style="text-align: right;"><strong>2057.9</strong> <span style="color: #16a34a; font-size: 0.85rem;">(+84.5)</span></td>
+<td style="text-align: right;"><strong>2514.9</strong> <span style="color: #16a34a; font-size: 0.85rem;">(+47.5)</span></td>
 <td style="text-align: center;"><span style="color: #16a34a; font-weight: 600;">▲ 3</span></td>
 </tr>
-<tr class="odd">
-<td><strong>7. Netherlands</strong></td>
-<td style="text-align: right;"><strong>2031.3</strong> <span style="color: #16a34a; font-size: 0.85rem;">(+64.6)</span></td>
-<td style="text-align: center;"><span style="color: #16a34a; font-weight: 600;">▲ 4</span></td>
-</tr>
 <tr class="even">
-<td><strong>8. Spain</strong></td>
-<td style="text-align: right;"><strong>2029.0</strong> <span style="color: #dc2626; font-size: 0.85rem;">(-13.5)</span></td>
-<td style="text-align: center;"><span style="color: #dc2626; font-weight: 600;">▼ 5</span></td>
+<td><strong>4. Spain</strong></td>
+<td style="text-align: right;"><strong>2509.3</strong> <span style="color: #dc2626; font-size: 0.85rem;">(-7.5)</span></td>
+<td style="text-align: center;"><span style="color: #94a3b8;">-</span></td>
 </tr>
 <tr class="odd">
-<td><strong>9. Portugal</strong></td>
-<td style="text-align: right;"><strong>2009.5</strong> <span style="color: #16a34a; font-size: 0.85rem;">(+11.7)</span></td>
+<td><strong>5. Brazil</strong></td>
+<td style="text-align: right;"><strong>2497.0</strong> <span style="color: #dc2626; font-size: 0.85rem;">(-20.9)</span></td>
 <td style="text-align: center;"><span style="color: #dc2626; font-weight: 600;">▼ 2</span></td>
 </tr>
 <tr class="even">
-<td><strong>10. England</strong></td>
-<td style="text-align: right;"><strong>1998.1</strong> <span style="color: #16a34a; font-size: 0.85rem;">(+54.1)</span></td>
+<td><strong>6. France</strong></td>
+<td style="text-align: right;"><strong>2481.2</strong> <span style="color: #dc2626; font-size: 0.85rem;">(-55.9)</span></td>
+<td style="text-align: center;"><span style="color: #dc2626; font-weight: 600;">▼ 4</span></td>
+</tr>
+<tr class="odd">
+<td><strong>7. Netherlands</strong></td>
+<td style="text-align: right;"><strong>2478.6</strong> <span style="color: #16a34a; font-size: 0.85rem;">(+95.9)</span></td>
+<td style="text-align: center;"><span style="color: #16a34a; font-weight: 600;">▲ 2</span></td>
+</tr>
+<tr class="even">
+<td><strong>8. Germany</strong></td>
+<td style="text-align: right;"><strong>2476.1</strong> <span style="color: #16a34a; font-size: 0.85rem;">(+123.2)</span></td>
 <td style="text-align: center;"><span style="color: #16a34a; font-weight: 600;">▲ 3</span></td>
+</tr>
+<tr class="odd">
+<td><strong>9. Norway</strong></td>
+<td style="text-align: right;"><strong>2474.1</strong> <span style="color: #16a34a; font-size: 0.85rem;">(+40.2)</span></td>
+<td style="text-align: center;"><span style="color: #dc2626; font-weight: 600;">▼ 2</span></td>
+</tr>
+<tr class="even">
+<td><strong>10. Portugal</strong></td>
+<td style="text-align: right;"><strong>2387.0</strong> <span style="color: #dc2626; font-size: 0.85rem;">(-5.5)</span></td>
+<td style="text-align: center;"><span style="color: #dc2626; font-weight: 600;">▼ 2</span></td>
 </tr>
 </tbody>
 </table>
@@ -573,67 +572,67 @@ window.Quarto = {
 ::: {.col-md-4}
 <div class="card-metric" style="background: #ffffff; color: #0f172a; border: 1px solid #cbd5e1; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); padding: 18px;">
   <h4 style="color: #059669; font-weight: 700; border-bottom: 2px solid #059669; padding-bottom: 8px; margin-bottom: 12px;" class="anchored">
-    🛡️ Top 10 Defensive ($R^d$)
+    🛡️ Top 10 Defense (<code>2EloODCac</code>)
   </h4>
   
 <table class="table table-sm table-hover caption-top">
 <thead>
 <tr class="header" style="color: #64748b;">
 <th data-quarto-table-cell-role="th">Team</th>
-<th style="text-align: right;" data-quarto-table-cell-role="th">Defense Pts</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">Def Pts</th>
 <th style="text-align: center;" data-quarto-table-cell-role="th">MoM</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td><strong>🥇 Argentina</strong></td>
-<td style="text-align: right;"><strong>2165.1</strong> <span style="color: #dc2626; font-size: 0.85rem;">(-45.2)</span></td>
+<td style="text-align: right;"><strong>2669.7</strong> <span style="color: #dc2626; font-size: 0.85rem;">(-24.0)</span></td>
 <td style="text-align: center;"><span style="color: #94a3b8;">-</span></td>
 </tr>
 <tr class="even">
-<td><strong>🥈 Ecuador</strong></td>
-<td style="text-align: right;"><strong>2147.4</strong> <span style="color: #16a34a; font-size: 0.85rem;">(+3.1)</span></td>
+<td><strong>🥈 Spain</strong></td>
+<td style="text-align: right;"><strong>2597.0</strong> <span style="color: #dc2626; font-size: 0.85rem;">(-27.9)</span></td>
 <td style="text-align: center;"><span style="color: #94a3b8;">-</span></td>
 </tr>
 <tr class="odd">
-<td><strong>🥉 Spain</strong></td>
-<td style="text-align: right;"><strong>2092.7</strong> <span style="color: #16a34a; font-size: 0.85rem;">(+79.7)</span></td>
-<td style="text-align: center;"><span style="color: #16a34a; font-weight: 600;">▲ 3</span></td>
-</tr>
-<tr class="even">
-<td><strong>4. Morocco</strong></td>
-<td style="text-align: right;"><strong>2085.6</strong> <span style="color: #16a34a; font-size: 0.85rem;">(+12.7)</span></td>
+<td><strong>🥉 Colombia</strong></td>
+<td style="text-align: right;"><strong>2559.8</strong> <span style="color: #16a34a; font-size: 0.85rem;">(+38.5)</span></td>
 <td style="text-align: center;"><span style="color: #94a3b8;">-</span></td>
 </tr>
-<tr class="odd">
-<td><strong>5. England</strong></td>
-<td style="text-align: right;"><strong>2073.0</strong> <span style="color: #dc2626; font-size: 0.85rem;">(-17.1)</span></td>
-<td style="text-align: center;"><span style="color: #dc2626; font-weight: 600;">▼ 2</span></td>
-</tr>
 <tr class="even">
-<td><strong>6. France</strong></td>
-<td style="text-align: right;"><strong>2063.0</strong> <span style="color: #16a34a; font-size: 0.85rem;">(+63.7)</span></td>
-<td style="text-align: center;"><span style="color: #16a34a; font-weight: 600;">▲ 2</span></td>
+<td><strong>4. Ecuador</strong></td>
+<td style="text-align: right;"><strong>2507.7</strong> <span style="color: #16a34a; font-size: 0.85rem;">(+27.7)</span></td>
+<td style="text-align: center;"><span style="color: #16a34a; font-weight: 600;">▲ 1</span></td>
 </tr>
 <tr class="odd">
-<td><strong>7. Mexico</strong></td>
-<td style="text-align: right;"><strong>2045.4</strong> <span style="color: #16a34a; font-size: 0.85rem;">(+47.4)</span></td>
-<td style="text-align: center;"><span style="color: #16a34a; font-weight: 600;">▲ 2</span></td>
+<td><strong>5. Morocco</strong></td>
+<td style="text-align: right;"><strong>2468.9</strong> <span style="color: #dc2626; font-size: 0.85rem;">(-11.9)</span></td>
+<td style="text-align: center;"><span style="color: #dc2626; font-weight: 600;">▼ 1</span></td>
 </tr>
 <tr class="even">
-<td><strong>8. Colombia</strong></td>
-<td style="text-align: right;"><strong>2044.1</strong> <span style="color: #16a34a; font-size: 0.85rem;">(+54.8)</span></td>
+<td><strong>6. Uruguay</strong></td>
+<td style="text-align: right;"><strong>2416.0</strong> <span style="color: #16a34a; font-size: 0.85rem;">(+31.4)</span></td>
 <td style="text-align: center;"><span style="color: #16a34a; font-weight: 600;">▲ 3</span></td>
 </tr>
 <tr class="odd">
-<td><strong>9. Brazil</strong></td>
-<td style="text-align: right;"><strong>2030.5</strong> <span style="color: #16a34a; font-size: 0.85rem;">(+27.9)</span></td>
-<td style="text-align: center;"><span style="color: #dc2626; font-weight: 600;">▼ 2</span></td>
+<td><strong>7. England</strong></td>
+<td style="text-align: right;"><strong>2382.8</strong> <span style="color: #dc2626; font-size: 0.85rem;">(-6.6)</span></td>
+<td style="text-align: center;"><span style="color: #16a34a; font-weight: 600;">▲ 1</span></td>
 </tr>
 <tr class="even">
-<td><strong>10. Uruguay</strong></td>
-<td style="text-align: right;"><strong>2018.3</strong> <span style="color: #dc2626; font-size: 0.85rem;">(-40.1)</span></td>
-<td style="text-align: center;"><span style="color: #dc2626; font-weight: 600;">▼ 5</span></td>
+<td><strong>8. Brazil</strong></td>
+<td style="text-align: right;"><strong>2377.4</strong> <span style="color: #dc2626; font-size: 0.85rem;">(-40.6)</span></td>
+<td style="text-align: center;"><span style="color: #dc2626; font-weight: 600;">▼ 1</span></td>
+</tr>
+<tr class="odd">
+<td><strong>9. Switzerland</strong></td>
+<td style="text-align: right;"><strong>2336.5</strong> <span style="color: #16a34a; font-size: 0.85rem;">(+38.7)</span></td>
+<td style="text-align: center;"><span style="color: #16a34a; font-weight: 600;">▲ 5</span></td>
+</tr>
+<tr class="even">
+<td><strong>10. Paraguay</strong></td>
+<td style="text-align: right;"><strong>2330.4</strong> <span style="color: #dc2626; font-size: 0.85rem;">(-15.4)</span></td>
+<td style="text-align: center;"><span style="color: #16a34a; font-weight: 600;">▲ 1</span></td>
 </tr>
 </tbody>
 </table>
@@ -644,52 +643,33 @@ window.Quarto = {
 <hr>
 <section id="quickstart-python-package" class="level2">
 <h2 class="anchored" data-anchor-id="quickstart-python-package">⚡ Quickstart Python Package</h2>
-<p>Install the <code>multielo-football</code> library directly via <code>pip</code>:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">pip</span> install multielo-football</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Compute ratings and predict match outcomes in Python:</p>
+<p>Install <code>multielo-football</code> or run the standalone reference scripts from <a href="https://github.com/cesarrennocosta/multiElo"><code>cesarrennocosta/multiElo</code></a>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">pip</span> install git+https://github.com/cesarrennocosta/multielo-football.git</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Compute <code>1EloCac</code> + <code>2EloODCac</code> ratings in Python:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> multielo</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="co"># 1. Load Match Dataset</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="co"># 1. Load International Match Dataset</span></span>
 <span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> multielo.load_dataset()</span>
 <span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="co"># 2. Compute 3-Elo Complete Ratings</span></span>
-<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>df_rated <span class="op">=</span> multielo.compute_ratings(df, system<span class="op">=</span><span class="st">'3elo-complete'</span>)</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="co"># 2. Compute Standard Production Ratings (1EloCac overall + 2EloODCac offense/defense)</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>df_rated <span class="op">=</span> multielo.compute_ratings(df, system<span class="op">=</span><span class="st">'3elo-standard'</span>)</span>
 <span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="co"># 3. Predict Spain vs England (Neutral Venue)</span></span>
-<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>spain_ratings <span class="op">=</span> {<span class="st">'elo'</span>: <span class="fl">2279.0</span>, <span class="st">'off'</span>: <span class="fl">2276.6</span>, <span class="st">'def'</span>: <span class="fl">2412.4</span>}</span>
-<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>england_ratings <span class="op">=</span> {<span class="st">'elo'</span>: <span class="fl">2117.7</span>, <span class="st">'off'</span>: <span class="fl">2341.5</span>, <span class="st">'def'</span>: <span class="fl">2226.9</span>}</span>
-<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>pred <span class="op">=</span> multielo.predict(spain_ratings, england_ratings, model_specs<span class="op">=</span><span class="st">'M32'</span>, is_neutral<span class="op">=</span><span class="va">True</span>)</span>
-<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"P(Spain Win)   : </span><span class="sc">{</span>pred[<span class="st">'p_win_a'</span>]<span class="op">*</span><span class="dv">100</span><span class="sc">:.1f}</span><span class="ss">%"</span>)</span>
-<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"P(Draw)        : </span><span class="sc">{</span>pred[<span class="st">'p_draw'</span>]<span class="op">*</span><span class="dv">100</span><span class="sc">:.1f}</span><span class="ss">%"</span>)</span>
-<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"P(England Win) : </span><span class="sc">{</span>pred[<span class="st">'p_win_b'</span>]<span class="op">*</span><span class="dv">100</span><span class="sc">:.1f}</span><span class="ss">%"</span>)</span>
-<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Most Likely Score: </span><span class="sc">{</span>pred[<span class="st">'most_likely_score'</span>][<span class="dv">0</span>]<span class="sc">}</span><span class="ss"> - </span><span class="sc">{</span>pred[<span class="st">'most_likely_score'</span>][<span class="dv">1</span>]<span class="sc">}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="co"># 3. Inspect Latest Ratings (e.g., Spain vs England)</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a><span class="co"># Spain: Overall=2767.7, Off=2509.3, Def=2597.0</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="co"># England: Overall=2682.2, Off=2661.1, Def=2382.8</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <hr>
 </section>
 <section id="authors-development" class="level2">
 <h2 class="anchored" data-anchor-id="authors-development">👨‍💻 Authors &amp; Development</h2>
-<p>The <code>MultiElo Football</code> package, multi-dimensional rating architectures, and Poisson forecasting models were created and developed by:</p>
+<p>The <code>MultiElo Football</code> package, regularized Elo architectures (<code>1EloCac</code> and <code>2EloODCac</code>), and bivariate Dixon–Coles scoreline models were created by:</p>
 <div style="background: #f8fafc; padding: 18px 24px; border-radius: 10px; border: 1px solid #cbd5e1; margin-top: 12px; margin-bottom: 24px;">
 <p style="font-size: 1.1rem; margin-bottom: 8px; color: #0f172a;">
-👨‍🔬 <strong>César Rennó-Costa</strong> &amp; <a href="https://sites.google.com/view/laszlocsato" target="_blank" style="color: #2563eb; font-weight: 700; text-decoration: none;">László Csató</a>
+👨‍🔬 <a href="https://orcid.org/0000-0003-0417-8108" target="_blank" style="color: #2563eb; font-weight: 700; text-decoration: none;">César Rennó-Costa</a> &amp; <a href="https://sites.google.com/view/laszlocsato" target="_blank" style="color: #2563eb; font-weight: 700; text-decoration: none;">László Csató</a>
 </p>
 <p style="color: #64748b; margin-bottom: 0;">
-For contributions, issue reporting, or research inquiries, visit the official repository on <a href="https://github.com/cesarrennocosta/multielo-football" target="_blank" style="color: #2563eb; font-weight: 600;">GitHub</a>.
+Reference scripts and daily auto-updated CSV rankings are hosted at <a href="https://github.com/cesarrennocosta/multiElo" target="_blank" style="color: #2563eb; font-weight: 600;">cesarrennocosta/multiElo</a> and <a href="https://github.com/cesarrennocosta/multielo-football" target="_blank" style="color: #2563eb; font-weight: 600;">cesarrennocosta/multielo-football</a>.
 </p>
 </div>
-<hr>
-</section>
-<section id="scientific-citation" class="level2">
-<h2 class="anchored" data-anchor-id="scientific-citation">📜 Scientific Citation</h2>
-<p>If you use <code>multielo-football</code> or the 3-Elo rating datasets in scientific research, academic papers, or publications, please cite the framework using the following BibTeX entry:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode bibtex code-with-copy"><code class="sourceCode bibtex"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="va">@article</span>{<span class="ot">rennocosta2026multielo</span>,</span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">title</span>={MultiElo Football: Multi-Dimensional Rating Architectures and Bivariate Poisson GLMs for International Football Forecasting},</span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">author</span>={Renn{'o}-Costa, C{'e}sar and Csat{'o}, L{'a}szl{'o}},</span>
-<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">journal</span>={GitHub Repository},</span>
-<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>  <span class="dt">year</span>={2026},</span>
-<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>  <span class="dt">url</span>={https://github.com/cesarrennocosta/multielo-football}</span>
-<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 
 
 </section>
